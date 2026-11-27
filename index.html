@@ -142,6 +142,17 @@ html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
 .has-wx .exif .rec{animation:wx-rec 2s steps(1) infinite}
 @keyframes wx-rec{50%{opacity:.25}}
 
+/* Termometer: temperaturen ved Hamnøy akkurat nå */
+.thermo{position:absolute;right:calc(var(--pad) + 6px);top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:center;gap:.55rem;color:#fff;pointer-events:none;z-index:1}
+.has-wx .thermo{display:flex}
+.thermo .tv{font-size:1.35rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 1px 8px rgb(0 0 0/.4)}
+.thermo .tube{position:relative;width:8px;height:150px;border-radius:8px;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.35)}
+.thermo .tube::before{content:"";position:absolute;right:-11px;top:6px;bottom:6px;width:6px;background:repeating-linear-gradient(180deg,rgb(255 255 255/.55) 0 1px,transparent 1px 13.8px)}
+.thermo .tube::after{content:"";position:absolute;right:-15px;width:10px;height:1px;background:rgb(255 255 255/.9);bottom:calc(6px + var(--zero,40%) * (138/150))}
+.thermo .tube i{position:absolute;left:2px;right:2px;bottom:2px;height:var(--fill,40%);border-radius:4px;background:var(--tc,#9cc9ef);transition:height 1.4s cubic-bezier(.2,.7,.2,1),background-color 1.4s}
+.thermo .bulb{width:18px;height:18px;margin-top:-12px;border-radius:50%;background:var(--tc,#9cc9ef);box-shadow:0 0 0 1px rgb(255 255 255/.35),0 0 14px var(--tc,#9cc9ef);transition:background-color 1.4s,box-shadow 1.4s}
+.thermo .tl{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+
 @media (max-width:900px){
   .intro,.about .grid,footer .grid{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
@@ -155,6 +166,12 @@ html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
   .finder i{width:22px;height:22px}
   .hero{background-position:22% 40%}
   .wx{--bp:22% 40%}
+  .thermo{top:112px;transform:none;right:22px;gap:.4rem}
+  .thermo .tv{font-size:1.05rem}
+  .thermo .tube{height:96px;width:6px}
+  .thermo .tube::before{right:-9px;width:5px;background:repeating-linear-gradient(180deg,rgb(255 255 255/.55) 0 1px,transparent 1px 8.4px)}
+  .thermo .bulb{width:14px;height:14px;margin-top:-9px}
+  .thermo .tl{display:none}
   .has-wx .exif .lens{display:none}
   .af{left:44%;top:27%;width:70px;height:48px}
   .exif{bottom:30px;font-size:.62rem;letter-spacing:.08em}
@@ -207,6 +224,7 @@ html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
 <main>
   <section class="hero" aria-label="Focelix" style="padding:0">
     <div class="wx" aria-hidden="true"><div class="wx-land"><div class="wx-img"></div><div class="wx-img"></div><div class="wx-ice" style="opacity:0"></div></div><div class="wx-dark"></div><div class="wx-sky"><canvas></canvas><i class="wx-cl"></i></div><div class="wx-frost"><i></i></div><canvas></canvas></div>
+    <div class="thermo" aria-hidden="true"><span class="tv"></span><div class="tube"><i></i></div><b class="bulb"></b><span class="tl">Lofoten</span></div>
     <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="af"></span></div>
     <div class="wrap hero-in">
       <p class="eyebrow">Focelix AS · Eiendomsfotografen</p>
@@ -366,6 +384,9 @@ const label=(s,i)=>{if(s.vaer==='storm')return s.vind>=24.5?'storm':(i?'gale':'k
  return Array.isArray(t)?t[s.styrke<.34?0:s.styrke<.7?1:2]:t};
 const clock=d=>d.toLocaleTimeString('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit'});
 function now(){return tOverride?new Date(tOverride.getTime()+(Date.now()-t0)):new Date()}const t0=Date.now();
+function thermo(v){const th=hero.querySelector('.thermo');if(!th||!isFinite(v))return;const r=Math.round(v),f=clamp((v+20)/50,0,1);
+ th.querySelector('.tv').textContent=(r>0?'+':'')+r+'°';th.style.setProperty('--fill',(6+f*90).toFixed(1)+'%');th.style.setProperty('--zero',(20/50*100).toFixed(1)+'%');
+ const col=v<=0?mix([196,226,250],[92,160,235],ss(0,-15,v)):mix([214,226,232],[240,138,75],ss(2,18,v));th.style.setProperty('--tc',rgb(col))}
 function render(first){
  const s=S,d=now(),e=sunElev(d),c=clamp((s.skydekke??SKY[s.vaer]??60)/100,0,1),storm=s.vaer==='storm';
  const t=clamp(darkness(e)+(storm?.08:c*.06),0,.86);
@@ -402,7 +423,7 @@ function render(first){
  if(first||ned!==kind)setParts(ned,s.styrke||.3);
  startSky();
  if(live&&cap){const tp=Math.round(temp),tx=isFinite(tp)?' · '+tp+' °C':'',k=clock(d),nl=aur>.25;
-  cap.innerHTML='<span class="nb">Lofoten '+k+' · '+label(s,0)+tx+(nl?' · nordlys':'')+'</span><span class="en">Lofoten '+k+' · '+label(s,1)+tx+(nl?' · aurora':'')+'</span>';root.classList.add('has-wx')}
+  thermo(temp);cap.innerHTML='<span class="nb">Lofoten '+k+' · '+label(s,0)+tx+(nl?' · nordlys':'')+'</span><span class="en">Lofoten '+k+' · '+label(s,1)+tx+(nl?' · aurora':'')+'</span>';root.classList.add('has-wx')}
 }
 function size(){const r=hero.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
  sc.width=Math.round(W/2);sc.height=Math.round(Hh/2);starC=null}
