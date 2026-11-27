@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" data-en-content="Focelix AS: property and drone photography in Oslo and Eastern Norway through Eiendomsfotografen. The company also makes apps, starting with VOZIX." content="Focelix AS: boligfotografering og drone i Oslo og Østlandet gjennom Eiendomsfotografen. Selskapet lager også apper, først ut er VOZIX.">
+<script>(()=>{const m=new Date().getMonth()+1;if(m>=11||m<=4)document.documentElement.classList.add('wx-v')})()</script>
 <style>
 @font-face{font-family:'Archivo';src:url(assets/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
@@ -117,6 +118,22 @@ footer a:hover{text-decoration:underline}
 .ph{background:rgb(240 138 75/.16);color:var(--amber);padding:0 .35em;border-radius:4px}
 .base{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.5rem;border-top:1px solid rgb(255 255 255/.12);font-size:.85rem;color:rgb(255 255 255/.5)}
 
+/* Vær i Lofoten: bildet følger årstid og vær (data fra MET via vaer.json) */
+.wx-v .hero{background-image:url(assets/vaer/vinter-gra.webp)}
+.wx{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;--bp:center 40%}
+.wx-img{position:absolute;inset:0;background:center 40%/cover no-repeat;background-position:var(--bp);opacity:0;transition:opacity 1.8s ease}
+.wx-img.on{opacity:1}
+.wx-sky{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease;-webkit-mask:url(assets/vaer/himmelmaske.png) no-repeat;mask:url(assets/vaer/himmelmaske.png) no-repeat;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:var(--bp);mask-position:var(--bp)}
+.wx-sky i{position:absolute;top:0;left:0;width:max(200%,398svh);height:58%;background:url(assets/vaer/skyer-lys.webp) 0 0/50% 100% repeat-x;animation:wx-drift var(--drift,160s) linear infinite;will-change:transform}
+.wx-sky.mork i{background-image:url(assets/vaer/skyer-mork.webp)}
+@keyframes wx-drift{to{transform:translateX(-50%)}}
+.wx-dark{position:absolute;inset:0;background:linear-gradient(180deg,rgb(16 26 52/.62),rgb(8 14 30/.45));mix-blend-mode:multiply;opacity:0;transition:opacity 2s ease}
+.wx canvas{position:absolute;inset:0;width:100%;height:100%}
+.wx-cap{display:none}
+.has-wx .wx-cap{display:inline}
+.has-wx .exif .std{display:none}
+html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
+
 @media (max-width:900px){
   .intro,.about .grid,footer .grid{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
@@ -129,6 +146,8 @@ footer a:hover{text-decoration:underline}
   .finder{inset:84px 16px 20px}
   .finder i{width:22px;height:22px}
   .hero{background-position:22% 40%}
+  .wx{--bp:22% 40%}
+  .has-wx .exif .lens{display:none}
   .af{left:44%;top:27%;width:70px;height:48px}
   .exif{bottom:30px;font-size:.62rem;letter-spacing:.08em}
   .exif .hide-s{display:none}
@@ -155,7 +174,7 @@ footer a:hover{text-decoration:underline}
 .lb .next{right:20px;top:50%;transform:translateY(-50%)}
 .lb .count{position:absolute;bottom:22px;left:0;right:0;pointer-events:none;text-align:center;font-size:.85rem;color:rgb(255 255 255/.6);font-variant-numeric:tabular-nums}
 @media (max-width:640px){.lb .prev,.lb .next{top:auto;bottom:16px;transform:none}.lb .count{bottom:30px}.lb img{max-width:100vw;border-radius:0}}
-@media (prefers-reduced-motion:reduce){.af{animation:none}.strip img{transition:none}}
+@media (prefers-reduced-motion:reduce){.af{animation:none}.wx-sky i{animation:none}.wx-img,.wx-sky,.wx-dark{transition:none}.strip img{transition:none}}
 </style>
 </head>
 <body>
@@ -179,6 +198,7 @@ footer a:hover{text-decoration:underline}
 
 <main>
   <section class="hero" aria-label="Focelix" style="padding:0">
+    <div class="wx" aria-hidden="true"><div class="wx-img"></div><div class="wx-img"></div><div class="wx-sky"><i></i></div><div class="wx-dark"></div><canvas></canvas></div>
     <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="af"></span></div>
     <div class="wrap hero-in">
       <p class="eyebrow">Focelix AS · Eiendomsfotografen</p>
@@ -186,9 +206,9 @@ footer a:hover{text-decoration:underline}
       <p class="lead" data-en="Focelix is the company behind Eiendomsfotografen.&lt;br&gt;We specialize in interior, exterior, and aerial real estate photography for real estate agents, property developers, and private clients.&lt;br&gt;Alongside our photography services, we also develop apps.">Focelix er selskapet bak Eiendomsfotografen.<br>Vi fotograferer boliger inne, ute og fra lufta, for meglere, utbyggere og privatpersoner.<br>Ved siden av lager vi apper.</p>
     </div>
     <div class="exif" aria-label="Om bildet" data-en-aria-label="About the photo">
-      <span><span class="rec">●</span>&nbsp; Drone<span class="hide-s"> · 27.07.2026 · 14:25</span></span>
+      <span><span class="rec">●</span>&nbsp; <span class="std">Drone<span class="hide-s"> · 27.07.2026 · 14:25</span></span><span class="wx-cap"></span></span>
       <span class="hide-s">DJI Mavic Mini</span>
-      <span>24 mm · f/2.8 · 1/400 s · ISO 100</span>
+      <span class="lens">24 mm · f/2.8 · 1/400 s · ISO 100</span>
     </div>
   </section>
 
@@ -312,6 +332,63 @@ d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='Ar
 d.addEventListener('close',()=>z[i].focus());
 let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
+})();
+(()=>{/* Vær i Lofoten. Leser vaer.json fra samme nettsted (ingen tredjepart, ingen lagring). */
+const hero=document.querySelector('.hero'),wx=hero&&hero.querySelector('.wx');if(!wx)return;
+const root=document.documentElement,imgs=[...wx.querySelectorAll('.wx-img')],sky=wx.querySelector('.wx-sky'),dark=wx.querySelector('.wx-dark'),cv=wx.querySelector('canvas'),cap=hero.querySelector('.wx-cap');
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const q=new URLSearchParams(location.search);
+const mnd=new Date().getMonth()+1,vinter=mnd>=11||mnd<=4;
+/* Reserve når data mangler: vinter = melis og lett snø, sommer = sol */
+const reserve={sesong:vinter?'vinter':'sommer',vaer:vinter?'sno':'klart',styrke:.3,vind:3,lys:'dag'};
+const BILDE={sommer:{klart:'assets/img/hero.webp',lettskyet:'assets/img/hero.webp',overskyet:'assets/vaer/sommer-gra.webp',regn:'assets/vaer/sommer-gra.webp',sno:'assets/vaer/vinter-gra.webp',storm:'assets/vaer/storm.webp'},
+ vinter:{klart:'assets/vaer/vinter-klar.webp',lettskyet:'assets/vaer/vinter-klar.webp',overskyet:'assets/vaer/vinter-gra.webp',regn:'assets/vaer/vinter-gra.webp',sno:'assets/vaer/vinter-gra.webp',storm:'assets/vaer/storm-vinter.webp'}};
+const TEKST={klart:['klarvær','clear sky'],lettskyet:['lettskyet','partly cloudy'],overskyet:['overskyet','overcast'],take:['tåke','fog'],
+ regn:[['lett regn','regn','kraftig regn'],['light rain','rain','heavy rain']],sno:[['lett snø','snø','kraftig snø'],['light snow','snow','heavy snow']],storm:['kuling','gale']};
+let cur=0,parts=[],kind=null,wind=0,raf=0,vis=true,W=0,Hh=0,dpr=1,last=0;
+function tekst(s,i){let t=TEKST[s.vaer==='overskyet'&&s.take?'take':s.vaer]||TEKST.klart;t=t[i];if(Array.isArray(t))t=t[s.styrke<.34?0:s.styrke<.7?1:2];
+ if(s.vaer==='storm'&&s.vind>=24.5)t=i?'storm':'storm';return t}
+function apply(s,live){
+ const ses=s.vaer==='sno'?'vinter':(s.sesong==='vinter'?'vinter':'sommer');
+ const url=(BILDE[ses]||BILDE.sommer)[s.vaer]||BILDE[ses].klart;
+ const next=imgs[1-cur];
+ const show=()=>{next.style.backgroundImage='url('+url+')';next.classList.add('on');imgs[cur].classList.remove('on');cur=1-cur};
+ if(rm.matches){show()}else{const im=new Image();im.onload=im.onerror=show;im.src=url}
+ const skyer={lettskyet:[.55,0,'220s'],overskyet:[.7,0,'180s'],regn:[.8,1,'120s'],sno:[.75,0,'150s'],storm:[1,1,'45s']}[s.vaer];
+ sky.style.opacity=skyer?skyer[0]:0;sky.classList.toggle('mork',!!(skyer&&skyer[1]));if(skyer)sky.style.setProperty('--drift',skyer[2]);
+ dark.style.opacity=s.lys==='natt'?.85:s.lys==='skumring'?.45:0;
+ const ned=s.vaer==='storm'?(s.nedbor||null):(s.vaer==='sno'||s.vaer==='regn'?s.vaer:null);
+ wind=Math.max(-30,Math.min(30,(s.vind||0)))*(s.vaer==='storm'?14:7);
+ setParts(ned,s.styrke||.3);
+ if(live&&cap){const t=Math.round(s.temp);const tt=isFinite(t)?', '+t+' °C':'';
+  cap.innerHTML='<span class="nb">Lofoten nå: '+tekst(s,0)+tt+'</span><span class="en">Lofoten now: '+tekst(s,1)+tt+'</span>';root.classList.add('has-wx')}
+}
+function size(){const r=hero.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}
+function flake(init){const z=Math.random();return kind==='sno'
+ ?{x:Math.random()*W,y:init?Math.random()*Hh:-10,z,r:.7+z*2.2,v:18+z*55,ph:Math.random()*6.28,a:.35+z*.5}
+ :{x:Math.random()*W,y:init?Math.random()*Hh:-30,z,l:9+z*16,v:520+z*480,a:.12+z*.22}}
+function setParts(k,st){kind=k;cancelAnimationFrame(raf);raf=0;size();const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+ if(!k||rm.matches){parts=[];return}
+ const n=Math.round((k==='sno'?70+st*330:60+st*260)*Math.min(1.6,W*Hh/1.4e6));parts=Array.from({length:n},()=>flake(true));last=performance.now();loop(last)}
+function loop(t){raf=0;if(!vis||!parts.length)return;const dt=Math.min(.05,(t-last)/1000);last=t;const c=cv.getContext('2d');
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,Hh);
+ if(kind==='sno'){c.fillStyle='#fff';for(const p of parts){p.ph+=dt*(.8+p.z);p.y+=p.v*dt;p.x+=(wind*(.4+p.z*.6)+Math.sin(p.ph)*12*(1-p.z*.5))*dt;
+  if(p.y>Hh+10||p.x<-20||p.x>W+20){Object.assign(p,flake(false));if(wind>0&&Math.random()<.4)p.x=-10,p.y=Math.random()*Hh*.6;if(wind<0&&Math.random()<.4)p.x=W+10,p.y=Math.random()*Hh*.6}
+  c.globalAlpha=p.a;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}}
+ else{c.strokeStyle='#dfe6ee';c.lineCap='round';const sl=wind/700;for(const p of parts){p.y+=p.v*dt;p.x+=p.v*sl*dt;
+  if(p.y>Hh+30){Object.assign(p,flake(false));p.x=Math.random()*(W+Hh*Math.abs(sl))-(sl>0?Hh*sl:0)}
+  c.globalAlpha=p.a;c.lineWidth=.6+p.z*.9;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.l*sl,p.y-p.l);c.stroke()}}
+ c.globalAlpha=1;raf=requestAnimationFrame(loop)}
+const go=()=>{if(!raf&&vis&&parts.length){last=performance.now();raf=requestAnimationFrame(loop)}};
+if('IntersectionObserver'in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting&&!document.hidden;go()}).observe(hero);
+document.addEventListener('visibilitychange',()=>{vis=!document.hidden;go()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>setParts(kind,parts.length?parts.length/400:.3),200)});
+rm.addEventListener&&rm.addEventListener('change',()=>setParts(kind,.4));
+/* Testvisning: ?vaer=sno|regn|storm|klart|lettskyet|overskyet&sesong=vinter|sommer&lys=natt&styrke=0.5&vind=12&nedbor=sno */
+if(q.has('vaer')){const s=Object.assign({},reserve,{temp:q.has('temp')?+q.get('temp'):(vinter?-2:14)});['vaer','sesong','lys','nedbor'].forEach(k=>q.has(k)&&(s[k]=q.get(k)));['styrke','vind'].forEach(k=>q.has(k)&&(s[k]=+q.get(k)));apply(s,true);return}
+apply(reserve,false);
+fetch('vaer.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.oppdatert)return;
+ if(Date.now()-Date.parse(d.oppdatert)>6*36e5)return;apply(d,true)}).catch(()=>{});
 })();
 </script>
 </body>
