@@ -118,21 +118,29 @@ footer a:hover{text-decoration:underline}
 .ph{background:rgb(240 138 75/.16);color:var(--amber);padding:0 .35em;border-radius:4px}
 .base{display:flex;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.5rem;border-top:1px solid rgb(255 255 255/.12);font-size:.85rem;color:rgb(255 255 255/.5)}
 
-/* Vær i Lofoten: bildet følger årstid og vær (data fra MET via vaer.json) */
-.wx-v .hero{background-image:url(assets/vaer/vinter-gra.webp)}
-.wx{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;--bp:center 40%}
-.wx-img{position:absolute;inset:0;background:center 40%/cover no-repeat;background-position:var(--bp);opacity:0;transition:opacity 1.8s ease}
+/* Værmotor: bildet følger vær, temperatur og lys ved Hamnøy i Lofoten (data fra MET via vaer.json) */
+.wx-v .hero{background-image:url(assets/vaer/land-vinter-lett.webp)}
+.wx{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;--bp:center 40%;--lb:1;--ls:1;--lc:1;--cb:1}
+.wx-land{position:absolute;inset:0;filter:brightness(var(--lb)) saturate(var(--ls)) contrast(var(--lc));transition:filter 2s ease}
+.wx-img,.wx-ice{position:absolute;inset:0;background:center 40%/cover no-repeat;background-position:var(--bp);opacity:0;transition:opacity 1.8s ease}
 .wx-img.on{opacity:1}
-.wx-sky{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease;-webkit-mask:url(assets/vaer/himmelmaske.png) no-repeat;mask:url(assets/vaer/himmelmaske.png) no-repeat;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:var(--bp);mask-position:var(--bp)}
-.wx-sky i{position:absolute;top:0;left:0;width:max(200%,398svh);height:58%;background:url(assets/vaer/skyer-lys.webp) 0 0/50% 100% repeat-x;animation:wx-drift var(--drift,160s) linear infinite;will-change:transform}
-.wx-sky.mork i{background-image:url(assets/vaer/skyer-mork.webp)}
+.wx-ice{background-image:url(assets/vaer/is.webp)}
+.wx-dark{position:absolute;inset:0;background:linear-gradient(180deg,#24365c,#101a30);mix-blend-mode:multiply;opacity:0;transition:opacity 2s ease}
+.wx-sky,.wx-frost{position:absolute;inset:0;-webkit-mask:url(assets/vaer/himmelmaske.png) no-repeat;mask:url(assets/vaer/himmelmaske.png) no-repeat;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:var(--bp);mask-position:var(--bp)}
+.wx-sky{background:radial-gradient(120% 55% at 50% 72%,rgb(255 150 112/var(--glow,0)),transparent 70%),linear-gradient(180deg,var(--s1,#2aa7d8),var(--s2,#7fdbe6) 75%);transition:opacity 1.5s}
+.wx-sky canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(1px)}
+.wx-cl{position:absolute;top:0;left:0;width:max(200%,398svh);height:58%;background:url(assets/vaer/skyer-lys.webp) 0 0/50% 100% repeat-x;animation:wx-drift var(--drift,160s) linear infinite;opacity:0;filter:brightness(var(--cb));transition:opacity 2s ease;will-change:transform;-webkit-mask:linear-gradient(180deg,#000 62%,transparent);mask:linear-gradient(180deg,#000 62%,transparent)}
+.wx-cl.mork{background-image:url(assets/vaer/skyer-mork.webp)}
+.wx-frost{-webkit-mask:linear-gradient(180deg,transparent 40%,#000 52%,#000 64%,transparent 82%);mask:linear-gradient(180deg,transparent 40%,#000 52%,#000 64%,transparent 82%);opacity:0;transition:opacity 2s ease}
+.wx-frost i{position:absolute;top:38%;left:0;width:max(200%,398svh);height:34%;background:url(assets/vaer/skyer-lys.webp) 0 0/50% 100% repeat-x;animation:wx-drift var(--fdrift,90s) linear infinite;filter:brightness(var(--cb));will-change:transform;-webkit-mask:linear-gradient(180deg,transparent,#000 30%,#000 65%,transparent);mask:linear-gradient(180deg,transparent,#000 30%,#000 65%,transparent)}
 @keyframes wx-drift{to{transform:translateX(-50%)}}
-.wx-dark{position:absolute;inset:0;background:linear-gradient(180deg,rgb(16 26 52/.62),rgb(8 14 30/.45));mix-blend-mode:multiply;opacity:0;transition:opacity 2s ease}
-.wx canvas{position:absolute;inset:0;width:100%;height:100%}
+.wx>canvas{position:absolute;inset:0;width:100%;height:100%}
 .wx-cap{display:none}
 .has-wx .wx-cap{display:inline}
 .has-wx .exif .std{display:none}
 html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
+.has-wx .exif .rec{animation:wx-rec 2s steps(1) infinite}
+@keyframes wx-rec{50%{opacity:.25}}
 
 @media (max-width:900px){
   .intro,.about .grid,footer .grid{grid-template-columns:1fr}
@@ -174,7 +182,7 @@ html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
 .lb .next{right:20px;top:50%;transform:translateY(-50%)}
 .lb .count{position:absolute;bottom:22px;left:0;right:0;pointer-events:none;text-align:center;font-size:.85rem;color:rgb(255 255 255/.6);font-variant-numeric:tabular-nums}
 @media (max-width:640px){.lb .prev,.lb .next{top:auto;bottom:16px;transform:none}.lb .count{bottom:30px}.lb img{max-width:100vw;border-radius:0}}
-@media (prefers-reduced-motion:reduce){.af{animation:none}.wx-sky i{animation:none}.wx-img,.wx-sky,.wx-dark{transition:none}.strip img{transition:none}}
+@media (prefers-reduced-motion:reduce){.af{animation:none}.wx-cl,.wx-frost i,.has-wx .exif .rec{animation:none}.wx-img,.wx-cl,.wx-dark,.wx-land{transition:none}.strip img{transition:none}}
 </style>
 </head>
 <body>
@@ -198,7 +206,7 @@ html[lang=en] .wx-cap .nb,html:not([lang=en]) .wx-cap .en{display:none}
 
 <main>
   <section class="hero" aria-label="Focelix" style="padding:0">
-    <div class="wx" aria-hidden="true"><div class="wx-img"></div><div class="wx-img"></div><div class="wx-sky"><i></i></div><div class="wx-dark"></div><canvas></canvas></div>
+    <div class="wx" aria-hidden="true"><div class="wx-land"><div class="wx-img"></div><div class="wx-img"></div><div class="wx-ice" style="opacity:0"></div></div><div class="wx-dark"></div><div class="wx-sky"><canvas></canvas><i class="wx-cl"></i></div><div class="wx-frost"><i></i></div><canvas></canvas></div>
     <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="af"></span></div>
     <div class="wrap hero-in">
       <p class="eyebrow">Focelix AS · Eiendomsfotografen</p>
@@ -333,62 +341,113 @@ d.addEventListener('close',()=>z[i].focus());
 let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
 })();
-(()=>{/* Vær i Lofoten. Leser vaer.json fra samme nettsted (ingen tredjepart, ingen lagring). */
+(()=>{/* Værmotor for Lofoten-bildet. Leser vaer.json fra focelix.no (ingen tredjepart, ingen lagring). */
+const LAT=67.95,LON=13.09;
 const hero=document.querySelector('.hero'),wx=hero&&hero.querySelector('.wx');if(!wx)return;
-const root=document.documentElement,imgs=[...wx.querySelectorAll('.wx-img')],sky=wx.querySelector('.wx-sky'),dark=wx.querySelector('.wx-dark'),cv=wx.querySelector('canvas'),cap=hero.querySelector('.wx-cap');
-const rm=matchMedia('(prefers-reduced-motion: reduce)');
-const q=new URLSearchParams(location.search);
+const root=document.documentElement,imgs=[...wx.querySelectorAll('.wx-img')],ice=wx.querySelector('.wx-ice'),dark=wx.querySelector('.wx-dark'),
+ skyEl=wx.querySelector('.wx-sky'),sc=skyEl.querySelector('canvas'),cl=skyEl.querySelector('.wx-cl'),frost=wx.querySelector('.wx-frost'),cv=wx.querySelector(':scope>canvas'),cap=hero.querySelector('.wx-cap');
+const rm=matchMedia('(prefers-reduced-motion: reduce)'),q=new URLSearchParams(location.search);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const mix=(c1,c2,t)=>c1.map((v,i)=>Math.round(lerp(v,c2[i],t))),rgb=c=>'rgb('+c.join(' ')+')';
+function sunElev(d){const r=Math.PI/180,n=d/864e5+2440587.5-2451545,L=(280.46+.9856474*n)%360,g=((357.528+.9856003*n)%360)*r,
+ lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,eps=(23.439-4e-7*n)*r,dec=Math.asin(Math.sin(eps)*Math.sin(lam)),
+ ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),ha=((280.46061837+360.98564736629*n)%360+LON)*r-ra;
+ return Math.asin(Math.sin(LAT*r)*Math.sin(dec)+Math.cos(LAT*r)*Math.cos(dec)*Math.cos(ha))/r}
+/* Mørke 0 (full dag) til ca. 0,82 (natt). Aldri helt svart: bildet har ingen lyskilder. */
+const darkness=e=>e>=10?0:e>=3?lerp(.2,0,(e-3)/7):e>=0?lerp(.36,.2,e/3):e>=-6?lerp(.56,.36,(e+6)/6):e>=-12?lerp(.74,.56,(e+12)/6):e>=-18?lerp(.82,.74,(e+18)/6):.82;
 const mnd=new Date().getMonth()+1,vinter=mnd>=11||mnd<=4;
-/* Reserve når data mangler: vinter = melis og lett snø, sommer = sol */
-const reserve={sesong:vinter?'vinter':'sommer',vaer:vinter?'sno':'klart',styrke:.3,vind:3,lys:'dag'};
-const BILDE={sommer:{klart:'assets/img/hero.webp',lettskyet:'assets/img/hero.webp',overskyet:'assets/vaer/sommer-gra.webp',regn:'assets/vaer/sommer-gra.webp',sno:'assets/vaer/vinter-gra.webp',storm:'assets/vaer/storm.webp'},
- vinter:{klart:'assets/vaer/vinter-klar.webp',lettskyet:'assets/vaer/vinter-klar.webp',overskyet:'assets/vaer/vinter-gra.webp',regn:'assets/vaer/vinter-gra.webp',sno:'assets/vaer/vinter-gra.webp',storm:'assets/vaer/storm-vinter.webp'}};
-const TEKST={klart:['klarvær','clear sky'],lettskyet:['lettskyet','partly cloudy'],overskyet:['overskyet','overcast'],take:['tåke','fog'],
- regn:[['lett regn','regn','kraftig regn'],['light rain','rain','heavy rain']],sno:[['lett snø','snø','kraftig snø'],['light snow','snow','heavy snow']],storm:['kuling','gale']};
-let cur=0,parts=[],kind=null,wind=0,raf=0,vis=true,W=0,Hh=0,dpr=1,last=0;
-function tekst(s,i){let t=TEKST[s.vaer==='overskyet'&&s.take?'take':s.vaer]||TEKST.klart;t=t[i];if(Array.isArray(t))t=t[s.styrke<.34?0:s.styrke<.7?1:2];
- if(s.vaer==='storm'&&s.vind>=24.5)t=i?'storm':'storm';return t}
-function apply(s,live){
- const ses=s.vaer==='sno'?'vinter':(s.sesong==='vinter'?'vinter':'sommer');
- const url=(BILDE[ses]||BILDE.sommer)[s.vaer]||BILDE[ses].klart;
- const next=imgs[1-cur];
- const show=()=>{next.style.backgroundImage='url('+url+')';next.classList.add('on');imgs[cur].classList.remove('on');cur=1-cur};
- if(rm.matches){show()}else{const im=new Image();im.onload=im.onerror=show;im.src=url}
- const skyer={lettskyet:[.55,0,'220s'],overskyet:[.7,0,'180s'],regn:[.8,1,'120s'],sno:[.75,0,'150s'],storm:[1,1,'45s']}[s.vaer];
- sky.style.opacity=skyer?skyer[0]:0;sky.classList.toggle('mork',!!(skyer&&skyer[1]));if(skyer)sky.style.setProperty('--drift',skyer[2]);
- dark.style.opacity=s.lys==='natt'?.85:s.lys==='skumring'?.45:0;
- const ned=s.vaer==='storm'?(s.nedbor||null):(s.vaer==='sno'||s.vaer==='regn'?s.vaer:null);
- wind=Math.max(-30,Math.min(30,(s.vind||0)))*(s.vaer==='storm'?14:7);
- setParts(ned,s.styrke||.3);
- if(live&&cap){const t=Math.round(s.temp);const tt=isFinite(t)?', '+t+' °C':'';
-  cap.innerHTML='<span class="nb">Lofoten nå: '+tekst(s,0)+tt+'</span><span class="en">Lofoten now: '+tekst(s,1)+tt+'</span>';root.classList.add('has-wx')}
+const reserve={sesong:vinter?'vinter':'sommer',vaer:vinter?'sno':'klart',nedbor:vinter?'sno':null,styrke:.3,vind:3,temp:vinter?-1:14,skydekke:vinter?100:10,kp:2};
+const SKY={klart:5,lettskyet:45,overskyet:95,take:100,regn:100,sno:100,storm:100};
+const TXT={klart:['klarvær','clear sky'],lettskyet:['lettskyet','partly cloudy'],overskyet:['overskyet','overcast'],take:['tåke','fog'],
+ regn:[['lett regn','regn','kraftig regn'],['light rain','rain','heavy rain']],sno:[['lett snø','snø','kraftig snø'],['light snow','snow','heavy snow']]};
+let S=reserve,live=false,cur=0,curUrl='',tOverride=null;
+let parts=[],kind=null,wind=0,pa=1,raf=0,vis=true,W=0,Hh=0,dpr=1,last=0,aur=0,stars=0,starC=null,ph=0;
+const label=(s,i)=>{if(s.vaer==='storm')return s.vind>=24.5?'storm':(i?'gale':'kuling');let t=TXT[s.take&&s.vaer!=='regn'&&s.vaer!=='sno'?'take':s.vaer]||TXT.overskyet;t=t[i];
+ return Array.isArray(t)?t[s.styrke<.34?0:s.styrke<.7?1:2]:t};
+const clock=d=>d.toLocaleTimeString('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit'});
+function now(){return tOverride?new Date(tOverride.getTime()+(Date.now()-t0)):new Date()}const t0=Date.now();
+function render(first){
+ const s=S,d=now(),e=sunElev(d),c=clamp((s.skydekke??SKY[s.vaer]??60)/100,0,1),storm=s.vaer==='storm';
+ const t=clamp(darkness(e)+(storm?.08:c*.06),0,.86);
+ const temp=s.temp??0,ses=(s.vaer==='sno'||s.nedbor==='sno')?'vinter':s.sesong;
+ // Bilde: sommer = originalen, vinter = snø på toppene (pluss) eller helt ned til sjøen (kulde)
+ const url=ses!=='vinter'?'assets/img/hero.webp':temp<=0||s.vaer==='sno'||(storm&&s.nedbor==='sno')?'assets/vaer/land-vinter-tung.webp':'assets/vaer/land-vinter-lett.webp';
+ if(url!==curUrl){curUrl=url;const next=imgs[1-cur];const show=()=>{next.style.backgroundImage='url('+url+')';next.classList.add('on');imgs[cur].classList.remove('on');cur=1-cur};
+  if(first||rm.matches)show();else{const im=new Image();im.onload=im.onerror=show;im.src=url}}
+ ice.style.opacity=ses==='vinter'?ss(-1,-4,temp).toFixed(2):0;
+ // Lys og kontrast
+ const grey=storm?1:ss(.3,.9,c),lb=(storm?.66:lerp(1,.9,grey))*(1-.6*t),ls=(storm?.55:lerp(1,.78,grey))*(1-.5*t)*(ses==='vinter'?.85:1),lc=storm?.86:lerp(1,.86,grey);
+ wx.style.setProperty('--lb',lb.toFixed(3));wx.style.setProperty('--ls',ls.toFixed(3));wx.style.setProperty('--lc',lc.toFixed(3));
+ dark.style.opacity=(t*.55).toFixed(3);
+ // Himmel: klar dag/lav sol/natt blandet med skydekke
+ const hi=ss(3,25,e),dayTop=mix([104,140,186],[38,166,214],hi),dayBot=mix([206,214,224],[127,219,230],hi);
+ const ntTop=[6,12,26],ntBot=[22,36,58],tt=ss(.15,.78,t);
+ let top=mix(dayTop,ntTop,tt),bot=mix(dayBot,ntBot,tt);
+ const gTop=storm?[38,44,52]:[136,146,158],gBot=storm?[80,88,98]:[178,186,194],gl=1-.82*ss(.1,.8,t);
+ top=mix(top,gTop.map(v=>v*gl),grey);bot=mix(bot,gBot.map(v=>v*gl),grey);
+ skyEl.style.setProperty('--s1',rgb(top));skyEl.style.setProperty('--s2',rgb(bot));
+ skyEl.style.setProperty('--glow',(Math.max(0,1-Math.abs(e+2.5)/7)*(1-grey)*.75).toFixed(2));
+ // Skyer
+ const co=storm?1:s.vaer==='lettskyet'?.55:c>.3?lerp(.45,.75,c):0;
+ cl.style.opacity=co;cl.classList.toggle('mork',storm||s.vaer==='regn');cl.style.setProperty('--drift',storm?'40s':(160-clamp(s.vind||0,0,20)*5)+'s');
+ wx.style.setProperty('--cb',(1-.7*t).toFixed(2));
+ // Frostrøyk over vannet i sterk kulde, snøfokk i vinterstorm
+ frost.style.opacity=ses==='vinter'?Math.max(ss(-3,-9,temp)*.75,storm?.6:0).toFixed(2):0;frost.style.setProperty('--fdrift',storm?'25s':'110s');
+ // Stjerner og nordlys
+ stars=ss(.55,.75,t)*clamp(1-c/.6,0,1);
+ const kp=s.kp??2;aur=q.has('nordlys')?+q.get('nordlys'):ss(.58,.72,t)*clamp(1-c/.5,0,1)*clamp((kp-.5)/4,0,1);
+ // Nedbør
+ const ned=storm?(s.nedbor||null):(s.vaer==='sno'||s.vaer==='regn'?s.vaer:null);
+ wind=clamp(s.vind||0,0,30)*(storm?14:7)*((s.vindretning??270)>180?1:-1);pa=1-.5*t;
+ if(first||ned!==kind)setParts(ned,s.styrke||.3);
+ startSky();
+ if(live&&cap){const tp=Math.round(temp),tx=isFinite(tp)?' · '+tp+' °C':'',k=clock(d),nl=aur>.25;
+  cap.innerHTML='<span class="nb">Lofoten '+k+' · '+label(s,0)+tx+(nl?' · nordlys':'')+'</span><span class="en">Lofoten '+k+' · '+label(s,1)+tx+(nl?' · aurora':'')+'</span>';root.classList.add('has-wx')}
 }
-function size(){const r=hero.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr)}
+function size(){const r=hero.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
+ sc.width=Math.round(W/2);sc.height=Math.round(Hh/2);starC=null}
+function makeStars(){starC=document.createElement('canvas');starC.width=sc.width;starC.height=sc.height;const x=starC.getContext('2d');x.fillStyle='#fff';
+ const n=Math.round(sc.width*sc.height/900);for(let i=0;i<n;i++){x.globalAlpha=.25+Math.random()*.75*Math.random();x.fillRect(Math.random()*sc.width,Math.random()*sc.height*.6,Math.random()<.1?1.5:1,Math.random()<.1?1.5:1)}}
+function drawSky(time){const c=sc.getContext('2d'),w=sc.width,h=sc.height;c.clearRect(0,0,w,h);
+ if(stars>.01){if(!starC)makeStars();c.globalAlpha=stars;c.drawImage(starC,0,0)}
+ if(aur>.01){c.globalCompositeOperation='lighter';const T=time/1000;
+  for(let b=0;b<3;b++){const base=h*(.12+b*.07),amp=h*.05,len=h*(.16+b*.05);
+   for(let x=0;x<w;x+=3){const u=x/w,y=base+Math.sin(u*5.5+T*.07+b*2)*amp+Math.sin(u*13-T*.11+b)*amp*.35;
+    const f=.5+.5*Math.sin(u*40+T*.6+b*3)*Math.sin(u*9-T*.2),a=aur*(.14+.3*f)*(1-b*.25)*ss(0,.15,u)*ss(1,.85,u);
+    const g=c.createLinearGradient(0,y,0,y-len);g.addColorStop(0,'rgba(80,255,150,'+a+')');g.addColorStop(.55,'rgba(60,220,170,'+a*.55+')');g.addColorStop(1,'rgba(150,80,220,0)');
+    c.fillStyle=g;c.fillRect(x,y-len,3,len+h*.02)}}
+  c.globalCompositeOperation='source-over'}
+ c.globalAlpha=1}
+let skyRaf=0,skyLast=0;
+function startSky(){cancelAnimationFrame(skyRaf);skyRaf=0;drawSky(performance.now());if(aur>.01&&!rm.matches)skyRaf=requestAnimationFrame(skyLoop)}
+function skyLoop(t){skyRaf=0;if(!vis)return;if(t-skyLast>66){skyLast=t;drawSky(t)}skyRaf=requestAnimationFrame(skyLoop)}
 function flake(init){const z=Math.random();return kind==='sno'
  ?{x:Math.random()*W,y:init?Math.random()*Hh:-10,z,r:.7+z*2.2,v:18+z*55,ph:Math.random()*6.28,a:.35+z*.5}
  :{x:Math.random()*W,y:init?Math.random()*Hh:-30,z,l:9+z*16,v:520+z*480,a:.12+z*.22}}
 function setParts(k,st){kind=k;cancelAnimationFrame(raf);raf=0;size();const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
  if(!k||rm.matches){parts=[];return}
- const n=Math.round((k==='sno'?70+st*330:60+st*260)*Math.min(1.6,W*Hh/1.4e6));parts=Array.from({length:n},()=>flake(true));last=performance.now();loop(last)}
+ const n=Math.round((k==='sno'?70+st*330:60+st*260)*Math.min(1.6,W*Hh/1.4e6));parts=Array.from({length:n},()=>flake(true));last=performance.now();raf=requestAnimationFrame(loop)}
 function loop(t){raf=0;if(!vis||!parts.length)return;const dt=Math.min(.05,(t-last)/1000);last=t;const c=cv.getContext('2d');
  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,Hh);
  if(kind==='sno'){c.fillStyle='#fff';for(const p of parts){p.ph+=dt*(.8+p.z);p.y+=p.v*dt;p.x+=(wind*(.4+p.z*.6)+Math.sin(p.ph)*12*(1-p.z*.5))*dt;
   if(p.y>Hh+10||p.x<-20||p.x>W+20){Object.assign(p,flake(false));if(wind>0&&Math.random()<.4)p.x=-10,p.y=Math.random()*Hh*.6;if(wind<0&&Math.random()<.4)p.x=W+10,p.y=Math.random()*Hh*.6}
-  c.globalAlpha=p.a;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}}
+  c.globalAlpha=p.a*pa;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}}
  else{c.strokeStyle='#dfe6ee';c.lineCap='round';const sl=wind/700;for(const p of parts){p.y+=p.v*dt;p.x+=p.v*sl*dt;
   if(p.y>Hh+30){Object.assign(p,flake(false));p.x=Math.random()*(W+Hh*Math.abs(sl))-(sl>0?Hh*sl:0)}
-  c.globalAlpha=p.a;c.lineWidth=.6+p.z*.9;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.l*sl,p.y-p.l);c.stroke()}}
+  c.globalAlpha=p.a*pa;c.lineWidth=.6+p.z*.9;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.l*sl,p.y-p.l);c.stroke()}}
  c.globalAlpha=1;raf=requestAnimationFrame(loop)}
-const go=()=>{if(!raf&&vis&&parts.length){last=performance.now();raf=requestAnimationFrame(loop)}};
+const go=()=>{if(vis){if(!raf&&parts.length){last=performance.now();raf=requestAnimationFrame(loop)}if(!skyRaf&&aur>.01&&!rm.matches)skyRaf=requestAnimationFrame(skyLoop)}};
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting&&!document.hidden;go()}).observe(hero);
 document.addEventListener('visibilitychange',()=>{vis=!document.hidden;go()});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>setParts(kind,parts.length?parts.length/400:.3),200)});
-rm.addEventListener&&rm.addEventListener('change',()=>setParts(kind,.4));
-/* Testvisning: ?vaer=sno|regn|storm|klart|lettskyet|overskyet&sesong=vinter|sommer&lys=natt&styrke=0.5&vind=12&nedbor=sno */
-if(q.has('vaer')){const s=Object.assign({},reserve,{temp:q.has('temp')?+q.get('temp'):(vinter?-2:14)});['vaer','sesong','lys','nedbor'].forEach(k=>q.has(k)&&(s[k]=q.get(k)));['styrke','vind'].forEach(k=>q.has(k)&&(s[k]=+q.get(k)));apply(s,true);return}
-apply(reserve,false);
-fetch('vaer.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.oppdatert)return;
- if(Date.now()-Date.parse(d.oppdatert)>6*36e5)return;apply(d,true)}).catch(()=>{});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{setParts(kind,S.styrke||.3);startSky()},200)});
+setInterval(()=>render(false),60000); /* lyset og klokka følger tiden */
+/* Testvisning: ?dato=2026-07-15&vaer=sno|regn|storm|klart|lettskyet|overskyet&sesong=vinter|sommer&temp=-5&tid=16:30&skydekke=20&kp=4&styrke=0.5&vind=12&nedbor=sno&nordlys=1 */
+if(q.has('tid')||q.has('dato')){const [h,m]=(q.get('tid')||'12:00').split(':').map(Number),d=q.has('dato')?new Date(q.get('dato')+'T00:00:00Z'):new Date(),mm=d.getUTCMonth()+1,off=(mm>=4&&mm<=10)?2:1;d.setUTCHours(h-off,m||0,0,0);tOverride=d}
+if(q.has('vaer')){const s=Object.assign({},reserve,{nedbor:null});['vaer','sesong','nedbor'].forEach(k=>q.has(k)&&(s[k]=q.get(k)));
+ ['styrke','vind','temp','skydekke','kp'].forEach(k=>q.has(k)&&(s[k]=+q.get(k)));if(!q.has('skydekke'))s.skydekke=SKY[s.vaer];if(!q.has('temp'))s.temp=s.sesong==='vinter'?-2:14;
+ S=s;live=true;render(true);return}
+render(true);
+fetch('vaer.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.oppdatert||Date.now()-Date.parse(d.oppdatert)>6*36e5)return;S=d;live=true;render(false)}).catch(()=>{});
 })();
 </script>
 </body>
