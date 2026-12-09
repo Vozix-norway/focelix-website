@@ -2106,6 +2106,9 @@ addEventListener("popstate", e => {
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
   const SVAR = [
+    [/grunnlagt|stiftet|nytt navn|tidligere navn|når ble (focelix|firma|selskap|dere)|når startet (focelix|firma|selskap|dere)|hvor gammel(t)? er (focelix|firma|selskap)|kim david eriksen fotografi/, () => "Focelix er et nytt navn for Kim David Eriksen Fotografi, som har holdt på med boligfoto siden 2013."],
+    [/hvor lenge.*(jobbet|holdt|drevet|fotografert|fotograf|boligfoto)|siden når|hvor mange år|diakrit|når begynte/, () => "Kim David begynte med boligfoto i Diakrit i 2013."],
+    [/hvorfor.*(velge|focelix|eiendomsfotografen|deg|dere|kim)|hva skiller|hva gjør dere (bedre|spesiell)|hvor mange (oppdrag|objekter|boliger|jobber)/, () => "Kim David er veldig opptatt av linjer, lys og kvalitet i bildene, og bruker god tid på å vise boligen fra sin beste side. Han er en erfaren fotograf med over 9 000 objekter."],
     [/betal|faktura|oppgjør|regning|hvem skal.*(betale|dekke)|megler.*(betale|legge ut|dekke)/, () => "Du får faktura med 14 dagers betalingsfrist. Er det megler som bestiller for selgeren, kan megleren legge ut for oppdraget og trekke beløpet på oppgjøret. Det avtaler dere med megleren. Si fra ved bestilling hvem som skal ha fakturaen, så blir det riktig."],
     [/^(takk|tusen takk|ok takk|supert|flott)\b/, () => "Bare hyggelig! Er det noe mer du lurer på?"],
     [/hvem er du|hva er du|er du en robot|er du ekte|er du ai/, () => "Jeg er Felix, en digital assistent for Eiendomsfotografen. Jeg svarer på pris, ledig tid, levering og vær. Er det noe annet, ring Kim selv på 92 200 201."],
