@@ -2109,7 +2109,20 @@ addEventListener("popstate", e => {
     [/grunnlagt|stiftet|nytt navn|tidligere navn|når ble (focelix|firma|selskap|dere)|når startet (focelix|firma|selskap|dere)|hvor gammel(t)? er (focelix|firma|selskap)|kim david eriksen fotografi/, () => "Focelix er et nytt navn for Kim David Eriksen Fotografi, som har holdt på med boligfoto siden 2013."],
     [/hvor lenge.*(jobbet|holdt|drevet|fotografert|fotograf|boligfoto)|siden når|hvor mange år|diakrit|når begynte/, () => "Kim David begynte med boligfoto i Diakrit i 2013."],
     [/hvorfor.*(velge|focelix|eiendomsfotografen|deg|dere|kim)|hva skiller|hva gjør dere (bedre|spesiell)|hvor mange (oppdrag|objekter|boliger|jobber)/, () => "Kim David er veldig opptatt av linjer, lys og kvalitet i bildene, og bruker god tid på å vise boligen fra sin beste side. Han er en erfaren fotograf med over 9 000 objekter."],
-    [/betal|faktura|oppgjør|regning|hvem skal.*(betale|dekke)|megler.*(betale|legge ut|dekke)/, () => "Du får faktura med 14 dagers betalingsfrist. Er det megler som bestiller for selgeren, kan megleren legge ut for oppdraget og trekke beløpet på oppgjøret. Det avtaler dere med megleren. Si fra ved bestilling hvem som skal ha fakturaen, så blir det riktig."],
+    [/hjemme|nøkkel|adgang|låst|kode til|nøkkelboks/, () => "Nei, du trenger ikke være hjemme. Fotografen kan få adgang med nøkkel fra megler, nøkkelboks, kode, eller bare nøkkel under matta."],
+    [/leietaker|utleid|leier bor|bor i boligen|noen bor/, () => "Da må det avtales med leietaker, og boligen må ryddes på forhånd."],
+    [/hytte|fritidsbolig/, () => "Hytter fotograferes på samme måte som leiligheter og hus. Liten eller standard fotopakke passer ofte best, alt etter hvor stor hytta er. Kjøring kommer i tillegg."],
+    [/fornøyd|misfornøyd|reklam|redigeres på nytt|omredig|ta nye bilder|ikke bra nok/, () => "I de få tilfellene der selger ikke er fornøyd, redigeres bildene på nytt. Ligger feilen hos fotografen, avtales det eventuelt nytt opptak."],
+    [/jpeg|jpg|filformat|filtype|oppløsning|finn\.?no|hvordan får jeg bildene|hvordan leveres/, () => "Bildene leveres som JPEG, i tilstrekkelig oppløsning til bruk på Finn.no og digitale medier. Megler får bildene oversendt."],
+    [/\braw\b|råbilde|rå bilde|råfil|ubehandlet/, () => "Nei, fotografen beholder raw-bildene, men kan i enkelte tilfeller sende dem til kunden."],
+    [/himmel/, () => "Ja, himmelen byttes ut. Det er vanlig standard i bransjen."],
+    [/åpningstid|hvor tidlig|når må jeg bestille|bestille senest|hvor lenge før|lurt å bestille/, () => "Det er lurt å bestille så tidlig som mulig, og senest 24 timer før. Åpningstiden følger lyset og sesongen: på vinteren er kjernetiden kl. 10 til 14, og på sommeren jobber vi til langt på kveld."],
+    [/flytt|ombestill|endre tid|bytte tid|ny tid|endre avtalen/, () => "Avtalen kan flyttes gebyrfritt hvis Kim får melding senest 24 timer før avtalen. Ringer du samme dag, koster ombestilling " + ink(1200) + "."],
+    [/360|virtuell|3d-tur|visningsfilm/, () => "Nei, 360-bilder og virtuell visning leverer ikke Kim."],
+    [/tomt(?! rom)|tomter|tomteareal/, () => "Kim tar bilder av tomter og tegner inn omtrentlig tomteareal."],
+    [/forskjell.*(dronefilm|flythrough|fly-through|fpv)|(dronefilm|flythrough|fly-through).*forskjell|hva er (en )?(dronefilm|flythrough|fly-through|fpv)/, () => "Dronefilm er en visuell presentasjon av boligen utvendig. Ved flythrough starter Kim ute, flyr inn gjennom boligen og rundt inne, og avslutter med å fly ut av boligen igjen."],
+    [/rabatt|faste meglere|avtalepris|volumrabatt|fast avtale/, () => "Rabatt for faste meglere kan avtales direkte med Kim i et møte med daglig leder på meglerkontoret."],
+    [/betal|faktura|oppgjør|regning|hvem skal.*(betale|dekke)|megler.*(betale|legge ut|dekke)/, () => "Du kan gjøre opp med Vipps når fotografen er på stedet, eller få faktura med 14 dagers betalingsfrist. Er det megler som bestiller for selgeren, får selger faktura på sluttoppgjøret fra megler. Si fra ved bestilling hvem som skal ha fakturaen, så blir det riktig."],
     [/^(takk|tusen takk|ok takk|supert|flott)\b/, () => "Bare hyggelig! Er det noe mer du lurer på?"],
     [/hvem er du|hva er du|er du en robot|er du ekte|er du ai/, () => "Jeg er Felix, en digital assistent for Eiendomsfotografen. Jeg svarer på pris, ledig tid, levering og vær. Er det noe annet, ring Kim selv på 92 200 201."],
     [/ha det|hade|vi snakkes|snakkes/, () => "Ha det bra! Si fra om du lurer på mer."],
@@ -2238,7 +2251,7 @@ addEventListener("popstate", e => {
       ventende = null;
     }
     const dag = onsketDag(lq);
-    const vaer = /vær|regn|snø|\bsol\b|solskinn|overskyet|skyet|tåke|yr\.no|varsel|temperatur/.test(lq);
+    const vaer = /vær(?!e\b)|regn|snø|\bsol\b|solskinn|overskyet|skyet|tåke|yr\.no|varsel|temperatur/.test(lq);
     const ledigQ = /ledig|kalender|når kan|neste uke|bestille tid|første tid|neste tid/.test(lq) || (dag != null && /passer|bilder|foto|fotograf|komme|\btid\b|kan du|har du/.test(lq));
     if (vaer && /hvilket vær|beste vær|best vær|bra vær|ideell|ideelt|hva slags vær/.test(lq) && dag == null && faqMed("Hvilket vær")) { skriv(q,"d"); felixSnu(true, "Her er svaret!", 14000); return skriv(faqMed("Hvilket vær"), "f"); }
     if (vaer || (ledigQ && (sted || dag != null || sisteSted))) {
