@@ -520,7 +520,15 @@ html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
 .forslag button{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--text);font-size:13px;cursor:pointer}
 .chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .chat .knapp{padding:0 16px}
-@media(min-width:1000px){#felixrom{overflow:hidden}.rominne{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);align-items:center;gap:22px;max-width:1560px;height:calc(100dvh - 74px);padding:14px clamp(14px,3vw,32px)}.rominne>div:last-child{display:flex;flex-direction:column;height:100%;min-height:0}.rominne .chat{height:auto;flex:1;min-height:0}.rominne .forslag{flex-wrap:wrap}.rominne [data-vis="insta"]{overflow-y:auto;scrollbar-width:none;flex:1;min-height:0}.felixsc{max-width:none}}
+#felixrom[open]{display:flex;flex-direction:column;overflow:hidden}
+#felixrom .topp{position:static;flex:none}
+.rominne{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:1180px;width:100%;margin:0 auto;padding:12px clamp(14px,3vw,32px) 14px}
+.felixsc{flex:none;width:min(100%,calc(clamp(180px,42dvh,620px)*16/9));max-width:none;margin:0 auto}
+.rominne>div:last-child{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
+.rominne .chat{height:auto;flex:1;min-height:0}
+.rominne .forslag{flex-wrap:wrap}
+.rominne [data-vis="insta"]{overflow-y:auto;scrollbar-width:none;flex:1;min-height:0}
+@media(max-height:460px){#felixrom[open]{overflow-y:auto;display:block}.rominne{height:auto}.rominne .chat{height:70dvh}}
 
 .ribbon{pointer-events:none;position:fixed;left:12px;bottom:66px;z-index:var(--z-chat);background:rgba(14,13,12,.92);border:1px solid var(--warm);color:var(--warm);border-radius:99px;padding:4px 12px;font-size:12px}
 @media(max-width:600px){.ribbon{left:8px;bottom:72px}}
