@@ -61,7 +61,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font
 nav a:hover{color:var(--warm)}
 nav .knapp{margin-left:8px;text-shadow:none}
 nav .knapp:hover{color:#fff}
-@media(max-width:1280px){nav a:not(.knapp):not(.inn){display:none}}
+nav a.tlf{gap:8px;min-height:44px;padding:0 16px;margin-left:6px;border:1px solid rgba(243,239,233,.5);border-radius:99px;background:rgba(14,13,12,.5);font:500 16px var(--head);letter-spacing:.02em;text-shadow:none;will-change:transform;transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s}
+nav a.tlf:hover,nav a.tlf:focus-visible{background:var(--bg);border-color:var(--warm);color:#fff}
+@media(max-width:560px){nav a.inn{display:none}nav a.tlf{padding:0 12px;margin-left:2px;font-size:15px}}
+@media(max-width:1280px){nav a:not(.knapp):not(.inn):not(.tlf){display:none}}
 @media(max-width:900px){header .logo img{height:36px}header{height:66px}nav .knapp{padding:0 16px;font-size:15px}}
 @media(max-width:420px){nav a.inn{padding:0 6px;font-size:14px}header .logo img{height:30px}}
 
@@ -581,6 +584,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <a href="#sporsmal">Spørsmål</a>
     <a href="#om">Om meg</a>
     <a class="inn" href="#portal" data-portal>Logg inn</a>
+    <a class="tlf magnet" href="tel:+4792200201" aria-label="Ring Kim-David på 92 200 201"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1l-2.300 2.200z"/></svg>92&nbsp;200&nbsp;201</a>
     <a class="knapp" href="#ordre" data-bestill>Bestill foto</a>
   </nav>
 </header>
@@ -1050,6 +1054,16 @@ const GAL = [{"id": "g-br-kveld-fasade", "kat": "Kveld", "alt": "Trekledd bolig 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, attr, html) => { const e = document.createElement(tag); for (const k in attr || {}) e.setAttribute(k, attr[k]); if (html != null) e.innerHTML = html; return e; };
 const stille = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* magnetisk knapp: knappen søker mot musepekeren når den nærmer seg (som Play-knappen på vozix.no) */
+if (!stille && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const mag = $$(".magnet"), REKKE = 120, STYRKE = .4, MAKS = 16, klem = v => Math.max(-MAKS, Math.min(MAKS, v));
+  addEventListener("pointermove", e => mag.forEach(b => {
+    const r = b.getBoundingClientRect(); if (!r.width) return;
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    b.style.transform = Math.hypot(dx, dy) < REKKE + Math.max(r.width, r.height) / 2 ? "translate(" + klem(dx * STYRKE).toFixed(1) + "px," + klem(dy * STYRKE).toFixed(1) + "px)" : "";
+  }), {passive:true});
+  document.addEventListener("pointerleave", () => mag.forEach(b => b.style.transform = ""));
+}
 $$("[data-a]").forEach(i => i.src = A[i.dataset.a]);
 $$(".planer button").forEach(b => b.onclick = () => { const d = $("#planlys"), s = b.querySelector("img"), i = d.querySelector("img"); i.src = s.src; i.alt = s.alt; apneDialog(d); });
 $("#planlys .lukk").onclick = () => $("#planlys").close();
