@@ -803,7 +803,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
   <div class="vilkar">
     <div><b>Levering</b>Ferdig redigerte bilder før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager.</div>
     <div><b>Før fotografen kommer</b>Følg <a href="#klargjoring">klargjøringsinstruksen</a>, vask vinduene og flytt bilen.</div>
-    <div><b>Avbestilling</b>2 000 kr inkl. mva ved avbestilling senere enn 24 timer før, eller hvis boligen ikke er klar.</div>
+    <div><b>Avbestilling</b>1 600 kr inkl. mva ved avbestilling senere enn 24 timer før, eller hvis boligen ikke er klar.</div>
     <div><b>Drone</b>Avhenger av vær og luftrom. Fotograferingen kan måtte flyttes.</div>
     <div><b>Bruksrett</b>Bildene kan brukes til markedsføring av eiendommen.</div>
     <div><b>Betaling</b>14 dagers betalingsfrist.</div>
@@ -835,7 +835,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <details><summary>Hva om været stopper dronen?</summary><p>Dronefoto og dronefilm avhenger av vær og luftrom. Da avtaler vi ny tid for opptakene.</p></details>
     <details><summary>Har du lov til å fly drone på eiendommen min?</summary><p>Ja. Jeg er lisensiert droneoperatør med de nødvendige kompetansebevisene A1, A2 og A3, og operatørregistreringen er godkjent av Luftfartstilsynet. Jeg er forsikret for droneflyging, og jeg er medlem av UAS Norway. Jeg sjekker luftrom og vær før hver flyging, og avtaler ny tid hvis det ikke er trygt å fly.</p></details>
     <details><summary>Kommer det tillegg for helg?</summary><p>Ja, lørdag, søndag og helligdager gir et tillegg på 3 125 kr inkl. mva.</p></details>
-    <details><summary>Hva koster det å avbestille?</summary><p>2 000 kr inkl. mva ved avbestilling senere enn 24 timer før avtalen, eller hvis boligen ikke er klar for foto.</p></details>
+    <details><summary>Hva koster det å avbestille?</summary><p>1 600 kr inkl. mva ved avbestilling senere enn 24 timer før avtalen, eller hvis boligen ikke er klar for foto.</p></details>
     <details><summary>Hvordan kan bildene brukes, og hvordan betaler jeg?</summary><p>Bildene kan brukes til markedsføring av eiendommen. Du får faktura med 14 dagers betalingsfrist.</p></details>
   </div>
 </section>
@@ -887,7 +887,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
       <section><h3>Dronefoto</h3><ul><li>Gi gjerne naboene beskjed om at det flyr en drone i nabolaget på fotodagen.</li></ul></section>
       <section><h3>Kveldsbilder</h3><ul><li>Dekk gjerne bordet til festmiddag, eller sett frem ost og vin.</li><li>Legg til rette for peiskos med kaffe, bok og bakst.</li><li>Gjør klar grillen og uteplassen.</li></ul></section>
     </div>
-    <p class="ingress">Er boligen ikke klar for foto, kan det komme et gebyr på 2 000 kr inkl. mva.</p>
+    <p class="ingress">Er boligen ikke klar for foto, kan det komme et gebyr på 1 600 kr inkl. mva.</p>
     <div class="rad"><a class="knapp" href="#ordre" data-bestill>Bestill foto</a><a class="knapp stille" href="#tur">Til forsiden</a></div>
   </article>
 </div>
@@ -1007,7 +1007,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
           <details><summary>Les vilkårene</summary><ul>
             <li>Ferdig redigerte bilder leveres før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager.</li>
             <li>Betalingsfrist 14 dager.</li>
-            <li>Avbestillingsgebyr 2 000 kr inkl. mva hvis boligen ikke er klar for foto, eller ved avbestilling senere enn 24 timer før avtalen.</li>
+            <li>Avbestillingsgebyr 1 600 kr inkl. mva hvis boligen ikke er klar for foto, eller ved avbestilling senere enn 24 timer før avtalen.</li>
             <li>Boligen skal være klargjort etter klargjøringsinstruksen, med vaskede vinduer og bilen flyttet, før fotografen kommer.</li>
             <li>Dronefoto og dronefilm avhenger av vær og luftrom og kan måtte flyttes.</li>
             <li>Bildene kan brukes til markedsføring av eiendommen. Fotograf krediteres der det er praktisk.</li>
@@ -2260,7 +2260,7 @@ addEventListener("popstate", e => {
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
   const SVAR = [
-    [/regn|snø|mørkt|dårlig vær|været|vær på/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1600) + "."],
+    [/regn|snø|mørkt|dårlig vær|været|vær på/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + "."],
     [/kun tillegg|bare tillegg|kun ekstra|bare ekstra|bare drone|kun drone|bare film|kun film|bare kveld|kun kveld|uten (foto)?pakke|ingen fotopakke|tilleggstjenester|tillegg alene|bare dronebilder|kun dronebilder|bare dronefilm|kun dronefilm/, () => "Ja, du kan bestille bare tillegg. Velg «Ingen fotopakke», og velg så tilleggene du ønsker, for eksempel dronefilm, dronebilder eller kveldsbilder."],
     [/hvor lang tid|hvor lenge (tar|varer|bruker|er du|blir du)|tid på lokasjon|varighet|hvor mye tid/, () => "Tid på lokasjon avhenger av pakken:\nMini: 15 til 30 minutter\nLiten: 30 til 45 minutter\nStandard: 45 minutter til 1 time\nStor: 90 minutter\nEkstra stor: 2 timer\nSignatur: 4 timer"],
     [/hvor lenge.*(lenke|tilgjengelig|nedlast|ligger)/, () => "Privatkunder får en nedlastingslenke fra Dropbox. Spør Kim om hvor lenge lenken ligger tilgjengelig, så får du svar."],
@@ -2277,7 +2277,7 @@ addEventListener("popstate", e => {
     [/\braw\b|råbilde|rå bilde|råfil|ubehandlet/, () => "Nei, fotografen beholder raw-bildene, men kan i enkelte tilfeller sende dem til kunden."],
     [/himmel/, () => "Ja, himmelen byttes ut. Det er vanlig standard i bransjen."],
     [/åpningstid|hvor tidlig|når må jeg bestille|bestille senest|hvor lenge før|lurt å bestille/, () => "Det er lurt å bestille så tidlig som mulig, og senest 24 timer før avtalen. Er det krise, ring Kim og hør om han har tid. Åpningstiden følger lyset og sesongen: på vinteren er kjernetiden kl. 10 til 14, og på sommeren jobber vi til langt på kveld."],
-    [/flytt|ombestill|endre tid|bytte tid|ny tid|endre avtalen|endre bestilling|endring|endre på/, () => "Endringer og flytting av avtalen er gebyrfritt hvis Kim får melding senest 24 timer før. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1600) + ". Ring Kim på 92 200 201 eller skriv til ham."],
+    [/flytt|ombestill|endre tid|bytte tid|ny tid|endre avtalen|endre bestilling|endring|endre på/, () => "Endringer og flytting av avtalen er gebyrfritt hvis Kim får melding senest 24 timer før. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + ". Ring Kim på 92 200 201 eller skriv til ham."],
     [/360|virtuell|3d-tur|visningsfilm/, () => "Nei, 360-bilder og virtuell visning leverer ikke Kim."],
     [/tomt(?! rom)|tomter|tomteareal/, () => "Kim tar bilder av tomter og tegner inn omtrentlig tomteareal."],
     [/forskjell.*(dronefilm|flythrough|fly-through|fpv)|(dronefilm|flythrough|fly-through).*forskjell|hva er (en )?(dronefilm|flythrough|fly-through|fpv)/, () => "Dronefilm er en visuell presentasjon av boligen utvendig. Ved flythrough starter Kim ute, flyr inn gjennom boligen og rundt inne, og avslutter med å fly ut av boligen igjen."],
@@ -2288,12 +2288,12 @@ addEventListener("popstate", e => {
     [/ha det|hade|vi snakkes|snakkes/, () => "Ha det bra! Si fra om du lurer på mer."],
     [/ekstra.*bilde|bilde.*ekstra|flere bilder|bilder enn|over pakke|tatt flere|mer enn pakken/, () => "Er det 1, 2 eller 3 bilder over pakkens størrelse, koster det ikke noe ekstra. Blir det flere enn det, oppgraderer vi til neste pakke, eller tar " + ink(100) + " ekstra per bilde."],
     [/ledig|kalender|når kan|time|dato|neste uke|i morgen|bestille tid/, ledig],
-    [/avbest|avlys|kanseller|flytte/, () => "Avbestilling senere enn 24 timer før avtalen, eller en bolig som ikke er klar, koster " + ink(1600) + "."],
+    [/avbest|avlys|kanseller|flytte/, () => "Avbestilling senere enn 24 timer før avtalen, eller en bolig som ikke er klar, koster " + ink(1280) + "."],
     [/samme dag|haster|raskt/, () => "Sammedagslevering koster " + ink(1200) + " og må bestilles før kl. 13."],
     [/lever|ferdig|hvor lang|få.*bildene|høysesong/, () => "Ferdig redigerte bilder leveres før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager."],
     [/film|flythrough|fpv|video/, () => "Dronefilm, 30 til 60 sekunder, inne og ute:\nSammen med fotopakke: " + ink(3200) + "\nAlene: " + ink(5000)],
     [/lov.*drone|drone.*lov|tillatelse|lisens|forsikr|uas norway|operatør/, () => "Ja. Jeg er lisensiert droneoperatør med de nødvendige kompetansebevisene A1, A2 og A3, og operatørregistreringen er godkjent av Luftfartstilsynet. Jeg er forsikret for droneflyging, og jeg er medlem av UAS Norway. Jeg sjekker luftrom og vær før hver flyging, og avtaler ny tid hvis det ikke er trygt å fly."],
-    [/drone/, () => "Dronetillegg med 5 bilder (kun med fotopakke): " + ink(1600) + "\nDronebilder alene, 10 bilder: " + ink(2240) + "\nDronefilm: spør om «dronefilm».\nDrone avhenger av vær og luftrom."],
+    [/drone/, () => "Dronetillegg med 5 bilder (kun med fotopakke): " + ink(1280) + "\nDronebilder alene, 10 bilder: " + ink(2240) + "\nDronefilm: spør om «dronefilm».\nDrone avhenger av vær og luftrom."],
     [/utside|utvendig|hage|uteområde|fasade/, () => "Ja, bilder av utsiden og hagen er med. Antallet avhenger av pakken. Drone kommer som tillegg."],
     [/kveld|skumring/, () => "Kveldsbilder kl. 15 til 21: " + ink(3400) + "\nEtter kl. 21: " + ink(4400) + "\nKveldsversjon av et dagbilde: " + ink(400) + " per bilde."],
     [/styling|møbl|tomt rom|3d|oppussing|pusses opp/, () => "Ja, boliger uten møbler eller under oppussing kan fotograferes. Digital 3D-styling kan hjelpe og koster " + ink(600) + " per bilde. Dra i før og etter-bildet på siden for å se et eksempel."],
@@ -2311,7 +2311,7 @@ addEventListener("popstate", e => {
     [/pris|koste|pakke|hva tar/, () => "Fotopakker inkl. mva:\nMini, 10 bilder: 2 250 kr\nLiten, 20 bilder: 3 500 kr\nStandard, 25 bilder: 4 500 kr\nStor, 35 til 40 bilder: 6 000 kr\nEkstra stor, 50+: 8 000 kr\nSignatur: 16 000 kr\n\nTrykk «Bestill foto» for tillegg og totalpris."],
     [/forbered|rydd|klargjør|før dere/, () => "Følg klargjøringsinstruksen, vask vinduene og flytt bilen før fotografen kommer."],
     [/bruk|rettighet|opphav|eier/, () => "Du kan bruke bildene fritt, for eksempel til markedsføring av eiendommen. Kim beholder opphavsretten."],
-    [/vær|regn|snø|mørkt|mørk/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1600) + "."],
+    [/vær|regn|snø|mørkt|mørk/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + "."],
     [/logg|galleri|laste ned/, () => "Meglere får egen innlogging med leveringsgalleri. Trykk «Logg inn» øverst for å se demoen."],
     [/kontakt|ring|telefon|e-?post|mail/, () => "Ring 92 200 201 eller skriv til kim@focelix.no."],
     [/hvem|kim|erfaring/, () => "Kim-David Eriksen har jobbet som profesjonell boligfotograf siden 2013 og har bachelorgrad innen film og fotografi fra Australia. Han er lisensiert droneoperatør hos Luftfartstilsynet."],
