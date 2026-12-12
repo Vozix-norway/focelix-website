@@ -534,6 +534,9 @@ section.del#sporsmal{background:#f6f3ee;box-shadow:0 0 0 100vmax #f6f3ee;clip-pa
 .m{max-width:88%;padding:10px 13px;border-radius:12px;font-size:15px;white-space:pre-line}
 .m.f{background:var(--bg3);align-self:flex-start}
 .m.d{background:var(--red);color:#fff;align-self:flex-end}
+.m.tenker{padding:14px 16px;line-height:0}.m.tenker i{display:inline-block;width:7px;height:7px;margin:0 3px;border-radius:50%;background:var(--text);opacity:.3;animation:tenk 1.2s ease-in-out infinite}.m.tenker i:nth-child(2){animation-delay:.18s}.m.tenker i:nth-child(3){animation-delay:.36s}
+@keyframes tenk{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.m.tenker i{animation:none;opacity:.7}}
 .forslag{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
 .forslag button{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--text);font-size:13px;cursor:pointer}
 .chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
@@ -2171,6 +2174,7 @@ addEventListener("popstate", e => {
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
   const SVAR = [
+    [/^(?!.*(film|drone|flythrough|fpv))(?:(uten|ingen|kun|bare|alene).{0,30}(fotopakke|pakke)|(må|må jeg|trenger).{0,25}(fotopakke|pakke).{0,40}(3d|styling|plantegn)|(kun|bare|alene).{0,25}(3d|styling|plantegn|kveld)|(3d|styling|plantegn).{0,25}(kun|bare|alene))/, () => "Nei, du må ikke ha fotopakke. I bestillingen velger du «Ingen fotopakke» og minst ett tillegg, for eksempel 3D-styling (" + ink(600) + " per bilde), møblert plantegning (" + ink(500) + "), dronefilm eller kveldsbilder. Ekstra dronebilder (5 stk) krever fotopakke."],
     [/grunnlagt|stiftet|nytt navn|tidligere navn|når ble (focelix|firma|selskap|dere)|når startet (focelix|firma|selskap|dere)|hvor gammel(t)? er (focelix|firma|selskap)|kim david eriksen fotografi/, () => "Focelix er et nytt navn for Kim David Eriksen Fotografi, som har holdt på med boligfoto siden 2013."],
     [/hvor lenge.*(jobbet|holdt|drevet|fotografert|fotograf|boligfoto)|siden når|hvor mange år|diakrit|når begynte/, () => "Kim David begynte med boligfoto i Diakrit i 2013."],
     [/hvorfor.*(velge|focelix|eiendomsfotografen|deg|dere|kim)|hva skiller|hva gjør dere (bedre|spesiell)|hvor mange (oppdrag|objekter|boliger|jobber)/, () => "Kim David er veldig opptatt av linjer, lys og kvalitet i bildene, og bruker god tid på å vise boligen fra sin beste side. Han er en erfaren fotograf med over 9 000 objekter."],
@@ -2222,6 +2226,13 @@ addEventListener("popstate", e => {
     [/hei|hallo|god dag/, () => "Hei! Spør meg om pris, ledig tid eller levering."]
   ];
   const skriv = (t,hvem) => { const m = el("div",{class:"m " + hvem}); m.textContent = t; logg.appendChild(m); logg.scrollTop = logg.scrollHeight; return m; };
+  /* Felix tenker før han svarer: tre prikker, så teksten. Pausen er litt lengre for lengre svar. */
+  function tenk(tekst){
+    const m = skriv("", "f tenker"); m.innerHTML = "<i></i><i></i><i></i>"; m.setAttribute("aria-label", "Felix tenker");
+    felixSnu(true, "Hmm, la meg tenke...", 20000);
+    const ms = stille ? 150 : 1100 + Math.min(1700, tekst.length * 9) + Math.random() * 500;
+    setTimeout(() => { m.classList.remove("tenker"); m.removeAttribute("aria-label"); m.textContent = tekst; logg.scrollTop = logg.scrollHeight; felixSnu(true, "Her er svaret!", 14000); }, ms);
+  }
   /* ---------- vær fra Meteorologisk institutt (samme data som yr.no) ---------- */
   const PLASSER = [[/jessheim/,"Jessheim",60.141,11.175],[/lillestr/,"Lillestrøm",59.956,11.049],[/nittedal|rotnes/,"Nittedal",60.06,10.862],[/lørenskog/,"Lørenskog",59.93,10.96],[/gjerdrum/,"Gjerdrum",60.07,11.03],[/hadeland|jaren|\bgran\b/,"Hadeland",60.34,10.38],[/oslo|grünerløkka|grorud|groruddalen/,"Oslo",59.913,10.752],[/skedsmokorset|strømmen|romerike/,"Skedsmokorset",59.98,11.03]];
   const osloDato = t => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo"}).format(t);
@@ -2298,10 +2309,11 @@ addEventListener("popstate", e => {
   const stamme = s => s.toLowerCase().replace(/[^a-zæøåéü0-9 ]/g, " ").split(/\s+/).filter(w => w.length >= 4 && !STOPP.has(w)).map(w => w.slice(0, 5));
   let faqIndeks = null;
   const faq = () => faqIndeks || (faqIndeks = $$(".faq details").map(d => ({sp: d.querySelector("summary").textContent, svar: d.querySelector("p").textContent.trim(), a: new Set(stamme(d.querySelector("summary").textContent)), b: new Set(stamme(d.querySelector("p").textContent))})));
-  function faqSvar(lq){
-    const q = stamme(lq); if (!q.length) return null; let best = null, bs = 0;
-    faq().forEach(f => { let a = 0, b = 0; q.forEach(w => { if (f.a.has(w)) a++; else if (f.b.has(w)) b++; }); const s = a * 2 + b; if ((a >= 1 && a + b >= 2 || a >= 2) && s > bs) { bs = s; best = f; } });
-    return best && best.svar;
+  function faqTreff(lq){
+    const q = stamme(lq); if (!q.length) return null; let best = null, bs = 0, ba = 0, bn = 0;
+    faq().forEach(f => { let a = 0, b = 0; q.forEach(w => { if (f.a.has(w)) a++; else if (f.b.has(w)) b++; }); const s = a * 2 + b; if ((a >= 1 && a + b >= 2 || a >= 2) && s > bs) { bs = s; best = f; ba = a / Math.max(1, f.a.size); bn = a; } });
+    /* sterk treff: spørsmålet ligner tydelig på et av FAQ-spørsmålene, og går foran de generelle nøkkelordreglene */
+    return best && {svar: best.svar, sterk: bn >= 2 && ba >= .6};
   }
   const faqMed = start => { const f = faq().find(x => x.sp.startsWith(start)); return f && f.svar; };
   const IKKE = "Det er jeg ikke sikker på. Ring Kim selv på 92 200 201, så får du svar. Beklager at jeg ikke fant noe. Er det noe annet du lurer på?";
@@ -2312,22 +2324,21 @@ addEventListener("popstate", e => {
     if (ventende) {   /* Felix spurte hvor du holder til */
       const v = ventende;
       if (sted) { ventende = null; sisteSted = sted; skriv(q,"d"); return vaerSvar(v.lq, v.vaer, v.ledigQ, sted); }
-      if (lq.length <= 40 && !/\?/.test(lq)) { skriv(q,"d"); setTimeout(() => skriv("Det stedet har jeg ikke i oversikten min. Skriv gjerne nærmeste av " + STEDLISTE + ", eller ring Kim selv på 92 200 201.","f"), 300); return; }
+      if (lq.length <= 40 && !/\?/.test(lq)) { skriv(q,"d"); tenk("Det stedet har jeg ikke i oversikten min. Skriv gjerne nærmeste av " + STEDLISTE + ", eller ring Kim selv på 92 200 201."); return; }
       ventende = null;
     }
     const dag = onsketDag(lq);
     const vaer = /vær(?!e\b)|regn|snø|\bsol\b|solskinn|overskyet|skyet|tåke|yr\.no|varsel|temperatur/.test(lq);
     const ledigQ = /ledig|kalender|når kan|neste uke|bestille tid|første tid|neste tid/.test(lq) || (dag != null && /passer|bilder|foto|fotograf|komme|\btid\b|kan du|har du/.test(lq));
-    if (vaer && /hvilket vær|beste vær|best vær|bra vær|ideell|ideelt|hva slags vær/.test(lq) && dag == null && faqMed("Hvilket vær")) { skriv(q,"d"); felixSnu(true, "Her er svaret!", 14000); return skriv(faqMed("Hvilket vær"), "f"); }
+    if (vaer && /hvilket vær|beste vær|best vær|bra vær|ideell|ideelt|hva slags vær/.test(lq) && dag == null && faqMed("Hvilket vær")) { skriv(q,"d"); return tenk(faqMed("Hvilket vær")); }
     if (vaer || (ledigQ && (sted || dag != null || sisteSted))) {
       skriv(q,"d"); sted = sted || sisteSted;
-      if (!sted) { ventende = {lq, vaer, ledigQ}; felixSnu(true, "Hvor holder du til?", 12000); return setTimeout(() => skriv("Gjerne! Hvor holder du til? Skriv for eksempel " + STEDLISTE + ".","f"), 300); }
+      if (!sted) { ventende = {lq, vaer, ledigQ}; felixSnu(true, "Hvor holder du til?", 12000); return tenk("Gjerne! Hvor holder du til? Skriv for eksempel " + STEDLISTE + "."); }
       sisteSted = sted; return vaerSvar(lq, vaer, ledigQ, sted);
     }
-    felixSnu(true, "La meg se...", 14000);
     skriv(q,"d");
-    const treff = SVAR.find(([r]) => r.test(lq));
-    setTimeout(() => { skriv(treff ? treff[1]() : (faqSvar(lq) || IKKE),"f"); felixSnu(true, "Her er svaret!", 14000); }, 250);
+    const treff = SVAR.find(([r]) => r.test(lq)), f = faqTreff(lq);
+    tenk(f && f.sterk ? f.svar : treff ? treff[1]() : f ? f.svar : IKKE);
   }
   const apne = () => { if (!logg.children.length) skriv("Hei, jeg er Felix. Spør meg om pris, ledig tid eller levering.","f"); apneDialog(rom); if (window.startRommet) startRommet(); };
   $("#chatlukk").onclick = () => rom.close();
