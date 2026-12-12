@@ -107,9 +107,9 @@ linear-gradient(var(--c),var(--c)) 100% 100%/var(--s) 2px,linear-gradient(var(--
 @media(min-width:701px) and (max-height:800px){.stopp{max-height:calc(100dvh - 120px);padding:16px 20px}.stopp h2{font-size:24px!important}.gang{margin-top:10px}.gang li{padding-bottom:7px;grid-template-columns:28px 1fr}.gang li::before{width:28px;height:28px;font-size:13px}.gang li:not(:last-child)::after{left:14px;top:30px}.gang b{font-size:15px}.gang span{font-size:13px;line-height:1.35}.tall{margin-top:10px}.tall b{font-size:24px}.stopp .rad{margin-top:12px}.fliser{margin-top:10px;gap:6px}.fliser a{font-size:12px}}
 @media(min-width:701px) and (max-height:850px){.stopp{max-height:calc(100dvh - 130px)}.stopp h2{font-size:28px}.valgliste{gap:4px;margin-top:10px}.valgliste a{padding:5px 12px}.valgliste small{line-height:1.35}}
 .valgliste a.sig{border-color:var(--warm)}
-.valgliste a.populaer{position:relative;border-color:var(--red-hi);margin-top:6px}
+.valgliste a.populaer{position:relative}
 .stempel{position:static;margin-left:10px;vertical-align:2px;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 10px 0 7px;font:600 11.5px/1 var(--head);font-style:normal;text-transform:uppercase;letter-spacing:.09em;white-space:nowrap;background:var(--red-hi);color:#fff;border-radius:99px;box-shadow:0 0 0 1px rgba(255,255,255,.85);-webkit-font-smoothing:antialiased}
-.stempel svg{width:12px;height:12px;flex:none;display:block}
+.stempel svg{width:12px;height:12px;flex:none;display:block}.stempel.penger{background:var(--warm);color:#1a1410;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.stempel.penger svg{width:15px;height:15px}
 .tall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .tall b{display:block;font:400 30px var(--head);white-space:nowrap}.tall span{color:var(--muted);font-size:13px}
 .hvem{left:50%;width:min(940px,calc(100% - 28px));transform:translate(-50%,calc(-50% + 18px));text-align:center}
@@ -650,7 +650,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         <a class="populaer" href="#ordre" data-bestill data-velg="standard"><b>Standard<em class="stempel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Mest valgt</em></b><span>4 500 kr</span><small>25 bilder, passer til 3-roms og leiligheter under 100&nbsp;kvm</small></a>
         <a href="#ordre" data-bestill data-velg="stor"><b>Stor</b><span>6 000 kr</span><small>35 til 40 bilder. Passer til rekkehus, enebolig og 4-roms leiligheter over 100&nbsp;kvm</small></a>
         <a href="#ordre" data-bestill data-velg="xl"><b>Ekstra stor</b><span>8 000 kr</span><small>50+ bilder. Store eneboliger, villaer og småbruk/gårdsbruk</small></a>
-        <a class="sig" href="#ordre" data-bestill data-velg="signatur"><b>Signatur</b><span>16 000 kr</span><small>50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm 60 sekunder</small></a>
+        <a class="sig" href="#ordre" data-bestill data-velg="signatur"><b>Signatur<em class="stempel penger"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 1.8h6l-1.700 3.300C16.900 6.500 19.200 10 19.200 14.200c0 4.200-3.100 7.800-7.200 7.800s-7.200-3.600-7.200-7.800c0-4.200 2.300-7.700 5.900-9.100z"/><path d="M12 9.500v9M14.300 11.800c0-1.100-1-1.700-2.300-1.700s-2.300.6-2.300 1.700 1 1.500 2.300 1.800 2.300.7 2.300 1.800-1 1.700-2.300 1.700-2.300-.6-2.300-1.700" fill="none" stroke="#f1c9a0" stroke-width="1.6" stroke-linecap="round"/></svg>Mest for pengene</em></b><span>16 000 kr</span><small>50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm 60 sekunder</small></a>
       </div>
       <p class="under"><a href="#bestill">Alle priser, inkl. mva</a></p>
     </div>
