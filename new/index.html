@@ -545,6 +545,16 @@ section.del#sporsmal{background:#f6f3ee;box-shadow:0 0 0 100vmax #f6f3ee;clip-pa
 .rominne>div:last-child{display:flex;flex-direction:column;width:100%}
 .rominne .chat{height:clamp(340px,62dvh,640px);flex:none}
 .rominne .forslag{flex-wrap:wrap}
+/* bred skjerm (f.eks. full HD): alt på én side uten rulling, rommet til venstre og chatten til høyre */
+@media(min-width:900px) and (min-height:480px){
+#felixrom[open]{display:flex;flex-direction:column;overflow:hidden}
+#felixrom .topp{position:static;flex:none}
+.rominne{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(360px,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:20px;max-width:1760px;padding:14px clamp(14px,2vw,32px) 18px}
+.felixsc{width:min(100%,calc((100dvh - 128px)*16/9));margin:0}
+.rominne>div:last-child{height:100%;min-height:0;display:flex;flex-direction:column;align-self:stretch}
+.rominne .chat{flex:1;height:auto;min-height:0}
+.rominne [data-vis="insta"]{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+}
 
 .ribbon{pointer-events:none;position:fixed;left:12px;bottom:66px;z-index:var(--z-chat);background:rgba(14,13,12,.92);border:1px solid var(--warm);color:var(--warm);border-radius:99px;padding:4px 12px;font-size:12px}
 @media(max-width:600px){.ribbon{left:8px;bottom:72px}}
@@ -2428,9 +2438,9 @@ addEventListener("popstate", e => {
   setTimeout(() => $("#felixflyt").classList.add("rolig"), 7000);
   /* Felix snur seg mot deg når du skriver, og tilbake til jobben etterpå */
   const romEl = $("#felixscene"), sprak = $(".felixsc .boble"); let snuTimer = 0;
-  const passChat = () => { if (!rom.open) return; $("#chat").style.height = Math.round(Math.max(340, Math.min(640, innerHeight * .62))) + "px"; };
+  const passChat = () => { if (!rom.open) return; $("#chat").style.height = matchMedia("(min-width:900px) and (min-height:480px)").matches ? "" : Math.round(Math.max(340, Math.min(640, innerHeight * .62))) + "px"; };
   addEventListener("resize", passChat); new MutationObserver(passChat).observe(rom, {attributes:true, attributeFilter:["open"]}); setTimeout(passChat, 300);
-  const tilRom = () => { passChat(); romEl.scrollIntoView({block:"start", behavior:"smooth"}); };
+  const tilRom = () => { passChat(); if (!matchMedia("(min-width:900px) and (min-height:480px)").matches) romEl.scrollIntoView({block:"start", behavior:"smooth"}); };
   window.felixSnu = (fram, tekst, ms) => { clearTimeout(snuTimer); romEl.classList.toggle("frem", fram); sprak.textContent = fram ? (tekst || "") : ""; if (fram && ms) snuTimer = setTimeout(() => felixSnu(false), ms); };
   $("#felixhit").onclick = () => { felixSnu(true, "Hva lurer du på?", 8000); $("#spm").focus({preventScroll:true}); };
   $("#spm").addEventListener("focus", () => { felixSnu(true, ["Ja, spør løs!","Spør i vei!","Hva lurer du på?"][Math.floor(Math.random()*3)]); tilRom(); });
