@@ -2296,6 +2296,16 @@ addEventListener("popstate", e => {
   }
   /* svar eieren har godkjent i treningsrunder, går foran de generelle reglene (2026-12-12 runde 1) */
   const FASTE = [
+    [/tomme? (bolig|leilighet|hus|rom)|umøblert|ikke møblert|uten møbler|møblert eller|må (boligen|den|det) være møblert|tom bolig/, "Ja, det går fint. Vurder digital styling for å gjøre tomme rom mer innbydende.", 0],
+    [/(hva|hvordan)\s.{0,20}(\ber\b|fungerer|innebærer|menes).{0,20}(digital|virtuell|3d)[ -]?(styling|møblering)|hva er (3d[ -]?)?styling/, "Vi legger inn møbler og interiør i bildene digitalt, så tomme rom får en følelse av hjem. Det merkes tydelig som digitalt møblert i annonsen.", 0],
+    [/hvor mange bilder|antall bilder|hvor mange.{0,20}bilder.{0,15}(får|er|følger|med)|bilder.{0,15}(i|per|pr) (pakke|pakken)/, "Mini 10, Liten 20, Standard 25, Stor 35 til 40 og Signatur 50 bilder. Se prisene og detaljene i bestillingen.", 0],
+    [/^(?!.*drone).*((flere|ekstra|mer|mange|noen) bilder|bilder (utover|i tillegg|ekstra|mer enn)|få mer enn|ta flere)/, "Man får som regel alltid med et par bilder ekstra kostnadsfritt, men om det blir flere enn 2 til 3 bilder, oppgraderes pakken eller du betaler for de ekstra bildene.", 0],
+    [/(i helg|helgen|helger|lørdag|søndag|på kveld|kveldstid|etter jobb|etter arbeidstid|utenom arbeidstid)/, () => "Kveldsbilder er en egen pakke og kan tas i tillegg til fotopakke ved skumringen. Fotografering i helger kan bestilles mot et tillegg på " + ink(2500) + ". Kontakt i så fall Kim på 92 200 201 for å avtale.", 1],
+    [/ikke (er )?(så )?fornøyd|misfornøyd|reklam|klage|dårlige bilder|ikke bra nok|ikke fornøyd/, "Si fra, så retter Kim det du ikke er fornøyd med. Fargejusteringer og små endringer er inkludert.", 0],
+    [/retusj|redigerer dere|redigert|redigering|photoshop|etterarbeid|bearbeid/, "Ja, alle bildene er ferdig redigert før levering.", 0],
+    [/hvordan.{0,20}(får|mottar|leveres|sendes).{0,20}bilde|levering av bildene|leveringsmåte|sendes bildene|dropbox|wetransfer|nedlastingslenke|nedlastningslenke/, "Bildene sendes i utgangspunktet rett til megler, men en nedlastingslenke til Dropbox kan lages, eller du kan be megler sende deg bildene via WeTransfer.", 0],
+    [/hvor lenge.{0,30}(lenke|nedlast|laste ned|tilgjengelig|ligger)|lenken.{0,25}(utløper|slettes|forsvinner|tilgjengelig)/, "Dropbox-lenken er tilgjengelig i 4 uker, men det anbefales å laste ned bildene så fort som mulig.", 0],
+    [/\bai\b|kunstig intelligens|ekte bilder|er (bildene|dronefilmene?) ekte|manipulert|falske|datagenerert/, "Alle bilder og dronefilmer er ekte og tatt av Kim. Det eneste digitale er styling og plantegning, som er tydelig merket.", 0],
     [/(snør|snø(en|vær|fall)?\b).{0,30}(foto|fotografer|tar? (du |dere )?bilder|jobbe|komme|flytte)|(foto|fotografer|tar? (du |dere )?bilder).{0,30}(snør|snø\b|snøen)|hva (om|skjer|hvis).{0,20}(snør|snø\b)/, "Ved mye nedbør anbefales det å flytte fotograferingen. Flytt senest 24 timer før avtalen ved å ringe Kim på 92 200 201.", 1],
     [/hva (skjer|om|hvis).{0,25}(regn|nedbør)|(ved|hvis|når).{0,15}(kraftig )?(regn|nedbør).{0,25}(dagen|fotograferingen|avtalen|flytte)|regner det.{0,20}(dagen|da)\b/, "Ved mye nedbør anbefales det å flytte fotograferingen. Flytt senest 24 timer før avtalen ved å ringe Kim på 92 200 201.", 0],
     [/(hvilket|hva slags|beste|\bbest\b|bra|ideelt|ideell) vær|vær.{0,20}(\bbest\b|ideelt|passer best)/, "Lett overskyet gir myk, jevn belysning og de beste resultatene. Sol er fint også, men gir harde skygger. Vi bytter alltid himmelen.", 1],
@@ -2497,7 +2507,7 @@ addEventListener("popstate", e => {
     }
     const dag = onsketDag(lq);
     const fast = FASTE.find(([r, k]) => r.test(lq) && (!k || dag == null));
-    if (fast) { skriv(q,"d"); return tenk(fast[1]); }
+    if (fast) { skriv(q,"d"); return tenk(typeof fast[1] === "function" ? fast[1]() : fast[1]); }
     const vaer = /vær(?!e\b)|regn|snø|\bsol\b|solskinn|overskyet|skyet|tåke|yr\.no|varsel|temperatur/.test(lq);
     const ledigQ = /ledig|kalender|når kan|neste uke|bestille tid|første tid|neste tid/.test(lq) || (dag != null && /passer|bilder|foto|fotograf|komme|\btid\b|kan du|har du/.test(lq));
     if (vaer && /hvilket vær|beste vær|best vær|bra vær|ideell|ideelt|hva slags vær/.test(lq) && dag == null && faqMed("Hvilket vær")) { skriv(q,"d"); return tenk(faqMed("Hvilket vær")); }
