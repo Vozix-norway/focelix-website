@@ -538,15 +538,13 @@ section.del#sporsmal{background:#f6f3ee;box-shadow:0 0 0 100vmax #f6f3ee;clip-pa
 .forslag button{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--text);font-size:13px;cursor:pointer}
 .chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .chat .knapp{padding:0 16px}
-#felixrom[open]{display:flex;flex-direction:column;overflow:hidden}
-#felixrom .topp{position:static;flex:none}
-.rominne{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:1180px;width:100%;margin:0 auto;padding:12px clamp(14px,3vw,32px) 14px}
-.felixsc{flex:none;width:min(100%,calc(clamp(180px,42dvh,620px)*16/9));max-width:none;margin:0 auto}
-.rominne>div:last-child{display:flex;flex-direction:column;flex:1;min-height:0;width:100%}
-.rominne .chat{height:auto;flex:1;min-height:0}
+#felixrom[open]{display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#felixrom .topp{position:sticky;top:0;z-index:3}
+.rominne{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:1180px;width:100%;margin:0 auto;padding:14px clamp(14px,3vw,32px) 60px}
+.felixsc{flex:none;width:min(100%,calc(clamp(220px,52dvh,640px)*16/9));max-width:none;margin:0 auto}
+.rominne>div:last-child{display:flex;flex-direction:column;width:100%}
+.rominne .chat{height:clamp(340px,62dvh,640px);flex:none}
 .rominne .forslag{flex-wrap:wrap}
-.rominne [data-vis="insta"]{overflow-y:auto;scrollbar-width:none;flex:1;min-height:0}
-@media(max-height:460px){#felixrom[open]{overflow-y:auto;display:block}.rominne{height:auto}.rominne .chat{height:70dvh}}
 
 .ribbon{pointer-events:none;position:fixed;left:12px;bottom:66px;z-index:var(--z-chat);background:rgba(14,13,12,.92);border:1px solid var(--warm);color:var(--warm);border-radius:99px;padding:4px 12px;font-size:12px}
 @media(max-width:600px){.ribbon{left:8px;bottom:72px}}
@@ -2430,7 +2428,7 @@ addEventListener("popstate", e => {
   setTimeout(() => $("#felixflyt").classList.add("rolig"), 7000);
   /* Felix snur seg mot deg når du skriver, og tilbake til jobben etterpå */
   const romEl = $("#felixscene"), sprak = $(".felixsc .boble"); let snuTimer = 0;
-  const passChat = () => { if (!rom.open) return; const h = innerHeight - 64 - romEl.offsetHeight - 70 - 30; $("#chat").style.height = Math.max(230, h) + "px"; };
+  const passChat = () => { if (!rom.open) return; $("#chat").style.height = Math.round(Math.max(340, Math.min(640, innerHeight * .62))) + "px"; };
   addEventListener("resize", passChat); new MutationObserver(passChat).observe(rom, {attributes:true, attributeFilter:["open"]}); setTimeout(passChat, 300);
   const tilRom = () => { passChat(); romEl.scrollIntoView({block:"start", behavior:"smooth"}); };
   window.felixSnu = (fram, tekst, ms) => { clearTimeout(snuTimer); romEl.classList.toggle("frem", fram); sprak.textContent = fram ? (tekst || "") : ""; if (fram && ms) snuTimer = setTimeout(() => felixSnu(false), ms); };
