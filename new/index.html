@@ -1986,7 +1986,7 @@ function visKvittering(){
 
 /* ---------- megler, faktura, melding og bekreftelse ---------- */
 const BETALERE = {privat:[["selv","Jeg betaler"]], megler:[["foretak","Meglerforetaket"],["selger","Selger"]], bedrift:[["firma","Firmaet"]]};
-const HURTIG = ["Saksnummer","Parkering","Skal ikke fotograferes","Annet"];
+const HURTIG = ["Saksnummer","Etasje / leilighetsnummer","Skal ikke fotograferes","Annet"];
 let demokode = "";
 HURTIG.forEach(h => { const b = el("button",{type:"button"},"+ " + h); b.onclick = () => { const a = $("#annet"); a.value += (a.value.trim() ? "\n" : "") + h + ": "; a.focus(); }; $("#hurtig").appendChild(b); });
 let MEGLER = null;
