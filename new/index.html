@@ -2384,7 +2384,7 @@ addEventListener("popstate", e => {
     setTimeout(() => { m.classList.remove("tenker"); m.removeAttribute("aria-label"); m.textContent = tekst; logg.scrollTop = logg.scrollHeight; felixSnu(true, "Her er svaret!", 14000); }, ms);
   }
   /* ---------- vær fra Meteorologisk institutt (samme data som yr.no) ---------- */
-  const PLASSER = [[/jessheim/,"Jessheim",60.141,11.175],[/lillestr/,"Lillestrøm",59.956,11.049],[/nittedal|rotnes/,"Nittedal",60.06,10.862],[/lørenskog/,"Lørenskog",59.93,10.96],[/gjerdrum/,"Gjerdrum",60.07,11.03],[/hadeland|jaren|\bgran\b/,"Hadeland",60.34,10.38],[/oslo|grünerløkka|grorud|groruddalen/,"Oslo",59.913,10.752],[/skedsmokorset|strømmen|romerike/,"Skedsmokorset",59.98,11.03]];
+  const PLASSER = [[/nordstrand|ekeberg|lambertseter|manglerud|bekkelaget|ljan\b/,"Nordstrand",59.845,10.80],[/grefsen|sagene|torshov|majorstuen|frogner|ullern|vinderen|holmenkollen|skøyen|bygdøy|st\.? ?hanshaugen|sentrum|furuset|stovner|bjerke|østensjø|bøler|ensjø|tøyen|løren|gamle oslo|vestre aker|nordre aker|nordberg|røa\b/,"Oslo",59.913,10.752],[/bærum|sandvika|lysaker|fornebu|stabekk/,"Bærum",59.89,10.52],[/asker\b/,"Asker",59.833,10.435],[/jessheim/,"Jessheim",60.141,11.175],[/lillestr/,"Lillestrøm",59.956,11.049],[/nittedal|rotnes/,"Nittedal",60.06,10.862],[/lørenskog/,"Lørenskog",59.93,10.96],[/gjerdrum/,"Gjerdrum",60.07,11.03],[/hadeland|jaren|\bgran\b/,"Hadeland",60.34,10.38],[/oslo|grünerløkka|grorud|groruddalen/,"Oslo",59.913,10.752],[/skedsmokorset|strømmen|romerike/,"Skedsmokorset",59.98,11.03]];
   const osloDato = t => new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Oslo"}).format(t);
   const osloTime = t => +new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Oslo",hour:"2-digit",hour12:false}).format(t);
   const vaerCache = {};
@@ -2436,11 +2436,20 @@ addEventListener("popstate", e => {
       svar = ut.join("\n".replace("\n","\n")) + stedtekst + kilde;
     } else {
       const sol = /\bsol/.test(lq), mykt = /overskyet|skyet|grått/.test(lq), ut = [], dn = onsketDag(lq); let tittel = "";
+      if (dn == null && /neste uke/.test(lq)) {   /* anbefaling for neste ukes hverdager */
+        const m0 = (8 - idag.getDay()) % 7 || 7, rad = [];
+        for (let i = m0; i < m0 + 5; i++) { const d = dagN(i); rad.push({d, t: ledige(d), w: v[osloDato(d)]}); }
+        const poeng = r => !r.t.length ? -1 : ({lett:4, overskyet:3, sol:2}[r.w && r.w.k] ?? (r.w ? 0 : 1));
+        const best = rad.slice().sort((a, b) => poeng(b) - poeng(a))[0];
+        const linjer = rad.map(r => dtekst(r.d) + ": " + (r.t.length ? "ledig kl. " + r.t.slice(0,3).join(", ") : "ingen ledige tider") + (r.w ? ", " + r.w.tekst + "." : ", varselet rekker ikke så langt ennå."));
+        const anb = poeng(best) < 0 ? "Jeg har dessverre ingen ledige tider neste uke i eksempelkalenderen." : "Jeg anbefaler " + dtekst(best.d) + (best.t.length ? " kl. " + (best.t.includes("11.00") ? "11.00" : best.t[0]) : "") + (best.w ? ": " + best.w.tekst + "." : ".") + " Lett skyet eller overskyet gir mykest lys og de beste boligbildene.";
+        ventemld.textContent = "Neste uke i " + navn + ":\n" + linjer.join("\n") + "\n\n" + anb + stedtekst + kilde; logg.scrollTop = logg.scrollHeight; felixSnu(true, "Her er svaret!", 14000); return;
+      }
       if (dn != null) {   /* spesifikk dag: «passer det i morgen?» */
         const d = dagN(dn), tt = helg(d) ? [] : ledige(d), w = v[osloDato(d)];
         const vtekst = w ? "I " + navn + " er det " + w.tekst + ", ca. " + w.tmp + " grader." : "Værvarselet rekker ikke så langt ennå.";
-        if (tt.length) { ventemld.textContent = dnavn(dn) + " (" + dtekst(d) + ") har jeg ledig kl. " + tt.slice(0,4).join(", ") + ". " + vtekst + stedtekst + kilde; logg.scrollTop = logg.scrollHeight; felixSnu(true, "Her er svaret!", 14000); return; }
-        tittel = dnavn(dn) + " (" + dtekst(d) + ") har jeg dessverre ikke ledige tider. " + vtekst + "\n\nNeste ledige tider i " + navn + ":\n";
+        if (tt.length) { ventemld.textContent = dnavn(dn) + (dnavn(dn) === dtekst(d) ? "" : " (" + dtekst(d) + ")") + " har jeg ledig kl. " + tt.slice(0,4).join(", ") + ". " + vtekst + stedtekst + kilde; logg.scrollTop = logg.scrollHeight; felixSnu(true, "Her er svaret!", 14000); return; }
+        tittel = dnavn(dn) + (dnavn(dn) === dtekst(d) ? "" : " (" + dtekst(d) + ")") + " har jeg dessverre ikke ledige tider. " + vtekst + "\n\nNeste ledige tider i " + navn + ":\n";
       }
       for (let i = 1; i <= 10 && ut.length < 3; i++) {
         const d = dagN(i), t = helg(d) ? [] : ledige(d), w = v[osloDato(d)]; if (!t.length) continue;
