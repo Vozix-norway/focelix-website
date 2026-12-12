@@ -2296,8 +2296,8 @@ addEventListener("popstate", e => {
   }
   /* svar eieren har godkjent i treningsrunder, går foran de generelle reglene (2026-12-12 runde 1) */
   const FASTE = [
-    [/(snør|snø(en|vær|fall)?\b).{0,30}(foto|fotografer|tar? (du |dere )?bilder|jobbe|komme|flytte)|(foto|fotografer|tar? (du |dere )?bilder).{0,30}(snør|snø\b|snøen)|hva (om|skjer|hvis).{0,20}(snør|snø\b)/, "Vi fotograferer likevel, men flytter drone og utvendige bilder hvis det snør kraftig.", 1],
-    [/hva (skjer|om|hvis).{0,25}(regn|nedbør)|(ved|hvis|når).{0,15}(kraftig )?(regn|nedbør).{0,25}(dagen|fotograferingen|avtalen|flytte)|regner det.{0,20}(dagen|da)\b/, "Ved kraftig nedbør anbefales det å flytte fotograferingen til en annen dag. Følg med på været og gi beskjed senest 24 timer før fotografering om du ønsker å flytte avtalen kostnadsfritt.", 0],
+    [/(snør|snø(en|vær|fall)?\b).{0,30}(foto|fotografer|tar? (du |dere )?bilder|jobbe|komme|flytte)|(foto|fotografer|tar? (du |dere )?bilder).{0,30}(snør|snø\b|snøen)|hva (om|skjer|hvis).{0,20}(snør|snø\b)/, "Ved mye nedbør anbefales det å flytte fotograferingen. Flytt senest 24 timer før avtalen ved å ringe Kim på 92 200 201.", 1],
+    [/hva (skjer|om|hvis).{0,25}(regn|nedbør)|(ved|hvis|når).{0,15}(kraftig )?(regn|nedbør).{0,25}(dagen|fotograferingen|avtalen|flytte)|regner det.{0,20}(dagen|da)\b/, "Ved mye nedbør anbefales det å flytte fotograferingen. Flytt senest 24 timer før avtalen ved å ringe Kim på 92 200 201.", 0],
     [/(hvilket|hva slags|beste|\bbest\b|bra|ideelt|ideell) vær|vær.{0,20}(\bbest\b|ideelt|passer best)/, "Lett overskyet gir myk, jevn belysning og de beste resultatene. Sol er fint også, men gir harde skygger. Vi bytter alltid himmelen.", 1],
     [/\btåke|tåkete|tåkevær/, "Tåke gir lite lys og lite detaljer utendørs, så vi anbefaler en annen dag for utvendige bilder. Innendørs fungerer fint.", 1],
     [/(vind|blåser|storm|kuling).{0,40}(drone|fly)|(drone|fly).{0,40}(vind|blåser|storm|kuling)/, "Dronen kan fint fly i opptil 10 m/s, men over det anbefales det å flytte til en dag det ikke blåser så mye.", 0],
