@@ -108,7 +108,8 @@ linear-gradient(var(--c),var(--c)) 100% 100%/var(--s) 2px,linear-gradient(var(--
 @media(min-width:701px) and (max-height:850px){.stopp{max-height:calc(100dvh - 130px)}.stopp h2{font-size:28px}.valgliste{gap:4px;margin-top:10px}.valgliste a{padding:5px 12px}.valgliste small{line-height:1.35}}
 .valgliste a.sig{border-color:var(--warm)}
 .valgliste a.populaer{position:relative;border-color:var(--red-hi);margin-top:6px}
-.stempel{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-4deg);font:600 11px/1 var(--head);font-style:normal;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;padding:5px 10px;background:var(--red);color:#fff;border:1px solid #fff;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.stempel{position:absolute;top:-13px;right:14px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 11px 0 9px;font:600 11.5px/1 var(--head);font-style:normal;text-transform:uppercase;letter-spacing:.09em;white-space:nowrap;background:var(--red-hi);color:#fff;border-radius:99px;box-shadow:0 0 0 1.5px rgba(255,255,255,.92),0 4px 12px rgba(0,0,0,.5);-webkit-font-smoothing:antialiased}
+.stempel svg{width:12px;height:12px;flex:none;display:block}
 .tall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .tall b{display:block;font:400 30px var(--head);white-space:nowrap}.tall span{color:var(--muted);font-size:13px}
 .hvem{left:50%;width:min(940px,calc(100% - 28px));transform:translate(-50%,calc(-50% + 18px));text-align:center}
@@ -282,12 +283,10 @@ body.laast .ribbon{display:none}
 input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--red-hi)}
 .navn{font:500 16px var(--head)}
 .navn small{display:block;font:400 13px/1.45 var(--body);color:var(--muted)}
-.navn small.tidlok{color:var(--ink,inherit);font-weight:600;margin-top:2px}
 .pris{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
-.antall{flex-wrap:wrap;display:flex;align-items:center;gap:10px;margin:-2px 0 10px 48px;font-size:14px;color:var(--muted)}
+.antall{display:flex;align-items:center;gap:10px;margin:-2px 0 10px 48px;font-size:14px;color:var(--muted)}
 input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;min-height:46px;background:var(--bg);border:1px solid #5a534b;border-radius:var(--r);color:var(--text);padding:10px 12px;font:400 16px var(--body)}
 .antall input{width:84px}
-.antall input.hva{flex:1 1 300px;width:auto;min-width:240px}
 .felt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .felt .full{grid-column:1/-1}
 @media(max-width:520px){.felt{grid-template-columns:1fr}}
@@ -318,77 +317,6 @@ input[type=text],input[type=email],input[type=tel],input[type=number],textarea{w
 .prislinjer li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
 .prislinjer li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .kvitt{margin-top:14px;border:1px solid var(--warm);border-radius:var(--r);padding:14px;font-size:15px}
-
-
-/* ny bestilling: alt på én side, kart som lite hjørnekart */
-#ordre{grid-template-columns:minmax(0,1fr) clamp(460px,36vw,720px);grid-template-rows:minmax(0,1fr)}
-#ordre .panel{grid-column:1;grid-row:1;width:100%;border-left:0;border-right:1px solid var(--line);background:var(--bg2)}
-#stegrad{display:none}
-.phode{padding:14px clamp(28px,5vw,96px) 12px max(104px,5vw);border-bottom:1px solid var(--line)}
-.rader .antall label{display:block;border:0;background:none;padding:0;margin:0;transform:none;white-space:nowrap;cursor:default}
-.rader .antall label:hover{border:0;transform:none}
-.pinnhold{padding:30px clamp(28px,5vw,96px) 44px}
-.pinnhold>[data-steg]{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
-.pinnhold>[data-steg="4"]{border-bottom:0;margin-bottom:0}
-.pinnhold h2{font-size:34px}
-.kart{position:relative;grid-column:2;grid-row:1;align-self:end;margin:0 24px 24px;width:auto;height:clamp(380px,34vw,560px);border-radius:16px;border:1px solid #5a534b;box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:30;cursor:pointer}
-.kart.stort{position:fixed;margin:0;inset:4vh 4vw;width:auto;height:auto;z-index:40;cursor:grab;box-shadow:0 0 0 100vmax rgba(0,0,0,.7)}
-.kart:not(.stort) .zoom,.kart:not(.stort) .fotokort,.kart:not(.stort) .lyskort,.kart:not(.stort) .kilde{display:none}
-.kartstor{position:absolute;left:10px;bottom:10px;z-index:3;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(14,13,12,.92);color:var(--text);font:500 14px var(--head);cursor:pointer}
-.kart.stort .kartstor{left:auto;right:12px;top:12px;bottom:auto;background:var(--red);border-color:var(--red-hi)}
-@media(max-width:1250px){
-  #ordre{grid-template-columns:minmax(0,1fr);grid-template-rows:170px minmax(0,1fr)}
-  #ordre .panel{grid-row:2;border-right:0}
-  .kart{grid-column:1;grid-row:1;align-self:stretch;margin:0;height:auto!important;border-radius:0;border-width:0 0 1px;box-shadow:none}
-  .kart.stort{position:fixed;margin:0;inset:3vh 3vw;border-width:1px;border-radius:16px}
-}
-@media(max-width:700px){.phode{padding:12px 16px 10px}.pinnhold{padding:18px 16px 30px}.pinnhold h2{font-size:28px}}
-/* tydelige knapper */
-.valg button:not([aria-pressed="true"]){min-height:52px;padding:0 22px;font-size:16px;font-weight:500;border:1.5px solid #7a7066;background:var(--bg3);transition:border-color .15s,transform .15s}
-.valg button:not([aria-pressed="true"]):hover{border-color:var(--warm);transform:translateY(-1px)}
-.valg button[aria-pressed="true"]{min-height:52px;padding:0 22px;font-size:16px;font-weight:600}
-.rader label{border:1.5px solid #6a6159;background:var(--bg3);transition:border-color .15s,transform .15s}
-.rader label:hover{border-color:var(--warm);transform:translateY(-1px)}
-.pbunn #neste{min-height:54px;padding:0 30px;font-size:18px;font-weight:600}
-.pbunn #tilbake{min-height:54px}
-.stor-tall{font:500 15px var(--head);color:var(--warm);margin:0 0 8px}
-/* glorie rundt adressefeltet */
-@keyframes glorie{0%{box-shadow:0 0 0 0 rgba(211,165,124,.7)}70%{box-shadow:0 0 0 16px rgba(211,165,124,0)}100%{box-shadow:0 0 0 0 rgba(211,165,124,0)}}
-#adr.glorie{border-color:var(--warm);border-width:2px;min-height:58px;font-size:18px;animation:glorie 1.8s ease-out infinite}
-#adr.glorie:focus{animation:none;box-shadow:0 0 0 4px rgba(211,165,124,.35)}
-@media(prefers-reduced-motion:reduce){#adr.glorie{animation:none;box-shadow:0 0 0 4px rgba(211,165,124,.45)}}
-/* bekreftelsesside */
-#kvitt{margin:0;border:0;padding:10px 0 30px;text-align:center}
-#kvitt .hake{width:96px;height:96px;margin:0 auto 14px;color:#8fd0a0}
-#kvitt .hake svg{width:100%;height:100%}
-#kvitt .ring{stroke-dasharray:152;stroke-dashoffset:152;animation:tegn .7s ease forwards}
-#kvitt .strek{stroke-dasharray:44;stroke-dashoffset:44;animation:tegn .5s .55s ease forwards}
-@keyframes tegn{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){#kvitt .ring,#kvitt .strek{animation:none;stroke-dashoffset:0}}
-#kvitt h2{font-size:38px;margin-bottom:6px}
-#kvitt .ingress{text-align:center}
-#kvitt .kvittlinjer{list-style:none;max-width:560px;margin:22px auto;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--bg3)}
-#kvitt .kvittlinjer li{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;border-top:1px solid var(--line)}
-#kvitt .kvittlinjer li:first-child{border-top:0}
-#kvitt .kvittlinjer li span:first-child{color:var(--muted)}
-#kvitt .kvittlinjer li span:last-child{text-align:right}
-#kvitt .neste-steg{max-width:560px;margin:0 auto;text-align:left}
-#kvitt .neste-steg ol{margin:8px 0 0 22px}
-#kvitt .neste-steg li{margin:8px 0}
-#kvitt .ringtekst{margin-top:26px;font:500 18px var(--head)}
-#kvitt .rad{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
-#kvitt a.ring{min-height:54px;font-size:18px;display:inline-flex;align-items:center;text-decoration:none}
-
-
-/* Felix i bestillingen */
-.felixkol{grid-column:2;grid-row:1;align-self:start;margin:24px 24px 0;min-width:0}
-#felixfeste{display:flex;flex-direction:column;gap:10px}
-#felixfeste .felixsc{order:1;width:100%;max-width:none;margin:0;flex:none}
-#felixfeste .felixhei{order:2;font:500 17px var(--head);margin:2px 2px 0;color:var(--text)}
-#felixfeste .chat{order:3;height:clamp(190px,22dvh,260px);flex:none}
-.kart{height:clamp(180px,calc(100dvh - 24px - (clamp(460px,36vw,720px) - 48px)*9/16 - 48px - clamp(190px,22dvh,260px) - 40px),520px)}
-@media(min-width:1251px){body.laast .felixflyt{display:none}}
-@media(max-width:1250px){.felixkol{display:none}}
 
 /* portal-inngang og om */
 .portalbro{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
@@ -705,7 +633,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
       <h2>Velg riktig pakke</h2>
       <div class="valgliste">
         <a href="#ordre" data-bestill data-velg="liten"><b>Liten</b><span>3 500 kr</span><small>20 bilder - passer til 1-roms og 2-roms leiligheter under 50&nbsp;kvm</small></a>
-        <a class="populaer" href="#ordre" data-bestill data-velg="standard"><em class="stempel">Mest valgt</em><b>Standard</b><span>4 500 kr</span><small>25 bilder, passer til 3-roms og leiligheter under 100&nbsp;kvm</small></a>
+        <a class="populaer" href="#ordre" data-bestill data-velg="standard"><em class="stempel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Mest valgt</em><b>Standard</b><span>4 500 kr</span><small>25 bilder, passer til 3-roms og leiligheter under 100&nbsp;kvm</small></a>
         <a href="#ordre" data-bestill data-velg="stor"><b>Stor</b><span>6 000 kr</span><small>35 til 40 bilder. Passer til rekkehus, enebolig og 4-roms leiligheter over 100&nbsp;kvm</small></a>
         <a href="#ordre" data-bestill data-velg="xl"><b>Ekstra stor</b><span>8 000 kr</span><small>50+ bilder. Store eneboliger, villaer og småbruk/gårdsbruk</small></a>
         <a class="sig" href="#ordre" data-bestill data-velg="signatur"><b>Signatur</b><span>16 000 kr</span><small>50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm 60 sekunder</small></a>
@@ -803,7 +731,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
   <div class="vilkar">
     <div><b>Levering</b>Ferdig redigerte bilder før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager.</div>
     <div><b>Før fotografen kommer</b>Følg <a href="#klargjoring">klargjøringsinstruksen</a>, vask vinduene og flytt bilen.</div>
-    <div><b>Avbestilling</b>1 600 kr inkl. mva ved avbestilling senere enn 24 timer før, eller hvis boligen ikke er klar.</div>
+    <div><b>Avbestilling</b>1 500 kr inkl. mva ved avbestilling senere enn 24 timer før, eller hvis boligen ikke er klar.</div>
     <div><b>Drone</b>Avhenger av vær og luftrom. Fotograferingen kan måtte flyttes.</div>
     <div><b>Bruksrett</b>Bildene kan brukes til markedsføring av eiendommen.</div>
     <div><b>Betaling</b>14 dagers betalingsfrist.</div>
@@ -835,7 +763,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <details><summary>Hva om været stopper dronen?</summary><p>Dronefoto og dronefilm avhenger av vær og luftrom. Da avtaler vi ny tid for opptakene.</p></details>
     <details><summary>Har du lov til å fly drone på eiendommen min?</summary><p>Ja. Jeg er lisensiert droneoperatør med de nødvendige kompetansebevisene A1, A2 og A3, og operatørregistreringen er godkjent av Luftfartstilsynet. Jeg er forsikret for droneflyging, og jeg er medlem av UAS Norway. Jeg sjekker luftrom og vær før hver flyging, og avtaler ny tid hvis det ikke er trygt å fly.</p></details>
     <details><summary>Kommer det tillegg for helg?</summary><p>Ja, lørdag, søndag og helligdager gir et tillegg på 3 125 kr inkl. mva.</p></details>
-    <details><summary>Hva koster det å avbestille?</summary><p>1 600 kr inkl. mva ved avbestilling senere enn 24 timer før avtalen, eller hvis boligen ikke er klar for foto.</p></details>
+    <details><summary>Hva koster det å avbestille?</summary><p>1 500 kr inkl. mva ved avbestilling senere enn 24 timer før avtalen, eller hvis boligen ikke er klar for foto.</p></details>
     <details><summary>Hvordan kan bildene brukes, og hvordan betaler jeg?</summary><p>Bildene kan brukes til markedsføring av eiendommen. Du får faktura med 14 dagers betalingsfrist.</p></details>
   </div>
 </section>
@@ -887,7 +815,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
       <section><h3>Dronefoto</h3><ul><li>Gi gjerne naboene beskjed om at det flyr en drone i nabolaget på fotodagen.</li></ul></section>
       <section><h3>Kveldsbilder</h3><ul><li>Dekk gjerne bordet til festmiddag, eller sett frem ost og vin.</li><li>Legg til rette for peiskos med kaffe, bok og bakst.</li><li>Gjør klar grillen og uteplassen.</li></ul></section>
     </div>
-    <p class="ingress">Er boligen ikke klar for foto, kan det komme et gebyr på 1 600 kr inkl. mva.</p>
+    <p class="ingress">Er boligen ikke klar for foto, kan det komme et gebyr på 1 500 kr inkl. mva.</p>
     <div class="rad"><a class="knapp" href="#ordre" data-bestill>Bestill foto</a><a class="knapp stille" href="#tur">Til forsiden</a></div>
   </article>
 </div>
@@ -899,7 +827,6 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
 </footer>
 
 <div id="ordre" role="dialog" aria-modal="true" aria-label="Bestill foto" hidden>
-  <aside class="felixkol" id="felixkol" aria-label="Hjelp fra Felix"><div id="felixfeste"><p class="felixhei">Kan jeg hjelpe deg med bestillingen? Spør meg hvis du lurer på noe.</p></div></aside>
   <div class="kart" id="kart">
     <div class="lag fliser" id="fliser"></div>
     <svg class="rute" aria-hidden="true"><polyline id="rutelinje" fill="none" stroke="#d3a57c" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/></svg>
@@ -907,7 +834,6 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <div class="lyskort" id="lyskort" hidden></div>
     <div class="zoom"><button type="button" id="zinn" aria-label="Zoom inn">+</button><button type="button" id="zut" aria-label="Zoom ut">&minus;</button></div>
     <div class="fotokort" id="fotokort"></div>
-    <button type="button" class="kartstor" id="kartstor" aria-expanded="false">Forstørr kartet</button>
     <span class="kilde">Kart og adresser: Kartverket. Rute: OSRM, OpenStreetMap. Vær: yr.no.</span>
   </div>
   <div class="panel">
@@ -918,10 +844,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <form class="pinnhold" id="skjema" novalidate autocomplete="off">
       <div data-steg="0">
         <h2>Hvor er boligen?</h2>
-        <p class="ingress">Start her. Skriv adressen til eiendommen du skal ha fotografert.</p>
-        <div class="sok"><label for="adr">Adressen til eiendommen</label><input id="adr" class="glorie" type="text" placeholder="Begynn å skrive adressen her"><ul class="treff" id="adrtreff" hidden></ul></div>
-        <div class="varsel" id="kjorevarsel" aria-live="polite"></div>
-        <h3>Hvem bestiller?</h3>
+        <p class="ingress">Boligen dukker opp på kartet når du velger adresse.</p>
         <div class="valg" id="kunde">
           <button type="button" aria-pressed="true" data-k="privat">Privatkunde</button>
           <button type="button" aria-pressed="false" data-k="megler">Megler</button>
@@ -943,7 +866,10 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         </div>
         <h3>Type eiendom</h3>
         <div class="valg" id="type"></div>
+        <h3>Adresse</h3>
+        <div class="sok"><label for="adr">Adressen til eiendommen</label><input id="adr" type="text" placeholder="Begynn å skrive"><ul class="treff" id="adrtreff" hidden></ul></div>
         <div class="sok" id="kontorboks"><label for="kontor">Adressen til meglerkontoret (for kjøretillegg)</label><input id="kontor" type="text" placeholder="Begynn å skrive"><ul class="treff" id="kontortreff" hidden></ul></div>
+        <div class="varsel" id="kjorevarsel" aria-live="polite"></div>
       </div>
       <div data-steg="1" hidden>
         <h2>Velg pakke</h2>
@@ -979,21 +905,14 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
           <div class="full"><label for="inngang">Etasje og inngang (valgfritt)</label><input id="inngang" type="text" placeholder="F.eks. 3. etasje, oppgang B, heis"></div>
         </div>
         <h3>Faktura</h3>
-        <label class="sjekk" style="display:flex;gap:10px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="fakturaannen" style="margin-top:4px"><span>Faktura skal sendes til en annen enn meg, for eksempel selger</span></label>
-        <div id="fakturaannenboks" hidden class="sok"><label for="fakturamottaker">Fakturamottaker: navn, adresse, e-post og eventuelt org.nr.</label><textarea id="fakturamottaker" rows="3"></textarea><p class="ingress" style="font-size:13px;margin-top:8px">Faktura sendes med 14 dagers betalingsfrist. Oppgi alt vi trenger for å fakturere riktig mottaker ved første bestilling.</p></div>
-        <div hidden aria-hidden="true">
-        <h3>Faktura (skjult)</h3>
         <div class="valg" id="betaler"></div>
         <div class="sok" style="margin-top:12px"><label for="fakturaref">Fakturareferanse eller annen fakturaadresse (valgfritt)</label><input id="fakturaref" type="text"></div>
         <p class="ingress" style="font-size:13px;margin-top:8px">Faktura med 14 dagers betalingsfrist.</p>
-        </div>
         <h3>Melding til fotografen</h3>
         <div class="valg" id="hurtig"></div>
-        <div class="sok" style="margin-top:12px"><label for="annet">Skriv eller klikk på valgene over (valgfritt)</label><textarea id="annet" rows="3"></textarea></div>
-      </div>
-      <div data-steg="4" hidden>
-        <h2>Bekreft bestillingen</h2>
-        <p class="ingress">Se over, endre det som trengs, og bestill.</p>
+        <div class="sok" style="margin-top:12px"><label for="annet">Noe fotografen bør vite? (valgfritt)</label><textarea id="annet" rows="3"></textarea></div>
+        <label class="huk"><input type="checkbox" id="nyhet"><span>Send meg tips og tilbud på e-post. Kan avmeldes når som helst.</span></label>
+        <h3>Oppsummering</h3>
         <ul class="opps" id="opps"></ul>
         <div class="valg" style="margin-top:16px" id="mva">
           <button type="button" aria-pressed="true" data-m="1">Inkl. mva</button>
@@ -1002,30 +921,32 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         <ul class="prislinjer" id="linjer"></ul>
         <div class="boks"><h3>Dette får du</h3><ul id="inkludert"></ul></div>
         <div class="boks">
-          <h3>Siste steg</h3>
-          <label class="huk"><input type="checkbox" id="vilkaar"><span>Jeg har lest og godtar vilkårene og personvernerklæringen.</span></label>
+          <h3>Før du bekrefter</h3>
+          <p style="margin-top:6px">1. Bekreft e-posten med en bestillingskode.</p>
+          <div class="koderad"><button class="knapp stille" type="button" id="sendkode">Send kode</button><label class="skjul" for="kode">Bestillingskode</label><input id="kode" type="text" inputmode="numeric" maxlength="4" placeholder="Kode"></div>
+          <p id="kodestatus" aria-live="polite"></p>
+          <label class="huk"><input type="checkbox" id="vilkaar"><span>2. Jeg godtar vilkårene.</span></label>
           <details><summary>Les vilkårene</summary><ul>
             <li>Ferdig redigerte bilder leveres før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager.</li>
             <li>Betalingsfrist 14 dager.</li>
-            <li>Avbestillingsgebyr 1 600 kr inkl. mva hvis boligen ikke er klar for foto, eller ved avbestilling senere enn 24 timer før avtalen.</li>
+            <li>Avbestillingsgebyr 1 500 kr inkl. mva hvis boligen ikke er klar for foto, eller ved avbestilling senere enn 24 timer før avtalen.</li>
             <li>Boligen skal være klargjort etter klargjøringsinstruksen, med vaskede vinduer og bilen flyttet, før fotografen kommer.</li>
             <li>Dronefoto og dronefilm avhenger av vær og luftrom og kan måtte flyttes.</li>
             <li>Bildene kan brukes til markedsføring av eiendommen. Fotograf krediteres der det er praktisk.</li>
             <li>Focelix kan bruke noen av bildene i egen markedsføring, uten adresse. Megler bekrefter at selger er informert. Si fra til Focelix hvis du ikke ønsker det.</li>
           </ul></details>
-          <details><summary>Personvern (utkast)</summary><p>Vi bruker opplysningene dine til å gjennomføre og fakturere oppdraget. Du kan be om innsyn, retting og sletting. Den fullstendige personvernerklæringen legges inn her før lansering.</p></details>
           <div id="angreboks">
-            <label class="huk"><input type="checkbox" id="angre"><span>Jeg ber om at oppdraget kan utføres før angrefristen på 14 dager er ute, og vet at angreretten faller bort når tjenesten er levert i sin helhet.</span></label>
+            <label class="huk"><input type="checkbox" id="angre"><span>3. Jeg ber om at oppdraget kan utføres før angrefristen på 14 dager er ute, og vet at angreretten faller bort når tjenesten er levert i sin helhet.</span></label>
             <details><summary>Om angreretten (utkast)</summary><p>Som privatkunde har du 14 dagers angrerett. Angrer du etter at oppdraget har startet, betaler du for det som er utført. Angreskjema legges ved her. Teksten er et utkast og må kontrolleres juridisk før bruk.</p></details>
           </div>
         </div>
+        <div class="kvitt" id="kvitt" hidden></div>
       </div>
-      <div id="kvitt" hidden></div>
       <p class="feil" id="stegfeil" role="alert" style="margin-top:12px"></p>
     </form>
     <div class="pbunn" aria-live="polite">
       <div><small id="totalmerke">Estimert totalt inkl. mva</small><div class="total" id="total">0 kr</div><small id="totalnote"></small></div>
-      <div class="knapper"><button class="knapp stille" type="button" id="tilbake">Tilbake</button><button class="knapp" type="button" id="neste">Bekreft</button></div>
+      <div class="knapper"><button class="knapp stille" type="button" id="tilbake">Tilbake</button><button class="knapp" type="button" id="neste">Neste</button></div>
     </div>
   </div>
 </div>
@@ -1200,12 +1121,16 @@ document.addEventListener("click", e => {
 
 (function tur(){
   const lerret = $("#lerret"), ctx = lerret.getContext("2d"), turEl = $("#tur"), kveld = $("#kveld"), fokus = $("#fokus");
+  const frF = t => RAMMETIDER.length ? frIdx(t) : (t - T0) * FPS;
   const frIdx = t => { if (!RAMMETIDER.length) return Math.round((t - T0) * FPS); let lo = 0, hi = RAMMETIDER.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (RAMMETIDER[m] <= t) lo = m; else hi = m; } return Math.abs(RAMMETIDER[lo] - t) <= Math.abs(RAMMETIDER[hi] - t) ? lo : hi; };
   const bilder = new Array(FRAMES.length); let lastet = 0, tegnet = -1, gl = T0, synlig = true, kjorer = false, forrige = 0;
   const NAVN = ["Velkommen","Tjenester","Slik foregår det","Priser","Hvorfor Focelix","Bestill"];
   const kort = $$("#tur .stopp"), rom = $("#rom");
   /* rulleveien: opphold ved hvert stopp, og flyturen mellom dem */
   const OPPHOLD = .75, FART = .13, PAUSE = 20.2, deler = []; let total = 0, hvil = 0;
+  /* jevn bevegelse fra start til første stopp: tid brukes etter hvor mye som skjer i bildet, så de raske sekundene (solglimt, vindu) går saktere */
+  const TEMPO = [0.0,0.0125,0.0256,0.039,0.0528,0.0664,0.08,0.0939,0.108,0.1229,0.139,0.1561,0.1741,0.1929,0.2117,0.2296,0.2455,0.2592,0.2707,0.2806,0.2895,0.3005,0.3133,0.3282,0.3449,0.3635,0.3818,0.4007,0.4195,0.4386,0.4562,0.4726,0.4868,0.499,0.5093,0.519,0.5285,0.5379,0.5474,0.5568,0.5662,0.5755,0.5848,0.5939,0.6031,0.6123,0.6215,0.6306,0.6399,0.6489,0.6582,0.6675,0.677,0.6868,0.697,0.7075,0.7182,0.7287,0.7392,0.7492,0.7591,0.7686,0.7782,0.7878,0.7977,0.8075,0.8174,0.8267,0.8357,0.844,0.852,0.8596,0.8673,0.875,0.8833,0.8919,0.9007,0.9095,0.9185,0.9272,0.9358,0.9444,0.9533,0.9621,0.9714,0.9808,0.9904,1.0];
+  const tempo = f => { if (f <= 0) return 0; if (f >= 1) return 1; let lo = 0, hi = TEMPO.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TEMPO[m] <= f) lo = m; else hi = m; } const a = (f - TEMPO[lo]) / ((TEMPO[hi] - TEMPO[lo]) || 1); return (lo + a) / (TEMPO.length - 1); };
   STOPP.forEach((t,i) => {
     const reise = (fra, til, len) => { deler.push({fra, til, start:total, len, i:null}); total += len; };
     if (i) reise(STOPP[i-1], t, Math.max(.25, (t - STOPP[i-1]) * FART));
@@ -1219,7 +1144,12 @@ document.addEventListener("click", e => {
     hopp(() => scrollTo({top: til(), behavior: "instant"}));
   }; rom.appendChild(b); });
   const rekke = []; const sett = new Set();
-  for (const steg of [24,8,4,2,1]) for (let i = 0; i < FRAMES.length; i += steg) if (!sett.has(i)) { sett.add(i); rekke.push(i); }
+  /* lastekø: grovt over hele turen, så alle rammer på første etappe (til kjøkkenet), så resten */
+  const forsteEtappe = frIdx(STOPP[1]);
+  const legg = i => { if (!sett.has(i)) { sett.add(i); rekke.push(i); } };
+  for (const steg of [24,8]) for (let i = 0; i < FRAMES.length; i += steg) legg(i);
+  for (let i = 0; i <= forsteEtappe + 2 && i < FRAMES.length; i++) legg(i);
+  for (const steg of [4,2,1]) for (let i = 0; i < FRAMES.length; i += steg) legg(i);
   let neste = 0;
   function hent(){
     if (neste >= rekke.length) return;
@@ -1228,22 +1158,26 @@ document.addEventListener("click", e => {
     im.onerror = hent;
     im.src = FRAMES[i];
   }
-  for (let n = 0; n < 6; n++) hent();
+  for (let n = 0; n < 8; n++) hent();
   function naermeste(i){ for (let d = 0; d < bilder.length; d++) { if (bilder[i-d]) return i-d; if (bilder[i+d]) return i+d; } return -1; }
   function sted(){
     const r = turEl.getBoundingClientRect(), u = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))) * total;
     const d = deler.find(x => u <= x.start + x.len) || deler[deler.length-1], f = Math.min(1, Math.max(0, (u - d.start) / d.len));
-    return {t: d.fra + (d.til - d.fra) * f, i: d.i, f};
+    const ft = d.i === null && d.fra === STOPP[0] ? tempo(f) : f;
+    return {t: d.fra + (d.til - d.fra) * ft, i: d.i, f};
   }
-  function tegn(i){
-    const k = naermeste(Math.max(0, Math.min(FRAMES.length-1, i))); if (k < 0) return;
+  function tegn(fi){
+    const i0 = Math.floor(fi), a = Math.round((fi - i0) * 6) / 6;
+    const k = naermeste(Math.max(0, Math.min(FRAMES.length-1, i0))); if (k < 0) return;
+    const k2 = !stille && a > 0 && k === i0 && bilder[i0 + 1] ? i0 + 1 : -1;
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(lerret.clientWidth * dpr), h = Math.round(lerret.clientHeight * dpr);
     if (lerret.width !== w || lerret.height !== h) { lerret.width = w; lerret.height = h; tegnet = -1; }
-    if (k === tegnet) return;
-    const im = bilder[k], s = Math.max(w / im.width, h / im.height);
+    const nokkel = k2 < 0 ? k : k + ":" + a;
+    if (nokkel === tegnet) return;
+    const bil = (n, alfa) => { const im = bilder[n], s = Math.max(w / im.width, h / im.height); ctx.globalAlpha = alfa; ctx.drawImage(im, (w - im.width*s)/2, (h - im.height*s)/2, im.width*s, im.height*s); };
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(im, (w - im.width*s)/2, (h - im.height*s)/2, im.width*s, im.height*s);
-    tegnet = k;
+    bil(k, 1); if (k2 >= 0) bil(k2, a); ctx.globalAlpha = 1;
+    tegnet = nokkel;
   }
   function vis(s){
     const siste = STOPP.length - 1;
@@ -1261,19 +1195,19 @@ document.addEventListener("click", e => {
   }
   let flyAkt = 0;
   /* automatisk flyging til neste eller forrige stopp: rolig fart, myk start og myk bremsing. Brukeren kan avbryte med hjul, sveip eller tast. */
-  let auto = 0;
+  let auto = 0, flygId = 0;
   const stoppY = i => { const d = deler.find(x => x.i === i), u = i ? d.start + d.len * (i === STOPP.length-1 ? .85 : .5) : 0; return turEl.offsetTop + u / total * (turEl.offsetHeight - innerHeight); };
   const myk = x => x * x * x * (x * (x * 6 - 15) + 10);
   function flyTilY(til, ferdig){
-    const fra = scrollY, id = ++auto, t0 = performance.now(), avstand = Math.abs(til - fra);
+    const fra = scrollY, id = ++auto, t0 = performance.now(), avstand = Math.abs(til - fra); flygId = id;
     if (avstand < 8) { if (ferdig) ferdig(); return; }
-    const varighet = Math.min(9000, Math.max(3200, 2600 + avstand / innerHeight * 1500)); let ventet = fra;
+    const varighet = Math.min(9000, Math.max(3800, 2800 + avstand / innerHeight * 1500)); let ventet = fra;
     (function steg(naa){
       if (id !== auto) { if (ferdig) ferdig(); return; }
       if (Math.abs(scrollY - ventet) > 60) { auto++; if (ferdig) ferdig(); return; }
       const a = Math.min(1, (naa - t0) / varighet);
       scrollTo({top: fra + (til - fra) * myk(a), behavior:"instant"}); ventet = scrollY;
-      if (a < 1) requestAnimationFrame(steg); else if (ferdig) ferdig();
+      if (a < 1) requestAnimationFrame(steg); else { flygId = 0; if (ferdig) ferdig(); }
     })(t0);
   }
   const avbryt = () => { if (!flyr) auto++; };
@@ -1290,15 +1224,15 @@ document.addEventListener("click", e => {
   let sist = 0;
   function rute(naa){
     const s = sted(), dt = Math.min(500, sist ? naa - sist : 16.7); sist = naa;
-    gl += (s.t - gl) * (stille ? 1 : 1 - Math.pow(.8, dt / 16.7));
+    gl += (s.t - gl) * (stille ? 1 : 1 - Math.pow(flygId && flygId === auto ? .5 : .8, dt / 16.7));
     if (Math.abs(s.t - gl) < .03) gl = s.t;
-    tegn(frIdx(gl));
+    tegn(gl === s.t ? Math.round(frF(gl)) : frF(gl));
     vis(s);
     if (synlig && gl !== s.t) requestAnimationFrame(rute); else { kjorer = false; sist = 0; }
   }
   function start(){ if (!kjorer && synlig) { kjorer = true; requestAnimationFrame(rute); } }
   new IntersectionObserver(e => { synlig = e[0].isIntersecting; if (!synlig) document.body.classList.remove("i-stopp"); start(); }).observe(turEl);
-  turSnapp = () => { const s = sted(); gl = s.t; tegnet = -1; tegn(frIdx(gl)); vis(s); start(); };
+  turSnapp = () => { const s = sted(); gl = s.t; tegnet = -1; tegn(Math.round(frF(gl))); vis(s); start(); };
   /* første rulling, sveip eller pil ned: fly jevnt inn til kjøkkenet og stopp der */
   let flyr = false, ro = 0, berort = 0;
   const kjokkenY = () => stoppY(1);
@@ -1380,12 +1314,12 @@ $("#glider").addEventListener("input", e => $("#sammenlign").style.setProperty("
 
 /* ---------- priser (eks. mva), prisliste gjelder fra 2026-11-09 + F-037 ---------- */
 const PAKKER = [
-  {id:"utleie", tid:"15 til 30 minutter", n:"Mini", d:"10 bilder. For utleie, eller når annonsen skal fornyes", p:1800, min:30},
-  {id:"liten", tid:"30 til 45 minutter", n:"Liten", d:"20 bilder. 1-roms og 2-roms leiligheter under 50 kvm", p:2800, min:60},
-  {id:"standard", tid:"45 minutter til 1 time", n:"Standard (mest valgt)", d:"25 bilder. 3-roms og leiligheter under 100 kvm", p:3600, min:70},
-  {id:"stor", tid:"90 minutter", n:"Stor", d:"35 til 40 bilder. Rekkehus, enebolig og 4-roms leiligheter over 100 kvm", p:4800, min:90},
-  {id:"xl", tid:"2 timer", n:"Ekstra stor", d:"50+ bilder. Store eneboliger, villaer og småbruk/gårdsbruk", p:6400, min:null},
-  {id:"signatur", tid:"4 timer", n:"Signatur", d:"50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm 60 sekunder", p:12800, min:null},
+  {id:"utleie", n:"Mini", d:"10 bilder. For utleie, eller når annonsen skal fornyes", p:1800, min:30},
+  {id:"liten", n:"Liten", d:"20 bilder. 1-roms og 2-roms leiligheter under 50 kvm", p:2800, min:60},
+  {id:"standard", n:"Standard (mest valgt)", d:"25 bilder. 3-roms og leiligheter under 100 kvm", p:3600, min:70},
+  {id:"stor", n:"Stor", d:"35 til 40 bilder. Rekkehus, enebolig og 4-roms leiligheter over 100 kvm", p:4800, min:90},
+  {id:"xl", n:"Ekstra stor", d:"50+ bilder. Store eneboliger, villaer og småbruk/gårdsbruk", p:6400, min:null},
+  {id:"signatur", n:"Signatur", d:"50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm 60 sekunder", p:12800, min:null},
   {id:"n-liten", n:"Næring 20", d:"20 bilder. Mindre næringslokaler", p:3400, min:null, naering:true},
   {id:"n-stor", n:"Næring 35", d:"35 bilder. Større næringslokaler", p:5600, min:null, naering:true},
   {id:"n-avtales", n:"Større bygg", d:"Omfang og pris avtales", p:null, min:null, naering:true},
@@ -1679,7 +1613,7 @@ const kart = (() => {
   boks.addEventListener("pointercancel", () => dra = null);
   const zoom = d => { z = Math.min(17, Math.max(6, z + d)); tegn(); };
   let hjul = 0;
-  boks.addEventListener("wheel", e => { if (!boks.classList.contains("stort") || e.target.closest(".fotokort")) return; e.preventDefault(); const n = Date.now(); if (n - hjul < 140) return; hjul = n; zoom(e.deltaY < 0 ? 1 : -1); }, {passive:false});
+  boks.addEventListener("wheel", e => { if (e.target.closest(".fotokort")) return; e.preventDefault(); const n = Date.now(); if (n - hjul < 140) return; hjul = n; zoom(e.deltaY < 0 ? 1 : -1); }, {passive:false});
   $("#zinn").onclick = () => zoom(1); $("#zut").onclick = () => zoom(-1);
   addEventListener("resize", tegn);
   return {
@@ -1773,12 +1707,12 @@ function knapperad(boks, liste, er, velg){
 function tegnType(){ knapperad($("#type"), TYPER, () => valgt.type, id => valgt.type = id); }
 tegnType();
 knapperad($("#adkomst"), ADKOMST, () => valgt.adkomst, id => { valgt.adkomst = id; $("#nokkelboks").hidden = id !== "nokkel"; $("#adkomsthint").textContent = ADKOMST.find(a => a[0] === id)[2]; $("#stegfeil").textContent = ""; });
-PAKKER.forEach(p => $("#pakker").appendChild(el("label",{"data-gruppe":p.naering ? "naering" : p.id === "ingen" ? "alle" : "bolig"},`<input type="radio" name="pakke" value="${p.id}"><span class="navn">${p.n}<small>${p.d}</small>${p.tid ? `<small class="tidlok">Tid på lokasjon: ${p.tid}</small>` : ""}</span><span class="pris" data-eks="${p.p}"></span>`)));
+PAKKER.forEach(p => $("#pakker").appendChild(el("label",{"data-gruppe":p.naering ? "naering" : p.id === "ingen" ? "alle" : "bolig"},`<input type="radio" name="pakke" value="${p.id}"><span class="navn">${p.n}<small>${p.d}</small></span><span class="pris" data-eks="${p.p}"></span>`)));
 TILLEGG.forEach(t => {
   $("#tillegg").appendChild(el("label",{},`<input type="checkbox" id="t-${t.id}"><span class="navn">${t.n}<small>${t.d}</small></span><span class="pris" data-id="${t.id}"></span>`));
-  if (t.antall) $("#tillegg").appendChild(el("div",{class:"antall",id:"a-"+t.id,hidden:""},`<label for="n-${t.id}">Antall bilder</label><input type="number" id="n-${t.id}" min="1" max="50" value="1">` + (t.id === "dfn" ? `<label for="hva-dfn" style="margin-left:16px">Hva ønsker du kveldsbildet av?</label><input type="text" id="hva-dfn" class="hva" placeholder="F.eks. uteplass, spisestue, stue" maxlength="160" autocomplete="off">` : "")));
+  if (t.antall) $("#tillegg").appendChild(el("div",{class:"antall",id:"a-"+t.id,hidden:""},`<label for="n-${t.id}">Antall bilder</label><input type="number" id="n-${t.id}" min="1" max="50" value="1">`));
 });
-PAKKER.filter(p => p.p && !p.naering && p.id !== "signatur").forEach(p => $("#prisliste").appendChild(el("li",{},`<span><b>${p.n.replace(" (mest valgt)","")}</b><small>${p.d}</small>${p.tid ? `<small>Tid på lokasjon: ${p.tid}</small>` : ""}</span><span>${(p.p*1.25).toLocaleString("nb-NO")} kr</span>`)));
+PAKKER.filter(p => p.p && !p.naering && p.id !== "signatur").forEach(p => $("#prisliste").appendChild(el("li",{},`<span><b>${p.n.replace(" (mest valgt)","")}</b><small>${p.d}</small></span><span>${(p.p*1.25).toLocaleString("nb-NO")} kr</span>`)));
 $("#prisliste").appendChild(el("li",{},`<span><b>Dronefilm</b><small>Sammen med fotopakke 4 000 kr, alene 6 250 kr</small></span><span>fra 4 000 kr</span>`));
 $("#prisliste").appendChild(el("li",{class:"kveldrad"},`<span><b>Kveldsbilder</b><small>5 til 8 stemningsbilder i skumringen, med lys i vinduene mot kveldshimmelen.</small></span><span class="tider">Kl. 15 til 21: 4 250 kr<br>Etter kl. 21: 5 500 kr</span>`));
 $("#prisliste").appendChild(el("li",{},`<span><b>Dronebilder</b><small>Bilder fra luften av boligen, tomten og nabolaget.</small></span><span class="tider">Tillegg til fotopakke, 5 bilder: 2 000 kr<br>Uten fotopakke, 10 bilder: 2 800 kr</span>`));
@@ -1828,8 +1762,8 @@ function regn(){
   $("#kontorboks").hidden = valgt.kunde !== "megler";
   $("#selgerfelt").hidden = valgt.kunde !== "megler";
   $("#l-firma").textContent = {megler:"Meglerkontor", privat:"Postadresse (til faktura)", bedrift:"Firma og org.nr."}[valgt.kunde];
-  kjoretekst(); fotokort(); stegrad(); kart.tegn(); ekstra(); $("#adr").classList.toggle("glorie", !valgt.adr);
-  if (valgt.steg === 4) oppsummering();
+  kjoretekst(); fotokort(); stegrad(); kart.tegn(); ekstra();
+  if (valgt.steg === 3) oppsummering();
 }
 const STEG = ["Adresse","Pakke og tillegg","Dato og tid","Bekreft"];
 const SJEKK = {navn:[v => v.length > 1, "Skriv inn navnet ditt."], epost:[v => /^\S+@\S+\.\S+$/.test(v), "Skriv en gyldig e-postadresse."], tlf:[v => v.replace(/\D/g,"").length >= 8, "Skriv minst 8 siffer."]};
@@ -1839,10 +1773,8 @@ function mangler(steg){
   if (steg === 0 && !valgt.adr) return "Velg en adresse fra listen.";
   if (steg === 0 && valgt.kunde === "megler" && !valgt.kontor) return "Velg adressen til meglerkontoret, så regnes kjøretillegget ut.";
   if (steg === 1 && !valgt.pakke) return "Velg en pakke, eller «Ingen fotopakke».";
-  if (steg === 1 && $("#t-dfn").checked && !$("#hva-dfn").value.trim()) return "Skriv hva kveldsbildet skal være av, for eksempel uteplass eller stue.";
   if (steg === 1 && valgt.pakke === "ingen" && !TILLEGG.some(t => $("#t-"+t.id).checked)) return "Uten fotopakke må du velge minst ett tillegg.";
   if (steg === 3 && !valgt.adkomst) return "Velg hvordan fotografen kommer inn.";
-  if (steg === 3 && $("#fakturaannen").checked && $("#fakturamottaker").value.trim().length < 5) return "Skriv inn hvem som skal ha fakturaen: navn, adresse og e-post.";
   if (steg === 3 && !Object.keys(SJEKK).every(id => SJEKK[id][0]($("#"+id).value.trim()))) return "Fyll inn navn, e-post og telefon.";
   if (steg === 2 && !(valgt.dato && valgt.tid)) return "Velg dato og klokkeslett.";
   return "";
@@ -1869,28 +1801,24 @@ function oppsummering(){
     ["Adresse", valgt.adr ? valgt.adr.tekst + " (" + TYPER.find(x => x[0] === valgt.type)[1].toLowerCase() + ")" : "Mangler", 0],
     ["Pakke", p ? p.n.replace(" (mest valgt)","") : "Mangler", 1],
     ["Tillegg", t.join(", ") || "Ingen", 1],
-    ...($("#t-dfn").checked ? [["Kveldsbilde av", $("#hva-dfn").value.trim() || "Mangler", 1]] : []),
-    ...($("#fakturaannen").checked ? [["Faktura til", $("#fakturamottaker").value.trim() || "Mangler", 3]] : []),
     ["Adkomst", valgt.adkomst ? ADKOMST.find(a => a[0] === valgt.adkomst)[1] + ($("#nokkel").value && valgt.adkomst === "nokkel" ? ": " + $("#nokkel").value : "") : "Mangler", 3],
     ["Kontakt", [$("#navn").value, $("#tlf").value, $("#epost").value].filter(Boolean).join(", ") || "Mangler", 3],
+    ["Faktura", BETALERE[valgt.kunde].find(x => x[0] === valgt.betaler)[1] + ($("#fakturaref").value ? ", " + $("#fakturaref").value : ""), 3],
     ["Melding", $("#annet").value.trim() || "Ingen", 3],
     ["Tid", valgt.dato && valgt.tid ? dtekst(valgt.dato) + " kl. " + valgt.tid : "Mangler", 2]
   ];
   const o = $("#opps"); o.innerHTML = "";
-  rader.forEach(([n,v,s]) => { const li = el("li",{},`<span>${n}</span><span></span>`); li.children[1].textContent = v; const b = el("button",{type:"button","aria-label":"Endre " + n.toLowerCase()},"Endre"); b.onclick = () => { gaaTil(0); setTimeout(() => $("#skjema [data-steg=\"" + s + "\"]").scrollIntoView({block:"start"}), 40); }; li.appendChild(b); o.appendChild(li); });
+  rader.forEach(([n,v,s]) => { const li = el("li",{},`<span>${n}</span><span></span>`); li.children[1].textContent = v; if (s !== 3) { const b = el("button",{type:"button","aria-label":"Endre " + n.toLowerCase()},"Endre"); b.onclick = () => gaaTil(s); li.appendChild(b); } o.appendChild(li); });
 }
 function gaa(i){
   valgt.steg = i;
-  const bek = i === 4;
-  $$("#skjema [data-steg]").forEach(d => d.hidden = bek ? +d.dataset.steg !== 4 : +d.dataset.steg === 4);
-  $("#kvitt").hidden = true; $(".pbunn").hidden = false;
-  $("#skjema [data-steg=\"" + (bek ? 4 : 3) + "\"]").appendChild($("#stegfeil"));
-  $("#stegfeil").textContent = "";
-  $("#tilbake").hidden = !bek; $("#tilbake").textContent = "Endre";
-  $("#neste").textContent = bek ? "Bestill med betalingsplikt" : "Bekreft";
+  $$("#skjema [data-steg]").forEach(d => d.hidden = +d.dataset.steg !== i);
+  $("#stegfeil").textContent = ""; $("#kvitt").hidden = true;
+  $("#tilbake").disabled = i === 0;
+  $("#neste").textContent = i === 3 ? "Bestill" : "Neste";
   $("#neste").disabled = false;
   $("#skjema").scrollTop = 0;
-  if (!bek) kalender();
+  if (i === 2) kalender();
   regn();
 }
 function gaaTil(i){
@@ -1898,62 +1826,35 @@ function gaaTil(i){
   gaa(i);
   if (fra !== i) ny({steg:i, forrige:fra, o:(lag().o || 1) + 1});
 }
-function tilSeksjon(i, tekst){
-  const sek = $("#skjema [data-steg=\"" + i + "\"]"), f = $("#stegfeil");
-  sek.appendChild(f); f.textContent = tekst;
-  sek.scrollIntoView({behavior:"smooth", block:"start"});
-}
 $("#tilbake").onclick = () => {
-  if (lag().steg === 4 && lag().forrige === 0) return history.back();
-  gaa(0); history.replaceState({...lag(), steg:0, forrige:null}, "");
+  if (lag().steg === valgt.steg && lag().forrige === valgt.steg - 1) return history.back();
+  gaa(valgt.steg - 1); history.replaceState({...lag(), steg:valgt.steg, forrige:null}, "");
 };
-$("#fakturaannen").addEventListener("change", () => { $("#fakturaannenboks").hidden = !$("#fakturaannen").checked; });
 $("#neste").onclick = () => {
-  if (valgt.steg !== 4) {
-    Object.keys(SJEKK).forEach(sjekk);
-    const i = [0,1,2,3].find(n => mangler(n));
-    if (i !== undefined) { tilSeksjon(i, mangler(i)); return; }
-    gaaTil(4); return;
+  if (valgt.steg < 3) {
+    const m = mangler(valgt.steg);
+    if (m) { $("#stegfeil").textContent = m; $("#stegfeil").scrollIntoView({block:"nearest"}); return; }
+    gaaTil(valgt.steg + 1); return;
   }
-  const rest = !$("#vilkaar").checked ? "Huk av for at du godtar vilkårene." : valgt.kunde === "privat" && !$("#angre").checked ? "Huk av for oppstart før angrefristen." : "";
-  if (rest) { $("#stegfeil").textContent = rest; $("#stegfeil").scrollIntoView({block:"center", behavior:"smooth"}); return; }
-  visKvittering();
+  Object.keys(SJEKK).forEach(sjekk);
+  const i = [0,1,2,3].find(n => mangler(n));
+  if (i !== undefined) { const m = mangler(i); gaaTil(i); $("#stegfeil").textContent = m; $("#stegfeil").scrollIntoView({block:"nearest"}); return; }
+  const rest = !kodeOk() ? "Skriv inn bestillingskoden." : !$("#vilkaar").checked ? "Godta vilkårene." : valgt.kunde === "privat" && !$("#angre").checked ? "Huk av for oppstart før angrefristen." : "";
+  if (rest) { $("#stegfeil").textContent = rest; $("#stegfeil").scrollIntoView({block:"nearest"}); return; }
+  $("#stegfeil").textContent = "";
+  const k = $("#kvitt"); k.hidden = false; $("#neste").disabled = true;
+  k.textContent = "Demo: ingenting er sendt. Bestillingsnummer FX-DEMO-" + demokode + ". I ferdig løsning får du nå bekreftelse og sjekkliste på e-post, og avtalen " + dtekst(valgt.dato) + " kl. " + valgt.tid + " legges i fotografens kalender. Estimert pris: " + (avtales ? "avtales" : kr(total)) + ".";
+  k.scrollIntoView({block:"nearest"});
 };
-function visKvittering(){
-  demokode = String(10000 + Math.floor(Math.random() * 90000));
-  const p = PAKKER.find(x => x.id === valgt.pakke);
-  const t = TILLEGG.filter(x => $("#t-"+x.id).checked).map(x => x.n.split(",")[0]);
-  const linjer = [
-    ["Når", dtekst(valgt.dato) + " kl. " + valgt.tid],
-    ["Hvor", valgt.adr.tekst],
-    ["Pakke", (p ? p.n.replace(" (mest valgt)","") : "") + (t.length ? " + " + t.join(", ") : "")],
-    ["Fotograf", "Kim-David Eriksen"],
-    ["Pris", avtales ? "Avtales" : kr(total) + " " + (medMva ? "inkl. mva" : "eks. mva")]
-  ];
-  const k = $("#kvitt");
-  k.innerHTML = '<div class="hake" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="ring" cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path class="strek" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-    '<h2>Takk! Bestillingen er mottatt</h2><p class="ingress">Bestillingsnummer FX-DEMO-' + demokode + '</p><ul class="kvittlinjer"></ul>' +
-    '<div class="neste-steg"><h3>Hva skjer nå</h3><ol><li>Du får en bekreftelse på e-post med alle detaljene.</li><li>Se gjennom <a href="#klargjoring" id="klarlenke">klargjøringsskjemaet</a> før jeg kommer, slik at boligen er klar.</li><li>Ferdig redigerte bilder leveres før kl. 12 neste virkedag.</li></ol></div>' +
-    '<p class="ringtekst">Er det noe som er uklart? Ring meg.</p><div class="rad"><a class="knapp ring" href="tel:+4792200201">Ring meg: 92 20 02 01</a><button class="knapp stille" type="button" id="nybest">Bestill en til</button><button class="knapp stille" type="button" id="lukkkvitt">Lukk</button></div>' +
-    '<p class="varsel" style="max-width:560px;margin:22px auto 0;text-align:left">Demo: ingenting er sendt, lagret eller booket. I ferdig løsning sendes bekreftelsen på e-post, og avtalen legges i fotografens kalender.</p>';
-  const ul = k.querySelector(".kvittlinjer");
-  linjer.forEach(([n,v]) => { const li = el("li",{},"<span></span><span></span>"); li.children[0].textContent = n; li.children[1].textContent = v; ul.appendChild(li); });
-  $$("#skjema [data-steg]").forEach(d => d.hidden = true);
-  $(".pbunn").hidden = true; k.hidden = false; $("#skjema").scrollTop = 0;
-  $("#lukkkvitt").onclick = lukkOrdre;
-  $("#klarlenke").onclick = e => { e.preventDefault(); skjulOrdre(); ny({side:true, ordre:false, o:0, steg:null, forrige:null}); visSide(true); };
-  $("#nybest").onclick = () => {
-    valgt.adr = null; valgt.dato = null; valgt.tid = null; $("#adr").value = "";
-    $$("#skjema input[type=radio],#skjema input[type=checkbox]").forEach(c => c.checked = false);
-    gaa(0); kart.vis(BASE, 11);
-  };
-}
 
 /* ---------- megler, faktura, melding og bekreftelse ---------- */
 const BETALERE = {privat:[["selv","Jeg betaler"]], megler:[["foretak","Meglerforetaket"],["selger","Selger"]], bedrift:[["firma","Firmaet"]]};
-const HURTIG = ["Saksnummer","Parkering","Skal ikke fotograferes","Annet"];
+const HURTIG = ["Husdyr i boligen","Parkering","Heis","Skal ikke fotograferes"];
 let demokode = "";
+const kodeOk = () => !!demokode && $("#kode").value.trim() === demokode;
 HURTIG.forEach(h => { const b = el("button",{type:"button"},"+ " + h); b.onclick = () => { const a = $("#annet"); a.value += (a.value.trim() ? "\n" : "") + h + ": "; a.focus(); }; $("#hurtig").appendChild(b); });
+$("#sendkode").onclick = () => { demokode = String(1000 + Math.floor(Math.random() * 9000)); $("#kodestatus").textContent = "Demo: ingen e-post sendes. Koden din er " + demokode + "."; $("#kode").focus(); };
+$("#kode").addEventListener("input", () => { if (demokode && $("#kode").value.length === 4) $("#kodestatus").textContent = kodeOk() ? "E-posten er bekreftet (demo)." : "Feil kode. Prøv igjen."; });
 let MEGLER = null;
 const AVT = "fx-avtaler";
 const hentAvtaler = () => { try { return JSON.parse(localStorage.getItem(AVT) || "{}"); } catch (e) { return {}; } };
@@ -2047,7 +1948,7 @@ function vaertekst(d){
 }
 function lys(){
   const kort = $("#lyskort"), info = $("#lysinfo"), d = valgt.dato, sted = valgt.adr || BASE;
-  if (!d || valgt.steg === 4) { kort.hidden = true; info.hidden = true; return; }
+  if (!d || valgt.steg !== 2) { kort.hidden = true; info.hidden = true; return; }
   hentVaer(sted);
   const s = soldag(d, sted), min = valgt.tid ? valgt.tid.split(".").reduce((a,b) => a*60 + +b, 0) : 720, naa = sol(tidspunkt(d, min), sted);
   const punkt = (az, r) => [60 + r*Math.sin(az*Math.PI/180), 60 - r*Math.cos(az*Math.PI/180)];
@@ -2093,10 +1994,10 @@ $("#skjema").addEventListener("submit", e => e.preventDefault());
 $("#skjema").addEventListener("change", e => {
   const t = TILLEGG.find(x => "t-" + x.id === e.target.id);
   if (t && t.bytt && e.target.checked) $("#t-" + t.bytt).checked = false;
-  if (e.target.type === "radio" || e.target.type === "checkbox") { $("#stegfeil").textContent = ""; regn(); if (valgt.steg !== 4) kalender(); }
-  else if (valgt.steg === 4) oppsummering();
+  if (e.target.type === "radio" || e.target.type === "checkbox") { $("#stegfeil").textContent = ""; regn(); }
+  else if (valgt.steg === 3) oppsummering();
 });
-$("#skjema").addEventListener("input", e => { if (e.target.type === "number") regn(); else if (valgt.steg === 4) oppsummering(); });
+$("#skjema").addEventListener("input", e => { if (e.target.type === "number") regn(); else if (valgt.steg === 3) oppsummering(); });
 $$("#mva button").forEach(b => b.onclick = () => { medMva = b.dataset.m === "1"; $$("#mva button").forEach(x => x.setAttribute("aria-pressed", x === b)); regn(); });
 $$("#kunde button").forEach(b => b.onclick = () => { settKunde(b.dataset.k); $("#stegfeil").textContent = ""; regn(); });
 adressefelt("adr","adr"); adressefelt("kontor","kontor"); adressefelt("pkontor","pkontor");
@@ -2115,11 +2016,10 @@ function visOrdre(){
   forrigeFokus = document.activeElement;
   $("#ordre").hidden = false; document.body.classList.add("laast");
   gaa(valgt.steg);
-  if (window.felixIOrdre) felixIOrdre(true);
   if (valgt.adr) kart.tegn(); else kart.vis(BASE, 11);
   $("#avbryt").focus();
 }
-function skjulOrdre(){ if (window.felixIOrdre) felixIOrdre(false); $("#ordre").hidden = true; document.body.classList.remove("laast"); if (forrigeFokus) forrigeFokus.focus({preventScroll:true}); }
+function skjulOrdre(){ $("#ordre").hidden = true; document.body.classList.remove("laast"); if (forrigeFokus) forrigeFokus.focus({preventScroll:true}); }
 function lukkOrdre(){ if (lag().ordre && lag().o) history.go(-lag().o); else skjulOrdre(); }
 $$("[data-bestill]").forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
@@ -2133,14 +2033,7 @@ $$("[data-bestill]").forEach(a => a.addEventListener("click", e => {
   apneOrdre();
 }));
 $("#avbryt").onclick = lukkOrdre;
-$("#ordre").addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#kart").classList.contains("stort")) kartStort(false); else lukkOrdre(); } });
-function kartStort(paa){
-  const k = $("#kart"), b = $("#kartstor");
-  k.classList.toggle("stort", paa); b.textContent = paa ? "Lukk kartet" : "Forstørr kartet"; b.setAttribute("aria-expanded", paa);
-  requestAnimationFrame(() => { kart.tegn(); if (valgt.adr) kart.vis(valgt.adr, paa ? 14 : 15); });
-}
-$("#kartstor").onclick = e => { e.stopPropagation(); kartStort(!$("#kart").classList.contains("stort")); };
-$("#kart").addEventListener("click", e => { if (!$("#kart").classList.contains("stort") && !e.target.closest("button")) kartStort(true); });
+$("#ordre").addEventListener("keydown", e => { if (e.key === "Escape") lukkOrdre(); });
 
 /* lukkes et vindu med knapp eller Esc, ryddes steget bort. Tilbake og frem bygger visningen opp igjen. */
 $$("dialog").forEach(d => d.addEventListener("close", () => { if (lag().dialog === d.id) history.back(); }));
@@ -2260,12 +2153,6 @@ addEventListener("popstate", e => {
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
   const SVAR = [
-    [/regn|snø|mørkt|dårlig vær|været|vær på/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + "."],
-    [/kun tillegg|bare tillegg|kun ekstra|bare ekstra|bare drone|kun drone|bare film|kun film|bare kveld|kun kveld|uten (foto)?pakke|ingen fotopakke|tilleggstjenester|tillegg alene|bare dronebilder|kun dronebilder|bare dronefilm|kun dronefilm/, () => "Ja, du kan bestille bare tillegg. Velg «Ingen fotopakke», og velg så tilleggene du ønsker, for eksempel dronefilm, dronebilder eller kveldsbilder."],
-    [/hvor lang tid|hvor lenge (tar|varer|bruker|er du|blir du)|tid på lokasjon|varighet|hvor mye tid/, () => "Tid på lokasjon avhenger av pakken:\nMini: 15 til 30 minutter\nLiten: 30 til 45 minutter\nStandard: 45 minutter til 1 time\nStor: 90 minutter\nEkstra stor: 2 timer\nSignatur: 4 timer"],
-    [/hvor lenge.*(lenke|tilgjengelig|nedlast|ligger)/, () => "Privatkunder får en nedlastingslenke fra Dropbox. Spør Kim om hvor lenge lenken ligger tilgjengelig, så får du svar."],
-    [/bekreftelse|kvittering/, () => "Ja, du får en bekreftelse på e-post etter bestillingen."],
-    [/vitec|next|meglerprogram|meglersystem|megler.*program/, () => "Ja, bildene kan leveres direkte til meglerprogrammet på forespørsel. Ellers sendes de via Dropbox eller WeTransfer."],
     [/grunnlagt|stiftet|nytt navn|tidligere navn|når ble (focelix|firma|selskap|dere)|når startet (focelix|firma|selskap|dere)|hvor gammel(t)? er (focelix|firma|selskap)|kim david eriksen fotografi/, () => "Focelix er et nytt navn for Kim David Eriksen Fotografi, som har holdt på med boligfoto siden 2013."],
     [/hvor lenge.*(jobbet|holdt|drevet|fotografert|fotograf|boligfoto)|siden når|hvor mange år|diakrit|når begynte/, () => "Kim David begynte med boligfoto i Diakrit i 2013."],
     [/hvorfor.*(velge|focelix|eiendomsfotografen|deg|dere|kim)|hva skiller|hva gjør dere (bedre|spesiell)|hvor mange (oppdrag|objekter|boliger|jobber)/, () => "Kim David er veldig opptatt av linjer, lys og kvalitet i bildene, og bruker god tid på å vise boligen fra sin beste side. Han er en erfaren fotograf med over 9 000 objekter."],
@@ -2273,45 +2160,44 @@ addEventListener("popstate", e => {
     [/leietaker|utleid|leier bor|bor i boligen|noen bor/, () => "Da må det avtales med leietaker, og boligen må ryddes på forhånd."],
     [/hytte|fritidsbolig/, () => "Hytter fotograferes på samme måte som leiligheter og hus. Liten eller standard fotopakke passer ofte best, alt etter hvor stor hytta er. Kjøring kommer i tillegg."],
     [/fornøyd|misfornøyd|reklam|redigeres på nytt|omredig|ta nye bilder|ikke bra nok/, () => "I de få tilfellene der selger ikke er fornøyd, redigeres bildene på nytt. Ligger feilen hos fotografen, avtales det eventuelt nytt opptak."],
-    [/jpeg|jpg|filformat|filtype|oppløsning|finn\.?no|hvordan får jeg bildene|hvordan leveres/, () => "Bildene leveres som JPEG i full oppløsning, egnet til Finn.no, web og trykk. Privatkunder får en nedlastingslenke fra Dropbox. Meglere får bildene som regel i meglerprogrammet, eller via Dropbox eller WeTransfer."],
+    [/jpeg|jpg|filformat|filtype|oppløsning|finn\.?no|hvordan får jeg bildene|hvordan leveres/, () => "Bildene leveres som JPEG, i tilstrekkelig oppløsning til bruk på Finn.no og digitale medier. Megler får bildene oversendt."],
     [/\braw\b|råbilde|rå bilde|råfil|ubehandlet/, () => "Nei, fotografen beholder raw-bildene, men kan i enkelte tilfeller sende dem til kunden."],
     [/himmel/, () => "Ja, himmelen byttes ut. Det er vanlig standard i bransjen."],
-    [/åpningstid|hvor tidlig|når må jeg bestille|bestille senest|hvor lenge før|lurt å bestille/, () => "Det er lurt å bestille så tidlig som mulig, og senest 24 timer før avtalen. Er det krise, ring Kim og hør om han har tid. Åpningstiden følger lyset og sesongen: på vinteren er kjernetiden kl. 10 til 14, og på sommeren jobber vi til langt på kveld."],
-    [/flytt|ombestill|endre tid|bytte tid|ny tid|endre avtalen|endre bestilling|endring|endre på/, () => "Endringer og flytting av avtalen er gebyrfritt hvis Kim får melding senest 24 timer før. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + ". Ring Kim på 92 200 201 eller skriv til ham."],
+    [/åpningstid|hvor tidlig|når må jeg bestille|bestille senest|hvor lenge før|lurt å bestille/, () => "Det er lurt å bestille så tidlig som mulig, og senest 24 timer før. Åpningstiden følger lyset og sesongen: på vinteren er kjernetiden kl. 10 til 14, og på sommeren jobber vi til langt på kveld."],
+    [/flytt|ombestill|endre tid|bytte tid|ny tid|endre avtalen/, () => "Avtalen kan flyttes gebyrfritt hvis Kim får melding senest 24 timer før avtalen. Ringer du samme dag, koster ombestilling " + ink(1200) + "."],
     [/360|virtuell|3d-tur|visningsfilm/, () => "Nei, 360-bilder og virtuell visning leverer ikke Kim."],
     [/tomt(?! rom)|tomter|tomteareal/, () => "Kim tar bilder av tomter og tegner inn omtrentlig tomteareal."],
     [/forskjell.*(dronefilm|flythrough|fly-through|fpv)|(dronefilm|flythrough|fly-through).*forskjell|hva er (en )?(dronefilm|flythrough|fly-through|fpv)/, () => "Dronefilm er en visuell presentasjon av boligen utvendig. Ved flythrough starter Kim ute, flyr inn gjennom boligen og rundt inne, og avslutter med å fly ut av boligen igjen."],
     [/rabatt|faste meglere|avtalepris|volumrabatt|fast avtale/, () => "Rabatt for faste meglere kan avtales direkte med Kim i et møte med daglig leder på meglerkontoret."],
-    [/betal|faktura|oppgjør|regning|hvem skal.*(betale|dekke)|megler.*(betale|legge ut|dekke)|vipps|betalingskort|kortbetaling/, () => "Alt betales med faktura, med 14 dagers betalingsfrist. Vipps og kort tar jeg ikke. Er det megler som bestiller for selgeren, kan fakturaen sendes til selger. Huk av for «Faktura skal sendes til en annen» i bestillingen og legg inn navn, adresse og e-post til mottakeren."],
+    [/betal|faktura|oppgjør|regning|hvem skal.*(betale|dekke)|megler.*(betale|legge ut|dekke)/, () => "Du kan gjøre opp med Vipps når fotografen er på stedet, eller få faktura med 14 dagers betalingsfrist. Er det megler som bestiller for selgeren, får selger faktura på sluttoppgjøret fra megler. Si fra ved bestilling hvem som skal ha fakturaen, så blir det riktig."],
     [/^(takk|tusen takk|ok takk|supert|flott)\b/, () => "Bare hyggelig! Er det noe mer du lurer på?"],
     [/hvem er du|hva er du|er du en robot|er du ekte|er du ai/, () => "Jeg er Felix, en digital assistent for Eiendomsfotografen. Jeg svarer på pris, ledig tid, levering og vær. Er det noe annet, ring Kim selv på 92 200 201."],
     [/ha det|hade|vi snakkes|snakkes/, () => "Ha det bra! Si fra om du lurer på mer."],
     [/ekstra.*bilde|bilde.*ekstra|flere bilder|bilder enn|over pakke|tatt flere|mer enn pakken/, () => "Er det 1, 2 eller 3 bilder over pakkens størrelse, koster det ikke noe ekstra. Blir det flere enn det, oppgraderer vi til neste pakke, eller tar " + ink(100) + " ekstra per bilde."],
     [/ledig|kalender|når kan|time|dato|neste uke|i morgen|bestille tid/, ledig],
-    [/avbest|avlys|kanseller|flytte/, () => "Avbestilling senere enn 24 timer før avtalen, eller en bolig som ikke er klar, koster " + ink(1280) + "."],
+    [/avbest|avlys|kanseller|flytte/, () => "Avbestilling senere enn 24 timer før avtalen, eller en bolig som ikke er klar, koster " + ink(1200) + "."],
     [/samme dag|haster|raskt/, () => "Sammedagslevering koster " + ink(1200) + " og må bestilles før kl. 13."],
     [/lever|ferdig|hvor lang|få.*bildene|høysesong/, () => "Ferdig redigerte bilder leveres før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager."],
     [/film|flythrough|fpv|video/, () => "Dronefilm, 30 til 60 sekunder, inne og ute:\nSammen med fotopakke: " + ink(3200) + "\nAlene: " + ink(5000)],
     [/lov.*drone|drone.*lov|tillatelse|lisens|forsikr|uas norway|operatør/, () => "Ja. Jeg er lisensiert droneoperatør med de nødvendige kompetansebevisene A1, A2 og A3, og operatørregistreringen er godkjent av Luftfartstilsynet. Jeg er forsikret for droneflyging, og jeg er medlem av UAS Norway. Jeg sjekker luftrom og vær før hver flyging, og avtaler ny tid hvis det ikke er trygt å fly."],
-    [/drone/, () => "Dronetillegg med 5 bilder (kun med fotopakke): " + ink(1280) + "\nDronebilder alene, 10 bilder: " + ink(2240) + "\nDronefilm: spør om «dronefilm».\nDrone avhenger av vær og luftrom."],
-    [/utside|utvendig|hage|uteområde|fasade/, () => "Ja, bilder av utsiden og hagen er med. Antallet avhenger av pakken. Drone kommer som tillegg."],
+    [/drone/, () => "Dronetillegg med 5 bilder (kun med fotopakke): " + ink(1600) + "\nDronebilder alene, 10 bilder: " + ink(2240) + "\nDronefilm: spør om «dronefilm».\nDrone avhenger av vær og luftrom."],
     [/kveld|skumring/, () => "Kveldsbilder kl. 15 til 21: " + ink(3400) + "\nEtter kl. 21: " + ink(4400) + "\nKveldsversjon av et dagbilde: " + ink(400) + " per bilde."],
-    [/styling|møbl|tomt rom|3d|oppussing|pusses opp/, () => "Ja, boliger uten møbler eller under oppussing kan fotograferes. Digital 3D-styling kan hjelpe og koster " + ink(600) + " per bilde. Dra i før og etter-bildet på siden for å se et eksempel."],
+    [/styling|møbl|tomt rom|3d/, () => "3D-styling koster " + ink(600) + " per bilde. Dra i før og etter-bildet på siden for å se et eksempel."],
     [/plantegn/, () => "Møblert 2D-plantegning koster " + ink(500) + "."],
     [/helg|lørdag|søndag/, () => "Helgetillegg er " + ink(2500) + "."],
     [/kjør|reise|km|avstand|område/, () => "Kjøring inntil 25 km tur/retur er inkludert, regnet fra Skedsmokorset eller meglerkontoret. Over det: 8,75 kr per km inkl. mva. Utenfor dekningsområdet avtales det."],
-    [/signatur/, () => "Signatur koster " + ink(12800) + ": 50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm på 60 sekunder. Tid på lokasjon: 4 timer."],
+    [/signatur/, () => "Signatur koster " + ink(12800) + ": 50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm på 60 sekunder."],
     [/næring|butikk|lokale/, () => "Næring, priser inkl. mva:\n20 bilder: 4 250 kr\n35 bilder: 7 000 kr\nStørre bygg avtales."],
     [/retusj|flekk|hull/, () => "Retusjering av malingsflekker, hull i vegg og lignende er gratis."],
-    [/liten/, () => "Liten: 20 bilder, " + ink(2800) + ". Tid på lokasjon: 30 til 45 minutter."],
-    [/standard/, () => "Standard: 25 bilder, " + ink(3600) + ". Tid på lokasjon: 45 minutter til 1 time."],
-    [/ekstra stor|50|villa|penthouse/, () => "Ekstra stor: 50+ bilder, " + ink(6400) + ". Tid på lokasjon: 2 timer."],
-    [/stor|enebolig|rekkehus/, () => "Stor: 35 til 40 bilder, " + ink(4800) + ". Tid på lokasjon: 90 minutter."],
-    [/mini|utleie|hybel|forny/, () => "Mini: 10 bilder, " + ink(1800) + ". Tid på lokasjon: 15 til 30 minutter."],
+    [/liten/, () => "Liten: 20 bilder, ca. 1 time, " + ink(2800) + "."],
+    [/standard/, () => "Standard: 25 bilder, ca. 1 t 10 min, " + ink(3600) + "."],
+    [/ekstra stor|50|villa|penthouse/, () => "Ekstra stor: 50+ bilder, " + ink(6400) + "."],
+    [/stor|enebolig|rekkehus/, () => "Stor: 35 til 40 bilder, ca. 1 t 30 min, " + ink(4800) + "."],
+    [/mini|utleie|hybel|forny/, () => "Mini: 10 bilder, ca. 30 min, " + ink(1800) + "."],
     [/pris|koste|pakke|hva tar/, () => "Fotopakker inkl. mva:\nMini, 10 bilder: 2 250 kr\nLiten, 20 bilder: 3 500 kr\nStandard, 25 bilder: 4 500 kr\nStor, 35 til 40 bilder: 6 000 kr\nEkstra stor, 50+: 8 000 kr\nSignatur: 16 000 kr\n\nTrykk «Bestill foto» for tillegg og totalpris."],
     [/forbered|rydd|klargjør|før dere/, () => "Følg klargjøringsinstruksen, vask vinduene og flytt bilen før fotografen kommer."],
-    [/bruk|rettighet|opphav|eier/, () => "Du kan bruke bildene fritt, for eksempel til markedsføring av eiendommen. Kim beholder opphavsretten."],
-    [/vær|regn|snø|mørkt|mørk/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + "."],
+    [/bruk|rettighet|opphav|eier/, () => "Bildene kan brukes til markedsføring av eiendommen."],
+    [/vær|regn|snø/, () => "Drone avhenger av vær og luftrom, så fotograferingen kan måtte flyttes."],
     [/logg|galleri|laste ned/, () => "Meglere får egen innlogging med leveringsgalleri. Trykk «Logg inn» øverst for å se demoen."],
     [/kontakt|ring|telefon|e-?post|mail/, () => "Ring 92 200 201 eller skriv til kim@focelix.no."],
     [/hvem|kim|erfaring/, () => "Kim-David Eriksen har jobbet som profesjonell boligfotograf siden 2013 og har bachelorgrad innen film og fotografi fra Australia. Han er lisensiert droneoperatør hos Luftfartstilsynet."],
@@ -2415,8 +2301,7 @@ addEventListener("popstate", e => {
     const vaer = /vær(?!e\b)|regn|snø|\bsol\b|solskinn|overskyet|skyet|tåke|yr\.no|varsel|temperatur/.test(lq);
     const ledigQ = /ledig|kalender|når kan|neste uke|bestille tid|første tid|neste tid/.test(lq) || (dag != null && /passer|bilder|foto|fotograf|komme|\btid\b|kan du|har du/.test(lq));
     if (vaer && /hvilket vær|beste vær|best vær|bra vær|ideell|ideelt|hva slags vær/.test(lq) && dag == null && faqMed("Hvilket vær")) { skriv(q,"d"); felixSnu(true, "Her er svaret!", 14000); return skriv(faqMed("Hvilket vær"), "f"); }
-    const vaerRegel = vaer && dag == null && !sted && /hva (om|skjer|hvis)|hvis det|ved dårlig|ved regn|når det (regner|snør)|fotograferer (dere|du)|flytte/.test(lq);
-    if (!vaerRegel && (vaer || (ledigQ && (sted || dag != null || sisteSted)))) {
+    if (vaer || (ledigQ && (sted || dag != null || sisteSted))) {
       skriv(q,"d"); sted = sted || sisteSted;
       if (!sted) { ventende = {lq, vaer, ledigQ}; felixSnu(true, "Hvor holder du til?", 12000); return setTimeout(() => skriv("Gjerne! Hvor holder du til? Skriv for eksempel " + STEDLISTE + ".","f"), 300); }
       sisteSted = sted; return vaerSvar(lq, vaer, ledigQ, sted);
@@ -2428,19 +2313,6 @@ addEventListener("popstate", e => {
   }
   const apne = () => { if (!logg.children.length) skriv("Hei, jeg er Felix. Spør meg om pris, ledig tid eller levering.","f"); apneDialog(rom); if (window.startRommet) startRommet(); };
   $("#chatlukk").onclick = () => rom.close();
-  window.felixIOrdre = inn => {
-    if (inn && matchMedia("(max-width:1250px)").matches) return;
-    const sc = $("#felixscene"), ch = $("#chat"), inne = $(".rominne");
-    if (inn) {
-      $("#felixfeste").append(sc, ch); ch.style.height = "";
-      if (!logg.children.length) skriv("Hei, jeg er Felix. Spør meg om pris, ledig tid, levering eller hva du skal velge.","f");
-      if (window.startRommet) startRommet();
-      felixSnu(false); sc.querySelector(".boble").textContent = "Kan jeg hjelpe til med bestillingen?";
-    } else if (sc.parentNode !== inne) {
-      const sist = inne.lastElementChild; inne.insertBefore(sc, inne.firstChild);
-      sist.insertBefore(ch, sist.querySelector('[data-vis="insta"]')); felixSnu(false);
-    }
-  };
   $$(".faner button").forEach(b => b.onclick = () => { $$(".faner button").forEach(x => x.setAttribute("aria-selected", x === b)); $$("#felixrom [data-vis]").forEach(d => d.hidden = d.dataset.vis !== b.dataset.fane); });
 
   /* instagram-eksempler */
@@ -2511,11 +2383,11 @@ addEventListener("popstate", e => {
     const hb = $("#hb"), hi = $("#hi"), tekst = $("#htekst"), merk = $("#hmerk");
     let post = 0, tid = 0;
     function vis(){
-      if (!$("#felixrom").open && $("#ordre").hidden) return;
+      if (!$("#felixrom").open) return;
       const p = POSTER[post % POSTER.length], full = p.tekster[Math.floor(post / POSTER.length) % p.tekster.length];
       hb.src = A[p.bilder[0]]; hi.src = A[p.bilder[1]]; merk.textContent = "Siste oppdrag: " + p.sted;
       tekst.textContent = ""; let n = 0; tekst.classList.add("skriver");
-      const steg = () => { if (!$("#felixrom").open && $("#ordre").hidden) return; if (reduser) n = full.length; else n++; tekst.textContent = full.slice(0, n);
+      const steg = () => { if (!$("#felixrom").open) return; if (reduser) n = full.length; else n++; tekst.textContent = full.slice(0, n);
         if (n < full.length) tid = setTimeout(steg, 38); else { tekst.classList.remove("skriver"); tid = setTimeout(() => { post++; vis(); }, 7000); } };
       steg();
     }
