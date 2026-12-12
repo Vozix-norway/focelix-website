@@ -2173,6 +2173,18 @@ addEventListener("popstate", e => {
     while (ut.length < 3) { d.setDate(d.getDate()+1); const t = ledige(d); if (t.length && !helg(d)) ut.push(dtekst(d) + ": kl. " + t.join(", ")); }
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
+  /* svar eieren har godkjent i treningsrunder, går foran de generelle reglene (2026-12-12 runde 1) */
+  const FASTE = [
+    [/^(?!.*(bildene|levering|få bild|redig)).*(hvor lang tid (tar|bruker|trenger)|hvor lenge (tar|varer)|varighet|tar fotograferingen|tar oppdraget)/, "Det avhenger av pakken: Mini ca. 30 min, Liten ca. 1 time, Standard ca. 1 t 10 min, Stor ca. 1 t 30 min. Større boliger avtales.", 0],
+    [/(regn|dårlig vær|snø|uvær).{0,30}(foto|fotografer|ta bilder|jobbe|komme)|(foto|fotografer|ta bilder).{0,40}(regn|dårlig vær|snø|uvær)/, "Vi fotograferer det meste uansett vær. Bare drone avhenger av vær og luftrom.", 1],
+    [/hvor lenge før|hvor tidlig|bestille senest|når må jeg bestille|lurt å bestille|før visning|før annonse|hvor mange dager før/, "Senest 24 timer før fotograferingen. Bildene leveres før kl. 12 neste virkedag, så regn med minst to virkedager før annonsen skal ut.", 0],
+    [/(foto|fotografer|ta bilder|bilder).{0,30}(hage|terrasse|uteområde|utvendig|utside|fasade)|(hage|terrasse|uteområde).{0,20}(foto|bilder)/, "Ja, utvendige bilder av fasade, hage og terrasse er med i fotopakken. Drone gir i tillegg bilder fra luften.", 0],
+    [/rotete|\brot\b|ryddet|ryddig|rydde|personlige (ting|artikler|gjenstander)|klargjør|gjøre boligen klar|før dere kommer|forberede/, "For best resultat bør klargjøringslisten gjennomgås og boligen ryddes for personlige artikler. Tenk «less is more» og få fram flater og luft i boligen. Er du usikker på noe, ta det bort, så spør heller Kim om noe han ser mangler.", 0],
+    [/(større|høyere|høy|full|bedre).{0,15}oppløsning|oppløsning.{0,30}(trykk|større|høy)|til trykk|høyoppløst|plakat/, "Ja, ta kontakt, så sender Kim bildene i høy oppløsning.", 0],
+    [/sosiale medier|instagram|facebook|linkedin|tiktok|kreditt|kreditere|krediter/, "Ja, bildene kan brukes på sosiale medier. Krediter gjerne Focelix eller Kim-David Eriksen.", 0],
+    [/skiller|hva gjør (dere|deg|kim) (bedre|spesiell)|hvorfor.{0,20}(velge|bruke)|hvorfor skal jeg/, "Lang fartstid i bransjen, over 9 000 boliger, gode referanser fra samarbeidspartnere. Kim elsker jobben og har sett det meste før.", 0],
+    [/(dekker|kjører|tar dere oppdrag|fotograferer dere|jobber dere).{0,40}(oslo|drammen|follo|asker|bærum|sentrum|utenfor|område)/, "Vi tar oppdrag i hele Oslo-området. Ring Kim på 92 200 201 for pris på kjøring utenfor Romerike.", 0]
+  ];
   const SVAR = [
     [/(hvilke|hvor mange|hvem).{0,30}(megler|kunder)|megler.{0,30}(bruker|fast fotograf|jobber med)|referanse|kundeliste|(hvem|hvilke).{0,25}(bruker|jobber med|fotograferer for) (dere|deg|kim)/, () => "I overkant av 20 meglere i Oslo-området bruker Kim som fast fotograf."],
     [/^(?!.*(film|drone|flythrough|fpv)).*(?:(uten|ingen|kun|bare|alene).{0,30}(fotopakke|pakke)|(kun|bare|alene|uten).{0,30}tillegg|tilleggs?(produkt|tjeneste)|(må|må jeg|trenger).{0,25}(fotopakke|pakke).{0,40}(3d|styling|plantegn)|(kun|bare|alene).{0,25}(3d|styling|plantegn|kveld)|(3d|styling|plantegn).{0,25}(kun|bare|alene))/, () => "Nei, du må ikke ha fotopakke. I bestillingen velger du «Ingen fotopakke» og minst ett tillegg, for eksempel 3D-styling (" + ink(600) + " per bilde), møblert plantegning (" + ink(500) + "), dronefilm eller kveldsbilder. Ekstra dronebilder (5 stk) krever fotopakke."],
@@ -2191,7 +2203,7 @@ addEventListener("popstate", e => {
     [/360|virtuell|3d-tur|visningsfilm/, () => "Nei, 360-bilder og virtuell visning leverer ikke Kim."],
     [/tomt(?! rom)|tomter|tomteareal/, () => "Kim tar bilder av tomter og tegner inn omtrentlig tomteareal."],
     [/forskjell.*(dronefilm|flythrough|fly-through|fpv)|(dronefilm|flythrough|fly-through).*forskjell|hva er (en )?(dronefilm|flythrough|fly-through|fpv)/, () => "Dronefilm er en visuell presentasjon av boligen utvendig. Ved flythrough starter Kim ute, flyr inn gjennom boligen og rundt inne, og avslutter med å fly ut av boligen igjen."],
-    [/rabatt|faste meglere|avtalepris|volumrabatt|fast avtale/, () => "Rabatt for faste meglere kan avtales direkte med Kim i et møte med daglig leder på meglerkontoret."],
+    [/rabatt|faste meglere|avtalepris|volumrabatt|fast avtale/, () => "Ja, rabatt og fast avtale kan avtales direkte med Kim i et møte med daglig leder på kontoret."],
     [/betal|faktura|oppgjør|regning|hvem skal.*(betale|dekke)|megler.*(betale|legge ut|dekke)/, () => "Du kan gjøre opp med Vipps når fotografen er på stedet, eller få faktura med 14 dagers betalingsfrist. Er det megler som bestiller for selgeren, får selger faktura på sluttoppgjøret fra megler. Si fra ved bestilling hvem som skal ha fakturaen, så blir det riktig."],
     [/^(takk|tusen takk|ok takk|supert|flott)\b/, () => "Bare hyggelig! Er det noe mer du lurer på?"],
     [/hvem er du|hva er du|er du en robot|er du ekte|er du ai/, () => "Jeg er Felix, en digital assistent for Eiendomsfotografen. Jeg svarer på pris, ledig tid, levering og vær. Er det noe annet, ring Kim selv på 92 200 201."],
@@ -2329,6 +2341,8 @@ addEventListener("popstate", e => {
       ventende = null;
     }
     const dag = onsketDag(lq);
+    const fast = FASTE.find(([r, k]) => r.test(lq) && (!k || dag == null));
+    if (fast) { skriv(q,"d"); return tenk(fast[1]); }
     const vaer = /vær(?!e\b)|regn|snø|\bsol\b|solskinn|overskyet|skyet|tåke|yr\.no|varsel|temperatur/.test(lq);
     const ledigQ = /ledig|kalender|når kan|neste uke|bestille tid|første tid|neste tid/.test(lq) || (dag != null && /passer|bilder|foto|fotograf|komme|\btid\b|kan du|har du/.test(lq));
     if (vaer && /hvilket vær|beste vær|best vær|bra vær|ideell|ideelt|hva slags vær/.test(lq) && dag == null && faqMed("Hvilket vær")) { skriv(q,"d"); return tenk(faqMed("Hvilket vær")); }
