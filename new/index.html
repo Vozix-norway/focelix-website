@@ -2174,7 +2174,7 @@ addEventListener("popstate", e => {
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
   const SVAR = [
-    [/^(?!.*(film|drone|flythrough|fpv))(?:(uten|ingen|kun|bare|alene).{0,30}(fotopakke|pakke)|(må|må jeg|trenger).{0,25}(fotopakke|pakke).{0,40}(3d|styling|plantegn)|(kun|bare|alene).{0,25}(3d|styling|plantegn|kveld)|(3d|styling|plantegn).{0,25}(kun|bare|alene))/, () => "Nei, du må ikke ha fotopakke. I bestillingen velger du «Ingen fotopakke» og minst ett tillegg, for eksempel 3D-styling (" + ink(600) + " per bilde), møblert plantegning (" + ink(500) + "), dronefilm eller kveldsbilder. Ekstra dronebilder (5 stk) krever fotopakke."],
+    [/^(?!.*(film|drone|flythrough|fpv)).*(?:(uten|ingen|kun|bare|alene).{0,30}(fotopakke|pakke)|(kun|bare|alene|uten).{0,30}tillegg|tilleggs?(produkt|tjeneste)|(må|må jeg|trenger).{0,25}(fotopakke|pakke).{0,40}(3d|styling|plantegn)|(kun|bare|alene).{0,25}(3d|styling|plantegn|kveld)|(3d|styling|plantegn).{0,25}(kun|bare|alene))/, () => "Nei, du må ikke ha fotopakke. I bestillingen velger du «Ingen fotopakke» og minst ett tillegg, for eksempel 3D-styling (" + ink(600) + " per bilde), møblert plantegning (" + ink(500) + "), dronefilm eller kveldsbilder. Ekstra dronebilder (5 stk) krever fotopakke."],
     [/grunnlagt|stiftet|nytt navn|tidligere navn|når ble (focelix|firma|selskap|dere)|når startet (focelix|firma|selskap|dere)|hvor gammel(t)? er (focelix|firma|selskap)|kim david eriksen fotografi/, () => "Focelix er et nytt navn for Kim David Eriksen Fotografi, som har holdt på med boligfoto siden 2013."],
     [/hvor lenge.*(jobbet|holdt|drevet|fotografert|fotograf|boligfoto)|siden når|hvor mange år|diakrit|når begynte/, () => "Kim David begynte med boligfoto i Diakrit i 2013."],
     [/hvorfor.*(velge|focelix|eiendomsfotografen|deg|dere|kim)|hva skiller|hva gjør dere (bedre|spesiell)|hvor mange (oppdrag|objekter|boliger|jobber)/, () => "Kim David er veldig opptatt av linjer, lys og kvalitet i bildene, og bruker god tid på å vise boligen fra sin beste side. Han er en erfaren fotograf med over 9 000 objekter."],
@@ -2316,11 +2316,11 @@ addEventListener("popstate", e => {
     return best && {svar: best.svar, sterk: bn >= 2 && ba >= .6};
   }
   const faqMed = start => { const f = faq().find(x => x.sp.startsWith(start)); return f && f.svar; };
-  const IKKE = "Det er jeg ikke sikker på. Ring Kim selv på 92 200 201, så får du svar. Beklager at jeg ikke fant noe. Er det noe annet du lurer på?";
+  const IKKE = "Det forstod jeg ikke helt, beklager. Jeg kan svare på pris, ledig tid og vær, levering, dronefilm, kveldsbilder, 3D-styling, plantegning, kjøring og avbestilling. Prøv gjerne å spørre med færre ord, eller ring Kim selv på 92 200 201.";
   let ventende = null, sisteSted = null;
   const STEDLISTE = "Oslo, Lillestrøm, Jessheim, Nittedal, Lørenskog, Gjerdrum eller Hadeland";
   function spor(q){
-    const lq = q.toLowerCase(); let sted = PLASSER.find(p => p[0].test(lq));
+    const lq = q.toLowerCase().replace(/\bkjøpe\b|\bkjøper\b|\bkjøp\b|\bhandle\b/g, "bestille"); let sted = PLASSER.find(p => p[0].test(lq));
     if (ventende) {   /* Felix spurte hvor du holder til */
       const v = ventende;
       if (sted) { ventende = null; sisteSted = sted; skriv(q,"d"); return vaerSvar(v.lq, v.vaer, v.ledigQ, sted); }
