@@ -2174,6 +2174,7 @@ addEventListener("popstate", e => {
     return "Neste ledige tider i eksempelkalenderen:\n" + ut.join("\n") + "\n\nVelg dato i steget «Dato og tid» når du bestiller.";
   }
   const SVAR = [
+    [/(hvilke|hvor mange|hvem).{0,30}(megler|kunder)|megler.{0,30}(bruker|fast fotograf|jobber med)|referanse|kundeliste|(hvem|hvilke).{0,25}(bruker|jobber med|fotograferer for) (dere|deg|kim)/, () => "I overkant av 20 meglere i Oslo-området bruker Kim som fast fotograf."],
     [/^(?!.*(film|drone|flythrough|fpv)).*(?:(uten|ingen|kun|bare|alene).{0,30}(fotopakke|pakke)|(kun|bare|alene|uten).{0,30}tillegg|tilleggs?(produkt|tjeneste)|(må|må jeg|trenger).{0,25}(fotopakke|pakke).{0,40}(3d|styling|plantegn)|(kun|bare|alene).{0,25}(3d|styling|plantegn|kveld)|(3d|styling|plantegn).{0,25}(kun|bare|alene))/, () => "Nei, du må ikke ha fotopakke. I bestillingen velger du «Ingen fotopakke» og minst ett tillegg, for eksempel 3D-styling (" + ink(600) + " per bilde), møblert plantegning (" + ink(500) + "), dronefilm eller kveldsbilder. Ekstra dronebilder (5 stk) krever fotopakke."],
     [/grunnlagt|stiftet|nytt navn|tidligere navn|når ble (focelix|firma|selskap|dere)|når startet (focelix|firma|selskap|dere)|hvor gammel(t)? er (focelix|firma|selskap)|kim david eriksen fotografi/, () => "Focelix er et nytt navn for Kim David Eriksen Fotografi, som har holdt på med boligfoto siden 2013."],
     [/hvor lenge.*(jobbet|holdt|drevet|fotografert|fotograf|boligfoto)|siden når|hvor mange år|diakrit|når begynte/, () => "Kim David begynte med boligfoto i Diakrit i 2013."],
