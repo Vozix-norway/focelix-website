@@ -852,7 +852,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <details><summary>Hvilket vær er best for boligfotografering?</summary><p>Solskinn er flott, men lett overskyet vær gir ofte de beste resultatene. Skyene fungerer som en naturlig diffusor som gir mykere lys, jevnere kontraster, mindre harde skygger og en mer naturlig fargegjengivelse. Dette gir balanserte og innbydende boligbilder, både innendørs og utendørs. Vi bytter alltid ut himmelen uansett ;)</p></details>
     <details><summary>Hva om været stopper dronen?</summary><p>Dronefoto og dronefilm avhenger av vær og luftrom. Da avtaler vi ny tid for opptakene.</p></details>
     <details><summary>Har du lov til å fly drone på eiendommen min?</summary><p>Ja. Jeg er lisensiert droneoperatør med de nødvendige kompetansebevisene A1, A2 og A3, og operatørregistreringen er godkjent av Luftfartstilsynet. Jeg er forsikret for droneflyging, og jeg er medlem av UAS Norway. Jeg sjekker luftrom og vær før hver flyging, og avtaler ny tid hvis det ikke er trygt å fly.</p></details>
-    <details><summary>Kommer det tillegg for helg?</summary><p>Ja, lørdag, søndag og helligdager gir et tillegg på 3 125 kr inkl. mva.</p></details>
+    <details><summary>Kommer det tillegg for helg?</summary><p>Ja, lørdag, søndag og helligdager gir et tillegg på 2 500 kr inkl. mva.</p></details>
     <details><summary>Hva koster det å avbestille?</summary><p>1 600 kr inkl. mva ved avbestilling senere enn 24 timer før avtalen, eller hvis boligen ikke er klar for foto.</p></details>
     <details><summary>Hvordan kan bildene brukes, og hvordan betaler jeg?</summary><p>Bildene kan brukes til markedsføring av eiendommen. Du får faktura med 14 dagers betalingsfrist.</p></details>
   </div>
@@ -1440,7 +1440,7 @@ const TILLEGG = [
 const TYPER = [["leilighet","Leilighet","liten"],["rekkehus","Rekkehus","stor"],["enebolig","Enebolig","stor"],["hytte","Hytte","stor"],["naering","Næringsbygg","n-liten"]];
 const SIGNINKL = ["dronetillegg","film","kveld"];
 const ADKOMST = [["eier","Eier til stede","Eieren eller selgeren åpner døren."],["megler","Megler til stede","Megleren møter på adressen."],["nokkel","Nøkkelhenting","Fotografen henter nøkkelen før oppdraget."],["boks","Nøkkelboks","Koden sendes på SMS i forkant. Ikke skriv den her."],["digital","Digital kode","Koden sendes på SMS i forkant. Ikke skriv den her."],["fjern","Fjernåpning","Døren åpnes på avstand når fotografen ringer."]];
-const HELG = 2500, KM = 7, KMFRI = 25, ADMIN = 40;
+const HELG = 2000, KM = 7, KMFRI = 25, ADMIN = 40;
 const BASE = {lat:60.00548, lon:11.03278, tekst:"Skedsmokorset"};
 let medMva = true;
 const kr = eks => (medMva ? eks * 1.25 : eks).toLocaleString("nb-NO", {maximumFractionDigits:2}) + " kr";
@@ -2300,7 +2300,7 @@ addEventListener("popstate", e => {
     [/(hva|hvordan)\s.{0,20}(\ber\b|fungerer|innebærer|menes).{0,20}(digital|virtuell|3d)[ -]?(styling|møblering)|hva er (3d[ -]?)?styling/, "Vi legger inn møbler og interiør i bildene digitalt, så tomme rom får en følelse av hjem. Det merkes tydelig som digitalt møblert i annonsen.", 0],
     [/hvor mange bilder|antall bilder|hvor mange.{0,20}bilder.{0,15}(får|er|følger|med)|bilder.{0,15}(i|per|pr) (pakke|pakken)/, "Mini 10, Liten 20, Standard 25, Stor 35 til 40 og Signatur 50 bilder. Se prisene og detaljene i bestillingen.", 0],
     [/^(?!.*drone).*((flere|ekstra|mer|mange|noen) bilder|bilder (utover|i tillegg|ekstra|mer enn)|få mer enn|ta flere)/, "Man får som regel alltid med et par bilder ekstra kostnadsfritt, men om det blir flere enn 2 til 3 bilder, oppgraderes pakken eller du betaler for de ekstra bildene.", 0],
-    [/(i helg|helgen|helger|lørdag|søndag|på kveld|kveldstid|etter jobb|etter arbeidstid|utenom arbeidstid)/, () => "Kveldsbilder er en egen pakke og kan tas i tillegg til fotopakke ved skumringen. Fotografering i helger kan bestilles mot et tillegg på " + ink(2500) + ". Kontakt i så fall Kim på 92 200 201 for å avtale.", 1],
+    [/(i helg|helgen|helger|lørdag|søndag|på kveld|kveldstid|etter jobb|etter arbeidstid|utenom arbeidstid)/, () => "Kveldsbilder er en egen pakke og kan tas i tillegg til fotopakke ved skumringen. Fotografering i helger kan bestilles mot et tillegg på " + ink(2000) + ". Kontakt i så fall Kim på 92 200 201 for å avtale.", 1],
     [/ikke (er )?(så )?fornøyd|misfornøyd|reklam|klage|dårlige bilder|ikke bra nok|ikke fornøyd/, "Si fra, så retter Kim det du ikke er fornøyd med. Fargejusteringer og små endringer er inkludert.", 0],
     [/retusj|redigerer dere|redigert|redigering|photoshop|etterarbeid|bearbeid/, "Ja, alle bildene er ferdig redigert før levering.", 0],
     [/hvordan.{0,20}(får|mottar|leveres|sendes).{0,20}bilde|levering av bildene|leveringsmåte|sendes bildene|dropbox|wetransfer|nedlastingslenke|nedlastningslenke/, "Bildene sendes i utgangspunktet rett til megler, men en nedlastingslenke til Dropbox kan lages, eller du kan be megler sende deg bildene via WeTransfer.", 0],
@@ -2375,7 +2375,7 @@ addEventListener("popstate", e => {
     [/kveld|skumring/, () => "Kveldsbilder kl. 15 til 21: " + ink(3400) + "\nEtter kl. 21: " + ink(4400) + "\nKveldsversjon av et dagbilde: " + ink(400) + " per bilde."],
     [/styling|møbl|tomt rom|3d|oppussing|pusses opp/, () => "Ja, boliger uten møbler eller under oppussing kan fotograferes. Digital 3D-styling kan hjelpe og koster " + ink(600) + " per bilde. Dra i før og etter-bildet på siden for å se et eksempel."],
     [/plantegn/, () => "Møblert 2D-plantegning koster " + ink(500) + "."],
-    [/helg|lørdag|søndag/, () => "Helgetillegg er " + ink(2500) + "."],
+    [/helg|lørdag|søndag/, () => "Helgetillegg er " + ink(2000) + "."],
     [/kjør|reise|km|avstand|område/, () => "Kjøring inntil 25 km tur/retur er inkludert, regnet fra Skedsmokorset eller meglerkontoret. Over det: 8,75 kr per km inkl. mva. Utenfor dekningsområdet avtales det."],
     [/signatur/, () => "Signatur koster " + ink(12800) + ": 50 bilder, 5 dronebilder, 5-8 kveldsbilder og dronefilm på 60 sekunder. Tid på lokasjon: 4 timer."],
     [/næring|butikk|lokale/, () => "Næring, priser inkl. mva:\n20 bilder: 4 250 kr\n35 bilder: 7 000 kr\nStørre bygg avtales."],
