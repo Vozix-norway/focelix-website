@@ -1333,7 +1333,7 @@ document.addEventListener("click", e => {
   /* første rulling, sveip eller pil ned: fly jevnt inn til kjøkkenet og stopp der */
   let flyr = false, ro = 0, berort = 0;
   const kjokkenY = () => stoppY(1);
-  const vedStart = () => !stille && !document.body.classList.contains("laast") && !document.body.classList.contains("side-apen") && !$("dialog[open]") && scrollY < kjokkenY() - 40;
+  const vedStart = () => false && !stille && !document.body.classList.contains("laast") && !document.body.classList.contains("side-apen") && !$("dialog[open]") && scrollY < kjokkenY() - 40;
   function fly(){ flyr = true; flyTilY(kjokkenY(), () => { flyr = false; ro = performance.now() + 120; }); }
   const ta = (e, ned) => {
     if (flyr || performance.now() < ro) { e.preventDefault(); return; }
