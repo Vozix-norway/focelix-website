@@ -1266,7 +1266,7 @@ document.addEventListener("click", e => {
   function tegn(fi){
     const i0 = Math.floor(fi), a = Math.round((fi - i0) * 6) / 6;
     const k = naermeste(Math.max(0, Math.min(FRAMES.length-1, i0))); if (k < 0) return;
-    const k2 = !stille && a > 0 && k === i0 && bilder[i0 + 1] ? i0 + 1 : -1;
+    const k2 = !stille && lerret.clientWidth < 1800 && a > 0 && k === i0 && bilder[i0 + 1] ? i0 + 1 : -1;
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(lerret.clientWidth * dpr), h = Math.round(lerret.clientHeight * dpr);
     if (lerret.width !== w || lerret.height !== h) { lerret.width = w; lerret.height = h; tegnet = -1; }
     const nokkel = k2 < 0 ? k : k + ":" + a;
@@ -1294,11 +1294,11 @@ document.addEventListener("click", e => {
   /* automatisk flyging til neste eller forrige stopp: rolig fart, myk start og myk bremsing. Brukeren kan avbryte med hjul, sveip eller tast. */
   let auto = 0, flygId = 0;
   const stoppY = i => { const d = deler.find(x => x.i === i), u = i ? d.start + d.len * (i === STOPP.length-1 ? .85 : .5) : 0; return turEl.offsetTop + u / total * (turEl.offsetHeight - innerHeight); };
-  const myk = x => x * x * x * (x * (x * 6 - 15) + 10);
+  const myk = x => .4 * x + .6 * (x * x * x * (x * (x * 6 - 15) + 10));
   function flyTilY(til, ferdig){
     const fra = scrollY, id = ++auto, t0 = performance.now(), avstand = Math.abs(til - fra); flygId = id;
     if (avstand < 8) { if (ferdig) ferdig(); return; }
-    const varighet = Math.min(9000, Math.max(3800, 2800 + avstand / innerHeight * 1500)); let ventet = fra;
+    const varighet = Math.min(9000, Math.max(2200, 1700 + avstand / innerHeight * 1000)); let ventet = fra;
     (function steg(naa){
       if (id !== auto) { if (ferdig) ferdig(); return; }
       if (Math.abs(scrollY - ventet) > 60) { auto++; if (ferdig) ferdig(); return; }
@@ -1334,7 +1334,7 @@ document.addEventListener("click", e => {
   let flyr = false, ro = 0, berort = 0;
   const kjokkenY = () => stoppY(1);
   const vedStart = () => !stille && !document.body.classList.contains("laast") && !document.body.classList.contains("side-apen") && !$("dialog[open]") && scrollY < kjokkenY() - 40;
-  function fly(){ flyr = true; flyTilY(kjokkenY(), () => { flyr = false; ro = performance.now() + 400; }); }
+  function fly(){ flyr = true; flyTilY(kjokkenY(), () => { flyr = false; ro = performance.now() + 120; }); }
   const ta = (e, ned) => {
     if (flyr || performance.now() < ro) { e.preventDefault(); return; }
     if (ned && vedStart()) { e.preventDefault(); fly(); }
