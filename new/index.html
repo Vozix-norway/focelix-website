@@ -674,7 +674,6 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
     <a href="#naering">Næring</a>
     <a href="#sporsmal">Spørsmål</a>
     <a href="#om">Om meg</a>
-    <a class="inn" href="#portal" data-portal>Logg inn</a>
     <a class="tlf magnet" href="tel:+4792200201" aria-label="Ring Kim-David på 92 200 201"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1l-2.300 2.200z"/></svg>92&nbsp;200&nbsp;201</a>
     <a class="knapp" href="#ordre" data-bestill>Bestill foto</a>
   </nav>
@@ -750,7 +749,6 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         <a href="#ordre" data-bestill data-velg="privat"><b>Privat</b><span>Du selger selv. Faktura rett til deg.</span><u>Bestill foto</u></a>
         <a href="#ordre" data-bestill data-velg="megler"><b>Megler</b><span>For selgeren din. Kontoret eller selger betaler.</span><u>Bestill foto</u></a>
         <a href="#ordre" data-bestill data-velg="naering"><b>Næring</b><span>Kontor, butikk, utleiebygg og utbyggere.</span><u>Bestill foto</u></a>
-        <a class="fast" href="#portal" data-portal><b>Fast megler</b><span>Logg inn og bestill med egne priser.</span><u>Logg inn</u></a>
       </div>
     </div>
 
@@ -859,22 +857,6 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
 </section>
 </div>
 
-<section class="del" id="meglerportal">
-  <div class="portalbro">
-    <div>
-      <h2>Alt levert på ett sted</h2>
-      <p class="ingress">Egen innlogging for meglere.</p>
-      <ul>
-        <li>Dine egne priser og avtaler</li>
-        <li>Se status på hvert oppdrag</li>
-        <li>Last ned i webstørrelse eller full oppløsning</li>
-        <li>Bestill kveldsversjon eller styling rett på bildet</li>
-      </ul>
-      <a class="knapp" href="#portal" data-portal>Prøv meglerinnloggingen</a>
-    </div>
-    <img data-a="g-drone-bolig" alt="Dronefoto av moderne bolig med hage">
-  </div>
-</section>
 
 <div class="bred">
 <section class="del om" id="om">
@@ -913,7 +895,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
 <footer>
   <div><img data-a="logo" alt="Focelix"><div>Org.nr. 815 487 052</div></div>
   <div><a href="#klargjoring">Klargjøring før foto</a><br><a href="tel:+4792200201">92 200 201</a><br><a href="mailto:kim@focelix.no">kim@focelix.no</a><br><a href="https://www.instagram.com/kimdavideriksen" target="_blank" rel="noopener">Instagram @kimdavideriksen</a></div>
-  <p class="proto">Dette er en prototype. Bestilling, innlogging, kalender og chat er simulert. Ingenting sendes eller lagres.</p>
+  <p class="proto">Dette er en prototype. Bestillingsskjemaet sender ekte bestillinger til Focelix. Kalenderen (ledige tider) og chatten er eksempler.</p>
 </footer>
 
 <div id="ordre" role="dialog" aria-modal="true" aria-label="Bestill foto" hidden>
@@ -946,19 +928,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
           <button type="button" aria-pressed="false" data-k="bedrift">Bedrift</button>
         </div>
         <div class="boks" id="privatinfo"><p>Ordinære priser fra gjeldende prisliste. Ingen innlogging.</p></div>
-        <div class="boks" id="meglerboks" hidden>
-          <div id="mlogg">
-            <h3>Megler-innlogging</h3>
-            <p>Egne priser og avtaler, historikk, gjenbestilling og bildegalleri. Du kan også bestille uten å logge inn.</p>
-            <button class="knapp stille" type="button" id="mlogginn">Logg inn (demo)</button>
-          </div>
-          <div id="minne" hidden>
-            <h3>Innlogget som <span id="minnenavn">Eksempelmegler</span> <span class="eks">demo</span></h3>
-            <p id="minnetekst">Dine avtaler vises her, for eksempel en fast totalpris. Tillegg kan legges til på stedet, og kjøring utenfor området avtales hver gang. Demoen regner med ordinær prisliste.</p>
-            <ul><li>Siste bestilling: Standard med plantegning</li></ul>
-            <button class="knapp stille" type="button" id="gjenbestill">Bestill det samme igjen</button>
-          </div>
-        </div>
+        <div class="boks" id="meglerboks" hidden><p>Ingen innlogging. Skriv navn og meglerkontor under «Detaljer», så ser jeg hvem bestillingen kommer fra.</p></div>
         <h3>Type eiendom</h3>
         <div class="valg" id="type"></div>
         <div class="sok" id="kontorboks"><label for="kontor">Adressen til meglerkontoret (for kjøretillegg)</label><input id="kontor" type="text" placeholder="Begynn å skrive"><ul class="treff" id="kontortreff" hidden></ul></div>
@@ -979,7 +949,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         <h3>Ledige tider</h3>
         <div class="valg" id="tider"></div>
         <div class="boks" id="lysinfo" hidden></div>
-        <p class="varsel">Eksempelkalender. I ferdig løsning leses opptatt tid fra fotografens kalender, og bestillingen legges inn som en foreløpig avtale.</p>
+        <p class="varsel">Velg tiden som passer best. Dette er ditt ønske, og Kim-David bekrefter endelig tidspunkt på e-post eller telefon.</p>
       </div>
       <div data-steg="3" hidden>
         <h2>Detaljer</h2>
@@ -989,7 +959,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         <p class="ingress" id="adkomsthint" style="margin-top:10px"></p>
         <h3>Kontakt</h3>
         <div class="felt">
-          <div><label for="navn">Ditt navn</label><input id="navn" type="text"><p class="feil" id="f-navn"></p></div>
+          <div><label for="navn" id="l-navn">Ditt navn</label><input id="navn" type="text"><p class="feil" id="f-navn"></p></div>
           <div><label for="firma" id="l-firma">Meglerkontor</label><input id="firma" type="text"></div>
           <div><label for="epost">E-post</label><input id="epost" type="email"><p class="feil" id="f-epost"></p></div>
           <div><label for="tlf">Telefon</label><input id="tlf" type="tel"><p class="feil" id="f-tlf"></p></div>
@@ -1007,6 +977,8 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         </div>
         <h3>Melding til fotografen</h3>
         <div class="valg" id="hurtig"></div>
+        <div class="sok" id="coreboks" style="margin-top:12px" hidden><label for="corelenke">Link til Core (må fylles ut)</label><input id="corelenke" type="url" inputmode="url" placeholder="https://" autocomplete="off" style="width:100%;min-height:52px"><p class="ingress" style="font-size:13px;margin-top:8px">Core er meglerprogrammet. Lim inn lenken til stedet jeg skal levere bildene.</p><p class="feil" id="f-corelenke"></p></div>
+        <input id="web" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="sok" style="margin-top:12px"><label for="annet">Skriv eller klikk på valgene over (valgfritt)</label><textarea id="annet" rows="3"></textarea></div>
       </div>
       <div data-steg="4" hidden>
@@ -1021,7 +993,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
         <div class="boks"><h3>Dette får du</h3><ul id="inkludert"></ul></div>
         <div class="boks">
           <h3>Siste steg</h3>
-          <label class="huk"><input type="checkbox" id="vilkaar"><span>Jeg har lest og godtar vilkårene og personvernerklæringen.</span></label>
+          <label class="huk"><input type="checkbox" id="vilkaar"><span>Jeg har lest og godtar vilkårene og <a href="personvern/" target="_blank" rel="noopener">personvernerklæringen</a>.</span></label>
           <details><summary>Les vilkårene</summary><ul>
             <li>Ferdig redigerte bilder leveres før kl. 12 neste virkedag. I høysesongen (mai, juni, august og september) kan det ta inntil to virkedager.</li>
             <li>Betalingsfrist 14 dager.</li>
@@ -1031,7 +1003,7 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
             <li>Bildene kan brukes til markedsføring av eiendommen. Fotograf krediteres der det er praktisk.</li>
             <li>Focelix kan bruke noen av bildene i egen markedsføring, uten adresse. Megler bekrefter at selger er informert. Si fra til Focelix hvis du ikke ønsker det.</li>
           </ul></details>
-          <details><summary>Personvern (utkast)</summary><p>Vi bruker opplysningene dine til å gjennomføre og fakturere oppdraget. Du kan be om innsyn, retting og sletting. Den fullstendige personvernerklæringen legges inn her før lansering.</p></details>
+          <details open><summary>Personvern</summary><p>Focelix AS bruker opplysningene du skriver inn (navn, e-post, telefon, adresse og det du melder til fotografen) til å gjennomføre, bekrefte og fakturere oppdraget. Vi deler dem ikke videre for markedsføring. Du kan be om innsyn, retting og sletting på kim@focelix.no. Les hele <a href="personvern/" target="_blank" rel="noopener">personvernerklæringen</a> (utkast).</p></details>
           <div id="angreboks">
             <label class="huk"><input type="checkbox" id="angre"><span>Jeg ber om at oppdraget kan utføres før angrefristen på 14 dager er ute, og vet at angreretten faller bort når tjenesten er levert i sin helhet.</span></label>
             <details><summary>Om angreretten (utkast)</summary><p>Som privatkunde har du 14 dagers angrerett. Angrer du etter at oppdraget har startet, betaler du for det som er utført. Angreskjema legges ved her. Teksten er et utkast og må kontrolleres juridisk før bruk.</p></details>
@@ -1062,56 +1034,6 @@ details summary{cursor:pointer;min-height:36px;display:flex;align-items:center;c
   <button class="knapp stille k neste" type="button">Neste</button>
 </dialog>
 
-<dialog id="portal" aria-label="Meglerinnlogging">
-  <div class="topp"><img data-a="logo" alt="Focelix"><button class="knapp stille" type="button" id="plukk">Tilbake til siden</button></div>
-  <div class="inne">
-    <div class="login" id="login">
-      <h2>Logg inn</h2>
-      <p class="ingress">I ferdig løsning får megleren en engangslenke på e-post, uten passord.</p>
-      <label for="pepost">E-post</label>
-      <input id="pepost" type="email" placeholder="" autocomplete="off">
-      <p class="feil" id="f-pepost"></p>
-      <button class="knapp" type="button" id="sendlenke">Send engangslenke</button>
-      <div class="boks" id="lenkeinfo" hidden style="margin-top:14px"><p id="lenketekst"></p><button class="knapp" type="button" id="apnelenke">Åpne lenken (demo)</button></div>
-      <button class="knapp stille" type="button" id="demoinn">Vis demo uten å logge inn</button>
-      <button class="knapp stille" type="button" id="apneadmin" style="margin-top:28px">Fotograf: legg inn avtale (demo)</button>
-    </div>
-    <div class="login" id="admin" hidden>
-      <h2>Avtale for megler</h2>
-      <p class="ingress">Bare fotografen fyller ut dette. Megleren oppretter profil, logger inn og bestiller, og avtalen ligger klar. Prototypen lagrer i denne nettleseren. I ferdig løsning ligger den på serveren.</p>
-      <label for="aepost">Meglerens e-post</label><input id="aepost" type="email" autocomplete="off">
-      <label for="akjor">Kjøring</label><select id="akjor"><option value="ord">Ordinær (25 km tur/retur inkludert)</option><option value="fri">Fritatt for kjøring</option><option value="fast">Fast kjøring per oppdrag</option></select>
-      <div id="afastboks" hidden><label for="afast">Fast kjøring, kr inkl. mva</label><input id="afast" type="number" min="0" step="50" value="1500"></div>
-      <h3 style="margin-top:22px">Rabatt per produkt, prosent</h3>
-      <div id="arabatter"></div>
-      <p class="feil" id="f-admin"></p>
-      <button class="knapp" type="button" id="lagreavtale">Lagre avtalen</button>
-      <button class="knapp stille" type="button" id="adminlukk">Tilbake</button>
-    </div>
-    <div class="login" id="profil" hidden>
-      <h2>Din profil</h2>
-      <p class="ingress">Første gang oppretter megleren en profil med navn, kontor og kontoradresse. Priser, kjøring og rabatter legger Focelix inn på forhånd.</p>
-      <label for="pnavn">Navn</label><input id="pnavn" type="text" autocomplete="off">
-      <label for="pfirma">Meglerkontor</label><input id="pfirma" type="text" autocomplete="off">
-      <div class="sok"><label for="pkontor">Adressen til kontoret</label><input id="pkontor" type="text" placeholder="Begynn å skrive" autocomplete="off"><ul class="treff" id="pkontortreff" hidden></ul></div>
-      <p class="feil" id="f-profil"></p>
-      <button class="knapp" type="button" id="lagreprofil">Lagre og logg inn</button>
-    </div>
-    <div id="dash" hidden>
-      <div class="boks" id="minprofil" hidden>
-        <h3 id="profilnavn"></h3><p id="profiltekst"></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="knapp" type="button" id="nybestilling">Ny bestilling</button><button class="knapp stille" type="button" id="loggut">Logg ut</button></div>
-      </div>
-      <h2>Mine oppdrag</h2>
-      <p class="ingress">Eksempeloppdrag. Ingen ekte kunder eller boliger vises her.</p>
-      <div class="boks"><h3>Din avtale</h3><p id="dinavtale">Her står prisen og vilkårene dere har avtalt.</p></div>
-      <div class="dash" style="margin-top:24px">
-        <div class="jobb" id="jobbliste"></div>
-        <div id="jobbvis" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <span class="ribbon">Prototype, ikke publisert</span>
 <div class="felixflyt" id="felixflyt"><div class="boble" aria-live="polite">Lurer du på noe? Trykk på meg!</div></div>
@@ -1862,7 +1784,8 @@ function regn(){
   $("#varighet").textContent = p && p.min ? "Fotopakken tar ca. " + (p.min >= 60 ? Math.floor(p.min/60) + " t " + (p.min % 60 ? p.min % 60 + " min" : "") : p.min + " min") + " på stedet." : "Tiden på stedet avtales ut fra oppdraget.";
   $("#kontorboks").hidden = valgt.kunde !== "megler";
   $("#selgerfelt").hidden = valgt.kunde !== "megler";
-  $("#l-firma").textContent = {megler:"Meglerkontor", privat:"Postadresse (til faktura)", bedrift:"Firma og org.nr."}[valgt.kunde];
+  $("#l-firma").textContent = {megler:"Meglerkontor (firma)", privat:"Postadresse (til faktura)", bedrift:"Firma og org.nr."}[valgt.kunde];
+  $("#l-navn").textContent = valgt.kunde === "megler" ? "Ditt navn (megleren som bestiller)" : "Ditt navn";
   kjoretekst(); fotokort(); stegrad(); kart.tegn(); ekstra(); $("#adr").classList.toggle("glorie", !valgt.adr);
   if (valgt.steg === 4) oppsummering();
 }
@@ -1879,6 +1802,9 @@ function mangler(steg){
   if (steg === 3 && !valgt.adkomst) return "Velg hvordan fotografen kommer inn.";
   if (steg === 3 && $("#fakturaannen").checked && $("#fakturamottaker").value.trim().length < 5) return "Skriv inn hvem som skal ha fakturaen: navn, adresse og e-post.";
   if (steg === 3 && !Object.keys(SJEKK).every(id => SJEKK[id][0]($("#"+id).value.trim()))) return "Fyll inn navn, e-post og telefon.";
+  if (steg === 3 && valgt.kunde === "megler" && $("#firma").value.trim().length < 2) return "Skriv navnet på meglerkontoret ditt.";
+  if (steg === 3 && valgt.kunde === "bedrift" && $("#firma").value.trim().length < 2) return "Skriv firmanavnet.";
+  if (steg === 3 && coreAktiv() && !coreGyldig($("#corelenke").value.trim())) return "Lim inn lenken til Core (starter med https://), eller trykk på «Link til Core» igjen for å fjerne den.";
   if (steg === 2 && !(valgt.dato && valgt.tid)) return "Velg dato og klokkeslett.";
   return "";
 }
@@ -1908,6 +1834,8 @@ function oppsummering(){
     ...($("#fakturaannen").checked ? [["Faktura til", $("#fakturamottaker").value.trim() || "Mangler", 3]] : []),
     ["Adkomst", valgt.adkomst ? ADKOMST.find(a => a[0] === valgt.adkomst)[1] + ($("#nokkel").value && valgt.adkomst === "nokkel" ? ": " + $("#nokkel").value : "") : "Mangler", 3],
     ["Kontakt", [$("#navn").value, $("#tlf").value, $("#epost").value].filter(Boolean).join(", ") || "Mangler", 3],
+    ...($("#firma").value.trim() ? [[{megler:"Meglerkontor", privat:"Postadresse", bedrift:"Firma"}[valgt.kunde], $("#firma").value.trim(), 3]] : []),
+    ...(coreAktiv() ? [["Link til Core", $("#corelenke").value.trim() || "Mangler", 3]] : []),
     ["Melding", $("#annet").value.trim() || "Ingen", 3],
     ["Tid", valgt.dato && valgt.tid ? dtekst(valgt.dato) + " kl. " + valgt.tid : "Mangler", 2]
   ];
@@ -1952,14 +1880,42 @@ $("#neste").onclick = () => {
   }
   const rest = !$("#vilkaar").checked ? "Huk av for at du godtar vilkårene." : valgt.kunde === "privat" && !$("#angre").checked ? "Huk av for oppstart før angrefristen." : "";
   if (rest) { $("#stegfeil").textContent = rest; $("#stegfeil").scrollIntoView({block:"center", behavior:"smooth"}); return; }
-  visKvittering();
+  sendBestilling();
 };
-function visKvittering(){
-  demokode = String(10000 + Math.floor(Math.random() * 90000));
+const BESTILL_URL = "https://focelix-bestill.bestill-system.workers.dev/api/bestill";
+const sideApnet = Date.now();
+async function sendBestilling(){
+  const knapp = $("#neste"), d = valgt.dato, p = PAKKER.find(x => x.id === valgt.pakke);
+  knapp.disabled = true; knapp.textContent = "Sender bestillingen..."; $("#stegfeil").textContent = "";
+  const iso = [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-");
+  const body = {
+    kunde: valgt.kunde, adresse: valgt.adr.tekst, eiendomstype: TYPER.find(x => x[0] === valgt.type)[1],
+    kontor: valgt.kunde === "megler" && valgt.kontor ? valgt.kontor.tekst : "",
+    pakke: p ? p.n.replace(" (mest valgt)","") : "", tillegg: TILLEGG.filter(x => $("#t-"+x.id).checked).map(x => x.n.split(",")[0]),
+    kveld_av: $("#t-dfn").checked ? $("#hva-dfn").value.trim() : "",
+    pris: avtales ? "Avtales" : kr(total) + " " + (medMva ? "inkl. mva" : "eks. mva"),
+    dato: iso, tid: valgt.tid, adkomst: ADKOMST.find(a => a[0] === valgt.adkomst)[1], nokkel: valgt.adkomst === "nokkel" ? $("#nokkel").value.trim() : "",
+    navn: $("#navn").value.trim(), firma: $("#firma").value.trim(), epost: $("#epost").value.trim(), tlf: $("#tlf").value.trim(),
+    selger: valgt.kunde === "megler" ? $("#selger").value.trim() : "", inngang: $("#inngang").value.trim(),
+    faktura_annen: $("#fakturaannen").checked ? $("#fakturamottaker").value.trim() : "", melding: $("#annet").value.trim(),
+    core_valgt: coreAktiv(), core_lenke: coreAktiv() ? $("#corelenke").value.trim() : "",
+    vilkaar: $("#vilkaar").checked, angre: $("#angre").checked, web: $("#web").value, ms: Date.now() - sideApnet
+  };
+  let feil = "";
+  try {
+    const r = await fetch(BESTILL_URL, {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) { visKvittering(j.ref, body.epost); return; }
+    feil = j.fields ? "Sjekk: " + Object.values(j.fields).join(" ") : (j.message || "Noe gikk galt.");
+  } catch (e) { feil = "Fikk ikke kontakt med bestillingssystemet. Sjekk nettet og prøv igjen."; }
+  $("#stegfeil").textContent = /Ring 92/.test(feil) ? feil : feil + " Du kan også ringe 92 20 02 01.";
+  knapp.disabled = false; knapp.textContent = "Bestill med betalingsplikt";
+}
+function visKvittering(ref, epost){
   const p = PAKKER.find(x => x.id === valgt.pakke);
   const t = TILLEGG.filter(x => $("#t-"+x.id).checked).map(x => x.n.split(",")[0]);
   const linjer = [
-    ["Når", dtekst(valgt.dato) + " kl. " + valgt.tid],
+    ["Ønsket tid", dtekst(valgt.dato) + " kl. " + valgt.tid],
     ["Hvor", valgt.adr.tekst],
     ["Pakke", (p ? p.n.replace(" (mest valgt)","") : "") + (t.length ? " + " + t.join(", ") : "")],
     ["Fotograf", "Kim-David Eriksen"],
@@ -1967,10 +1923,10 @@ function visKvittering(){
   ];
   const k = $("#kvitt");
   k.innerHTML = '<div class="hake" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="ring" cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path class="strek" d="M14 27l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-    '<h2>Takk! Bestillingen er mottatt</h2><p class="ingress">Bestillingsnummer FX-DEMO-' + demokode + '</p><ul class="kvittlinjer"></ul>' +
+    '<h2>Takk! Bestillingen er mottatt</h2><p class="ingress">Bestillingsnummer ' + ref + '. Bekreftelse sendes til ' + epost.replace(/[<>&"]/g, "") + '. Kim-David bekrefter endelig tidspunkt.</p><ul class="kvittlinjer"></ul>' +
     '<div class="neste-steg"><h3>Hva skjer nå</h3><ol><li>Du får en bekreftelse på e-post med alle detaljene.</li><li>Les gjennom <a href="#klargjoring" id="klarlenke">klargjøringsinstruksen</a> før jeg kommer, slik at boligen er klar.</li><li>Følg med på været når fotodagen nærmer seg. Passer det ikke, kan du flytte avtalen gratis senest 24 timer før ved å ringe meg.</li><li>Avbestilling eller flytting senere enn 24 timer før gir et avbestillingsgebyr på 1 600 kr inkl. mva.</li><li>Ferdig redigerte bilder leveres før kl. 12 neste virkedag.</li></ol></div>' +
     '<p class="ringtekst">Er det noe som er uklart? Ring meg.</p><div class="rad"><a class="knapp ring" href="tel:+4792200201">Ring meg: 92 20 02 01</a><button class="knapp stille" type="button" id="nybest">Bestill en til</button><button class="knapp stille" type="button" id="lukkkvitt">Lukk</button></div>' +
-    '<p class="varsel" style="max-width:560px;margin:22px auto 0;text-align:left">Demo: ingenting er sendt, lagret eller booket. I ferdig løsning sendes bekreftelsen på e-post, og avtalen legges i fotografens kalender.</p>';
+    '';
   const ul = k.querySelector(".kvittlinjer");
   linjer.forEach(([n,v]) => { const li = el("li",{},"<span></span><span></span>"); li.children[0].textContent = n; li.children[1].textContent = v; ul.appendChild(li); });
   $$("#skjema [data-steg]").forEach(d => d.hidden = true);
@@ -1979,6 +1935,7 @@ function visKvittering(){
   $("#klarlenke").onclick = e => { e.preventDefault(); skjulOrdre(); ny({side:true, ordre:false, o:0, steg:null, forrige:null}); visSide(true); };
   $("#nybest").onclick = () => {
     valgt.adr = null; valgt.dato = null; valgt.tid = null; $("#adr").value = "";
+    $("#corechip").setAttribute("aria-pressed","false"); $("#coreboks").hidden = true; $("#corelenke").value = ""; $("#vilkaar").checked = false; $("#neste").disabled = false;
     $$("#skjema input[type=radio],#skjema input[type=checkbox]").forEach(c => c.checked = false);
     gaa(0); kart.vis(BASE, 11);
   };
@@ -1986,32 +1943,19 @@ function visKvittering(){
 
 /* ---------- megler, faktura, melding og bekreftelse ---------- */
 const BETALERE = {privat:[["selv","Jeg betaler"]], megler:[["foretak","Meglerforetaket"],["selger","Selger"]], bedrift:[["firma","Firmaet"]]};
-const HURTIG = ["Saksnummer","Etasje / leilighetsnummer","Skal ikke fotograferes","Annet"];
-let demokode = "";
-HURTIG.forEach(h => { const b = el("button",{type:"button"},"+ " + h); b.onclick = () => { const a = $("#annet"); a.value += (a.value.trim() ? "\n" : "") + h + ": "; a.focus(); }; $("#hurtig").appendChild(b); });
+const HURTIG = ["Saksnummer","Link til Core","Etasje / leilighetsnummer","Skal ikke fotograferes","Annet"];
+const coreAktiv = () => $("#corechip").getAttribute("aria-pressed") === "true";
+const coreGyldig = v => /^https:\/\/[^\s\/]+\.[^\s\/]+\S*$/.test(v);
+HURTIG.forEach(h => {
+  const b = el("button",{type:"button"},"+ " + h);
+  if (h === "Link til Core") {
+    b.id = "corechip"; b.setAttribute("aria-pressed","false");
+    b.onclick = () => { const pa = !coreAktiv(); b.setAttribute("aria-pressed", pa); $("#coreboks").hidden = !pa; $("#f-corelenke").textContent = ""; if (pa) $("#corelenke").focus(); };
+  } else b.onclick = () => { const a = $("#annet"); a.value += (a.value.trim() ? "\n" : "") + h + ": "; a.focus(); };
+  $("#hurtig").appendChild(b);
+});
+$("#corelenke").addEventListener("blur", () => { const v = $("#corelenke").value.trim(); $("#f-corelenke").textContent = v && !coreGyldig(v) ? "Lenken må starte med https://" : ""; });
 let MEGLER = null;
-const AVT = "fx-avtaler";
-const hentAvtaler = () => { try { return JSON.parse(localStorage.getItem(AVT) || "{}"); } catch (e) { return {}; } };
-const avtaleFor = e => hentAvtaler()[(e || "").toLowerCase()] || {kjor:"ord", fast:0, rab:{}};
-const produktNavn = id => { const x = PAKKER.find(q => q.id === id) || TILLEGG.find(q => q.id === id); return x ? x.n.replace(" (mest valgt)","").split(",")[0] : id; };
-const avtaletekst = m => { const a = m.av, rl = Object.entries(a.rab || {}).filter(([k,v]) => v > 0).map(([k,v]) => produktNavn(k) + " " + v.toLocaleString("nb-NO") + " %"); return [a.kjor === "fri" ? "Fritatt for kjøring" : a.kjor === "fast" ? "Fast kjøring " + kr(a.fast) : "Ordinær kjøring fra kontoret", rl.length ? "Rabatt: " + rl.join(", ") : ""].filter(Boolean).join(". "); };
-function brukProfil(){ 
-  const m = MEGLER; if (!m) return;
-  settKunde("megler"); $("#mlogg").hidden = true; $("#minne").hidden = false;
-  $("#minnenavn").textContent = m.navn;
-  $("#minnetekst").textContent = m.firma + ". Din avtale: " + avtaletekst(m) + ". Kontor: " + m.kontor.tekst + ".";
-  valgt.kontor = m.kontor; $("#kontor").value = m.kontor.tekst;
-  $("#navn").value = m.navn; $("#firma").value = m.firma; $("#epost").value = m.epost;
-  kart.vis(valgt.adr || m.kontor, valgt.adr ? 15 : 13); beregnKjoring(); regn();
-}
-$("#mlogginn").onclick = () => { if (MEGLER) brukProfil(); else apneDialog($("#portal")); };
-function gjenbestill(){
-  if (valgt.type === "naering") { valgt.type = "enebolig"; tegnType(); regn(); }
-  settKunde("megler"); $("#mlogg").hidden = true; $("#minne").hidden = false;
-  TILLEGG.forEach(x => $("#t-" + x.id).checked = false);
-  $("input[value=standard]").checked = true; $("#t-plan").checked = true; regn();
-}
-$("#gjenbestill").onclick = () => { gjenbestill(); $("#stegfeil").textContent = "Standard og plantegning er valgt. Fyll inn adressen."; };
 function settKunde(k){
   valgt.kunde = k; valgt.betaler = BETALERE[k][0][0];
   $$("#kunde button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === k));
@@ -2134,7 +2078,7 @@ $("#skjema").addEventListener("change", e => {
 $("#skjema").addEventListener("input", e => { if (e.target.type === "number") regn(); else if (valgt.steg === 4) oppsummering(); });
 $$("#mva button").forEach(b => b.onclick = () => { medMva = b.dataset.m === "1"; $$("#mva button").forEach(x => x.setAttribute("aria-pressed", x === b)); regn(); });
 $$("#kunde button").forEach(b => b.onclick = () => { settKunde(b.dataset.k); $("#stegfeil").textContent = ""; regn(); });
-adressefelt("adr","adr"); adressefelt("kontor","kontor"); adressefelt("pkontor","pkontor");
+adressefelt("adr","adr"); adressefelt("kontor","kontor");
 let forrigeFokus = null;
 function apneOrdre(){
   if (!$("#ordre").hidden) return;
@@ -2191,99 +2135,6 @@ addEventListener("popstate", e => {
   const side = !!s.side, y = s.y || 0;
   if (side !== !$("#klargjoring").hidden || Math.abs(scrollY - y) > 4) hopp(() => { visSide(side); scrollTo({top:y, behavior:"instant"}); });
 });
-
-/* ---------- meglerportal (demo) ---------- */
-(function portal(){
-  const d = $("#portal");
-  const JOBBER = [
-    {n:"Eksempel: enebolig", s:"Levert", steg:4, bilder:["g-kveld-fasade","g-drone-bolig","g-uteplass","g-kveld-takterrasse","g-stue-terrasse","g-spisestue"]},
-    {n:"Eksempel: leilighet", s:"Redigeres", steg:2, bilder:[]},
-    {n:"Eksempel: småbruk", s:"Bestilt", steg:1, bilder:[]}
-  ];
-  const ekstra = new Map();
-  function vis(i){
-    $$("#jobbliste button").forEach((b,n) => b.setAttribute("aria-pressed", n === i));
-    const j = JOBBER[i], v = $("#jobbvis");
-    v.innerHTML = `<h3>${j.n}</h3><ol class="steg">${["Bestilt","Fotografert","Redigert","Levert"].map((s,n) => `<li class="${n < j.steg ? "ferdig" : ""}">${s}</li>`).join("")}</ol>`;
-    if (!j.bilder.length) { v.appendChild(el("p",{class:"ingress"},"Bildene dukker opp her når de er klare. Megleren får beskjed på e-post.")); return; }
-    const g = el("div",{class:"lever"}), sum = el("p",{class:"ingress"});
-    function oppsummer(){ const l = [...ekstra.values()]; sum.textContent = l.length ? `${l.length} ekstra bestilling(er) valgt: ${(l.reduce((a,b) => a+b, 0)*1.25).toLocaleString("nb-NO")} kr inkl. mva. Demo, ingenting sendes.` : "Velg kveldsversjon eller styling under et bilde for å bestille det."; }
-    j.bilder.forEach((id,n) => {
-      const f = el("figure",{},`<img src="${A[id]}" alt="Levert bilde ${n+1}"><figcaption></figcaption>`), c = f.lastChild;
-      c.appendChild(el("a",{href:A[id],download:"eksempel-" + (n+1) + ".jpg"},"Last ned"));
-      [["Kveld 500 kr","k",400],["Styling 750 kr","s",600]].forEach(([navn,k,p]) => {
-        const b = el("button",{type:"button","aria-pressed":ekstra.has(k+n)},navn);
-        b.onclick = () => { ekstra.has(k+n) ? ekstra.delete(k+n) : ekstra.set(k+n,p); b.setAttribute("aria-pressed", ekstra.has(k+n)); oppsummer(); };
-        c.appendChild(b);
-      });
-      g.appendChild(f);
-    });
-    v.appendChild(g); v.appendChild(sum); oppsummer();
-    const igjen = el("button",{type:"button",class:"knapp"},"Bestill det samme igjen");
-    igjen.onclick = () => { d.close(); apneOrdre(); gaa(0); gjenbestill(); };
-    v.appendChild(igjen);
-  }
-  JOBBER.forEach((j,i) => { const b = el("button",{type:"button"},`${j.n}<small>${j.s}</small>`); b.onclick = () => vis(i); $("#jobbliste").appendChild(b); });
-  $$("[data-portal]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); apneDialog(d); }));
-  $("#plukk").onclick = () => d.close();
-  $("#demoinn").onclick = () => { $("#login").hidden = true; $("#dash").hidden = false; $("#minprofil").hidden = true; vis(0); };
-  /* demo av innlogging: ingen server og ingen e-post. Profilen lagres bare i denne nettleseren. */
-  const LAGRET = "fx-megler";
-  let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRET) || "{}"); } catch (e) {}
-  let epost = "", nyKontor = null;
-  async function finn(q){ try { const r = await fetch("https://ws.geonorge.no/adresser/v1/sok?fuzzy=true&treffPerSide=1&sok=" + encodeURIComponent(q)); const a = (await r.json()).adresser[0]; return a ? {tekst:a.adressetekst + ", " + a.postnummer + " " + a.poststed.charAt(0) + a.poststed.slice(1).toLowerCase(), lat:a.representasjonspunkt.lat, lon:a.representasjonspunkt.lon} : null; } catch (e) { return null; } }
-  $("#sendlenke").onclick = () => {
-    const e = $("#pepost").value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { $("#f-pepost").textContent = "Skriv en gyldig e-postadresse."; return; }
-    $("#f-pepost").textContent = ""; epost = e;
-    $("#lenketekst").textContent = "Demo: ingen e-post sendes. I ferdig løsning ligger en engangslenke i innboksen til " + e + ", og megleren trenger ikke passord.";
-    $("#lenkeinfo").hidden = false;
-  };
-  function innlogget(m){
-    m.av = avtaleFor(m.epost); MEGLER = m; $("#login").hidden = true; $("#profil").hidden = true; $("#dash").hidden = false; $("#minprofil").hidden = false;
-    $("#profilnavn").textContent = m.navn + ", " + m.firma; $("#dinavtale").textContent = avtaletekst(m) + ". Satt av Focelix.";
-    $("#profiltekst").textContent = m.epost + ". Kontor: " + m.kontor.tekst + ". " + avtaletekst(m) + ".";
-    vis(0);
-    if (!$("#ordre").hidden) { d.close(); brukProfil(); }
-  }
-  const rabFelt = (rab) => { const b = $("#arabatter"); b.innerHTML = ""; [...PAKKER.filter(x => x.p), ...TILLEGG].forEach(x => { const r = el("div",{style:"display:flex;gap:10px;align-items:center;margin-top:8px"}); r.innerHTML = `<label style="flex:1;margin:0" for="ar-${x.id}">${produktNavn(x.id)}</label><input id="ar-${x.id}" type="number" min="0" max="60" step="0.5" value="${(rab && rab[x.id]) || 0}" style="width:90px">`; b.appendChild(r); }); };
-  $("#apneadmin").onclick = () => { $("#login").hidden = true; $("#admin").hidden = false; rabFelt({}); };
-  $("#adminlukk").onclick = () => { $("#admin").hidden = true; $("#login").hidden = false; };
-  $("#akjor").onchange = () => { $("#afastboks").hidden = $("#akjor").value !== "fast"; };
-  $("#aepost").addEventListener("change", () => { const a = avtaleFor($("#aepost").value.trim()); $("#akjor").value = a.kjor; $("#afast").value = a.fast ? Math.round(a.fast * 1.25) : 1500; $("#afastboks").hidden = a.kjor !== "fast"; rabFelt(a.rab); });
-  $("#lagreavtale").onclick = () => {
-    const e = $("#aepost").value.trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { $("#f-admin").textContent = "Skriv meglerens e-postadresse."; return; }
-    const rab = {}; $$("#arabatter input").forEach(i => { const v = Math.min(60, Math.max(0, +i.value || 0)); if (v) rab[i.id.slice(3)] = v; });
-    const all = hentAvtaler(); all[e] = {kjor: $("#akjor").value, fast: Math.round((+$("#afast").value || 0) / 1.25 * 100) / 100, rab};
-    try { localStorage.setItem(AVT, JSON.stringify(all)); } catch (x) {}
-    $("#f-admin").textContent = "Avtalen er lagret for " + e + ".";
-  };
-  $("#apnelenke").onclick = async () => {
-    if (lagret.epost === epost && lagret.kontor) { innlogget(lagret); return; }
-    $("#login").hidden = true; $("#profil").hidden = false;
-    $("#pnavn").value = lagret.navn || "Nina Friis"; $("#pfirma").value = lagret.firma || "Aktiv Eiendomsmegling Løkka";
-    nyKontor = lagret.kontor || null;
-    if (nyKontor) { $("#pkontor").value = nyKontor.tekst; valgt.pkontor = nyKontor; }
-    else { const k = await finn("Sofienberggata 17 Oslo"); if (k) { $("#pkontor").value = k.tekst; valgt.pkontor = k; } }
-  };
-  $("#lagreprofil").onclick = () => {
-    const m = {navn: $("#pnavn").value.trim(), firma: $("#pfirma").value.trim(), epost, kontor: valgt.pkontor};
-    if (!m.navn || !m.firma || !m.kontor) { $("#f-profil").textContent = "Fyll inn navn, kontor og velg adressen til kontoret fra listen."; return; }
-    $("#f-profil").textContent = "";
-    try { localStorage.setItem(LAGRET, JSON.stringify({navn:m.navn, firma:m.firma, epost:m.epost, kontor:m.kontor})); } catch (e) {}
-    lagret = m; innlogget(m);
-  };
-  $("#nybestilling").onclick = () => {
-    d.close();
-    setTimeout(() => { apneOrdre(); gaa(0); brukProfil(); }, 350);
-  };
-  $("#loggut").onclick = () => {
-    MEGLER = null; epost = ""; regn(); kjoretekst(); $("#pepost").value = ""; $("#lenkeinfo").hidden = true;
-    $("#dash").hidden = true; $("#profil").hidden = true; $("#login").hidden = false;
-    $("#mlogg").hidden = false; $("#minne").hidden = true;
-  };
-})();
 
 /* ---------- Felix, demo-assistent ---------- */
 (function felix(){
@@ -2389,7 +2240,7 @@ addEventListener("popstate", e => {
     [/forbered|rydd|klargjør|før dere/, () => "Følg klargjøringsinstruksen, vask vinduene og flytt bilen før fotografen kommer."],
     [/bruk|rettighet|opphav|eier/, () => "Du kan bruke bildene fritt, for eksempel til markedsføring av eiendommen. Kim beholder opphavsretten."],
     [/vær|regn|snø|mørkt|mørk/, () => "Vi fotograferer likevel. Du må selv følge med på været og avgjøre senest 24 timer før avtalen, så flyttes avtalen uten gebyr. Ringer du senere, utløser det avbestillingsgebyr på " + ink(1280) + "."],
-    [/logg|galleri|laste ned/, () => "Meglere får egen innlogging med leveringsgalleri. Trykk «Logg inn» øverst for å se demoen."],
+    [/logg|galleri|laste ned/, () => "Bildene leveres som nedlastingslenke på e-post, eller direkte i meglerprogrammet for meglere."],
     [/kontakt|ring|telefon|e-?post|mail/, () => "Ring 92 200 201 eller skriv til kim@focelix.no."],
     [/hvem|kim|erfaring/, () => "Kim-David Eriksen har jobbet som profesjonell boligfotograf siden 2013 og har bachelorgrad innen film og fotografi fra Australia. Han er lisensiert droneoperatør hos Luftfartstilsynet."],
     [/hei|hallo|god dag/, () => "Hei! Spør meg om pris, ledig tid eller levering."]
